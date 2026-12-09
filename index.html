@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>J-Mart | Fresh Needs, Happy Homes</title>
+<style>
+:root{--green:#078b62;--dark:#086548;--border:#e7ece9;--text:#263746;--jm-safe:max(env(safe-area-inset-top,0px),42px)}
+@media (hover:hover) and (pointer:fine){:root{--jm-safe:env(safe-area-inset-top,0px)}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#f4f6f8;padding-bottom:76px}
+button,input,select{font:inherit}button{cursor:pointer}
+.jm-cover{position:fixed;top:0;left:0;right:0;height:var(--jm-safe);background:#078b62;z-index:30}
+.jm-band{padding:calc(var(--jm-safe) + 8px) 12px 8px;background:linear-gradient(90deg,#078b62,#4cb86a);color:#fff;font-size:11px;letter-spacing:2px;text-align:center;font-weight:bold}
+header{position:sticky;top:var(--jm-safe);z-index:20;background:#fff;border-bottom:1px solid var(--border);padding:8px 10px}
+.jm-top{display:flex;gap:8px;align-items:center}
+.search-wrap{flex:1;position:relative}
+.search-wrap input{width:100%;height:42px;padding:0 40px 0 14px;border:1.5px solid var(--green);background:#fff;border-radius:12px;font-size:14px;outline:none}
+.search-icon{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+.jm-lang{border:0;border-radius:12px;height:42px;padding:0 12px;font-weight:bold;font-size:13px;background:#ffd814;color:#111;white-space:nowrap}
+.jm-ticker{overflow:hidden;background:#111;color:#ffd814;font:bold 12px/28px Arial,sans-serif;white-space:nowrap}
+.jm-ticker-in{display:inline-block;animation:jmMarq 24s linear infinite}
+.jm-ticker-in span{display:inline-block;min-width:100vw;padding-right:60px}
+@keyframes jmMarq{to{transform:translateX(-50%)}}
+.amz-cat-strip{display:flex;gap:12px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid #eee;scrollbar-width:none}
+.amz-cat-strip::-webkit-scrollbar,.amz-hscroll::-webkit-scrollbar{display:none}
+.amz-strip-item{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;font-size:11px;font-weight:bold;color:#333;min-width:62px}
+.amz-strip-item .ico{padding:5px;width:46px;height:46px;border-radius:50%;background:#f0f9f5;border:1.5px solid #d5ebe1;display:flex;align-items:center;justify-content:center;font-size:20px;overflow:hidden}
+.amz-strip-item .ico img{width:100%;height:100%;object-fit:contain}
+.amz-strip-item.active .ico{background:#ffd814;border-color:#f0c000}
+.jm-banner{position:relative;overflow:hidden;margin:10px;border-radius:14px}
+.jm-btrack{display:flex}
+.jm-slide{min-width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 14px 22px;min-height:130px;color:#fff}
+.jm-slide h2{font-size:18px;line-height:1.25;max-width:55%;text-shadow:0 1px 3px #0005}
+.jm-slide .imgs{display:flex;padding-left:14px}
+.jm-slide .imgs img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:50%;margin-left:-14px;border:2px solid #fff;padding:4px}
+.jm-dots{position:absolute;bottom:6px;left:0;right:0;display:flex;justify-content:center;gap:5px}
+.jm-dots i{width:7px;height:7px;border-radius:4px;background:#fff9;transition:width .3s}
+.jm-dots i.on{background:#fff;width:18px}
+.amz-section{margin:10px;padding:12px 10px;border-radius:14px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.amz-sec-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.amz-sec-header h3{font-size:16px}
+.amz-sec-header span{font-size:12px;font-weight:bold;color:#078b62;cursor:pointer}
+.amz-hscroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.amz-hcard{flex:none;width:130px;background:#fff;border:1px solid #eaeaea;border-radius:10px;padding:8px;display:flex;flex-direction:column;position:relative;cursor:pointer}
+.amz-hcard img{width:100%;height:85px;object-fit:contain;margin-bottom:6px}
+.amz-hcard h4{font-size:12px;line-height:1.25;height:2.5em;overflow:hidden;color:#222;margin-bottom:4px}
+.shade-amber{background:linear-gradient(180deg,#fff8e1,#fff);border:1px solid #ffe082}.shade-amber h3{color:#b26a00}
+.shade-mint{background:linear-gradient(180deg,#e8f5e9,#fff);border:1px solid #a5d6a7}.shade-mint h3{color:#1b5e20}
+.shade-blue{background:linear-gradient(180deg,#e3f2fd,#fff);border:1px solid #90caf9}.shade-blue h3{color:#0d47a1}
+.shade-pink{background:linear-gradient(180deg,#fce4ec,#fff);border:1px solid #f48fb1}.shade-pink h3{color:#880e4f}
+.shade-purple{background:linear-gradient(180deg,#f3e5f5,#fff);border:1px solid #ce93d8}.shade-purple h3{color:#4a148c}
+.amz-round-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 6px;padding-top:4px}
+.amz-round-tile{display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer}
+.amz-round-circle{width:64px;height:64px;border-radius:50%;background:#f2f8f5;border:1.5px solid #dcebe4;padding:10px;display:flex;align-items:center;justify-content:center;margin-bottom:6px;box-shadow:0 2px 5px rgba(0,0,0,.04)}
+.amz-round-circle.beauty-bg{background:#fdf2f6;border-color:#f6dce6}
+.amz-round-circle img{width:100%;height:100%;object-fit:contain}
+.amz-round-tile span{font-size:11px;font-weight:bold;line-height:1.2;color:#222;max-width:76px}
+.products-section{padding:6px 10px 30px;scroll-margin-top:70px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 2px}
+.section-heading h2{display:inline;font-size:18px}
+.section-heading span{font-size:12px;color:#777}
+#sortSelect{padding:8px;border:1px solid #ccc;border-radius:10px;background:#fff;font-size:12px}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:700px){.product-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:1000px){.product-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.product{position:relative;background:#fff;border:1px solid #e7ece9;border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:3px;cursor:pointer}
+.product img{width:100%;height:92px;object-fit:contain;padding:4px}
+.product h3{font-size:12px;line-height:1.25;height:2.5em;overflow:hidden}
+.jm-pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px}
+.jm-pr .price{color:var(--green);font-size:14px}
+.jm-pr s{font-size:11px;color:#888}
+.jm-off{position:absolute;top:6px;left:6px;background:#d32f2f;color:#fff;font:bold 10px/1 Arial,sans-serif;padding:3px 5px;border-radius:4px;z-index:1}
+.add-button{background:#ffd814;color:#111;border:1px solid #f0c000;border-radius:20px;height:28px;font-weight:bold;font-size:12px;margin-top:auto}
+.jm-cq{display:flex;align-items:center;gap:4px;margin-top:auto}
+.jm-cq button{width:28px;height:28px;border:1px solid #f0c000;border-radius:20px;background:#fff;color:#111;font-size:18px;font-weight:bold;line-height:1}
+.jm-cq span{flex:1;text-align:center;background:#ffd814;color:#111;border-radius:20px;line-height:28px;font-weight:bold;font-size:12px}
+.empty{padding:30px 0;text-align:center;grid-column:1/-1}
+footer{text-align:center;background:#075d43;color:#fff;padding:24px;line-height:1.8;margin-top:16px}
+.jm-bn{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;background:#fff;border-top:1px solid #ddd;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -2px 10px rgba(0,0,0,.08)}
+.jm-bn button{flex:1;position:relative;border:0;background:none;padding:7px 2px 6px;font-size:11px;font-weight:bold;color:#555;display:flex;flex-direction:column;align-items:center;gap:3px}
+.jm-bn button.active{color:#2874f0}
+.jm-bn .ic{font-size:20px;line-height:1}
+.cart-bubble{position:absolute;top:2px;left:calc(50% + 5px);background:#e53935;color:#fff;border-radius:10px;font-size:10px;min-width:16px;height:16px;line-height:16px;text-align:center;padding:0 4px}
+.fk-cat-overlay{position:fixed;inset:0;bottom:58px;background:#fff;z-index:50;display:none;flex-direction:column}
+.fk-cat-overlay.show{display:flex}
+.fk-cat-top{padding:calc(var(--jm-safe) + 10px) 14px 10px;border-bottom:1px solid #e0e0e0;display:flex;justify-content:space-between;align-items:center}
+.fk-cat-top h2{font-size:18px;color:#111}
+.fk-split{display:flex;flex:1;overflow:hidden}
+.fk-left{width:86px;background:#f4f6f8;overflow-y:auto;border-right:1px solid #e0e0e0}
+.fk-left-item{width:100%;border:0;background:transparent;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;color:#444;text-align:center;border-left:4px solid transparent;border-bottom:1px solid #eaeef2}
+.fk-left-item.active{background:#fff;color:#078b62;font-weight:bold;border-left-color:#078b62}
+.f-ico{width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;overflow:hidden;padding:5px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.f-ico img{width:100%;height:100%;object-fit:contain}
+.fk-right{flex:1;overflow-y:auto;padding:10px;background:#fff}
+.fk-right-title{font-size:15px;font-weight:bold;color:#111;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #eee}
+.fk-right-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fk-right-grid .product img{height:76px}
+.fk-right-grid .product h3{font-size:11.5px}
+.cart-panel{position:fixed;inset:0;height:100dvh;background:#f1f3f6;z-index:99;display:none;flex-direction:column}
+.cart-panel.open{display:flex}
+.cart-header{background:#2874f0;color:#fff;padding:calc(var(--jm-safe) + 12px) 16px 14px;display:flex;align-items:center;gap:12px}
+.cart-header h2{font-size:19px;flex:1}
+.cart-close{border:0;background:transparent;color:#fff;font-size:26px;line-height:1}
+.cart-list{padding:10px;overflow-y:auto;flex:1}
+.cart-row{display:grid;grid-template-columns:68px minmax(0,1fr) 28px;gap:12px;align-items:center;padding:14px;margin-bottom:8px;background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cart-row img{width:64px;height:64px;object-fit:contain}
+.cart-product-name{font-size:14px;font-weight:bold;color:#212121}
+.cart-product-price{font-size:14px;color:#2874f0;font-weight:bold;margin-top:4px}
+.quantity-controls{display:flex;align-items:center;gap:10px;margin-top:8px}
+.quantity-controls button{width:30px;height:30px;border:1px solid #2874f0;border-radius:50%;color:#2874f0;background:#fff;font-size:18px;font-weight:bold}
+.quantity-controls span{min-width:18px;text-align:center;font-weight:bold}
+.remove-item{border:0;background:none;color:#888;font-size:19px}
+.cart-footer{padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid #ddd;background:#fff;box-shadow:0 -2px 10px rgba(0,0,0,.06)}
+.cart-summary{font-weight:bold;margin-bottom:10px;color:#212121;font-size:14px}
+.cart-panel .place-order{background:#2874f0;font-size:16px;border-radius:6px}
+.empty-cart{text-align:center;padding:60px 10px;color:#666;line-height:1.8;background:#fff;border-radius:8px}
+.fk-acc-overlay{position:fixed;inset:0;bottom:58px;background:#f1f3f6;z-index:52;display:none;overflow-y:auto}
+.fk-acc-overlay.show{display:block}
+.fk-acc-head{background:linear-gradient(135deg,#2874f0,#1a56c4);color:#fff;padding:calc(var(--jm-safe) + 18px) 16px 20px}
+.fk-acc-head h2{font-size:20px;margin-bottom:4px}
+.fk-acc-head p{font-size:13px;opacity:.9}
+.fk-acc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.fk-acc-tile{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:14px;display:flex;align-items:center;gap:10px;font-weight:bold;font-size:14px;color:#212121}
+.fk-acc-card{background:#fff;margin:0 12px 12px;padding:14px;border-radius:8px;border:1px solid #e0e0e0}
+.fk-acc-card h3{font-size:15px;color:#2874f0;margin-bottom:8px}
+.place-order{width:100%;padding:14px;border:0;border-radius:10px;background:var(--green);color:#fff;font-weight:bold;font-size:16px}
+.place-order:disabled{opacity:.6}
+.full-checkout-overlay{position:fixed;inset:0;background:#f1f3f6;z-index:200;display:none;overflow-y:auto;padding:16px}
+.full-checkout-overlay.show{display:block}
+.checkout-container{max-width:700px;margin:0 auto;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.1);padding:20px}
+.checkout-header-bar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e0e0e0;padding-bottom:12px;margin-bottom:16px}
+.checkout-header-bar h2{color:var(--dark);font-size:20px}
+.checkout-close-btn{background:none;border:none;font-size:24px;color:#555;font-weight:bold}
+.form-group{margin-bottom:12px}
+.form-group label{display:block;font-size:13px;font-weight:bold;margin-bottom:4px;color:#333}
+.form-group input{width:100%;padding:10px;border:1px solid #ccc;border-radius:4px}
+.checkout-steps{display:flex;gap:8px;margin:0 0 16px}
+.checkout-step{flex:1;padding:8px 4px;text-align:center;border-radius:8px;background:#edf1ef;color:#64736b;font-size:12px;font-weight:bold}
+.checkout-step.active{background:#dff4e9;color:#087c55}
+#jmSplash{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:radial-gradient(circle at 30% 20%,#4cb86a,#078b62 55%,#064e38);transition:opacity .6s ease}
+#jmSplash.out{opacity:0;pointer-events:none}
+.jm-sp-cart{font-size:64px;animation:jmDrop .8s cubic-bezier(.3,1.5,.5,1) both}
+#jmSplash h1{font-size:54px;margin:6px 0}
+#jmSplash p{font-size:14px;letter-spacing:3px}
+.jm-sp-bar{width:130px;height:4px;border-radius:4px;background:#ffffff40;margin:26px auto 0;overflow:hidden}
+.jm-sp-bar i{display:block;height:100%;width:0;background:#fff;animation:jmLoad 1.8s .2s ease forwards}
+@keyframes jmDrop{from{transform:translateY(-60px) scale(.5);opacity:0}to{transform:none;opacity:1}}
+@keyframes jmLoad{to{width:100%}}
+.jm-overlay{position:fixed;inset:0;display:none;overflow-y:auto;background:#f1f3f6}
+.jm-overlay.show{display:block}
+#jmAddrOverlay{z-index:210}#jmOrderOverlay{z-index:160}#jmProdOverlay{z-index:120}
+#jmAuth{z-index:250;background:linear-gradient(165deg,#078b62 0%,#4cb86a 52%,#e5f5d8 100%)}
+.orders-overlay{position:fixed;inset:0;z-index:150;display:none;overflow-y:auto;padding:16px;background:#f4f8f6}
+.orders-overlay.show{display:block}
+.orders-container{max-width:900px;margin:0 auto;padding:18px;background:#fff;border-radius:16px}
+.orders-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee;padding-bottom:12px;margin-bottom:14px}
+.jm-wrap{max-width:700px;margin:0 auto;padding-bottom:90px}
+.jm-top-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:6px;background:#fff;padding:calc(var(--jm-safe) + 10px) 14px 12px;border-bottom:1px solid #e0e0e0}
+.jm-top-bar h2{flex:1;font-size:17px;color:var(--dark);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.jm-back,.jm-x,.jm-cartb{border:0;background:none;font-size:26px;color:var(--dark);line-height:1;padding:2px 8px 2px 0;position:relative}
+.jm-sec{background:#fff;padding:14px 16px;margin-bottom:8px}
+.jm-sec h3{font-size:14px;color:#555;margin-bottom:10px}
+.jm-body{padding:14px}
+.jm-blue{background:#2874f0!important}
+.jm-row{display:flex;gap:10px;margin-top:6px}
+.jm-row button{flex:1;margin-top:0!important}
+.jm-ghost{background:#fff!important;color:var(--dark)!important;border:1px solid var(--green)!important}
+.jm-acard{display:flex;gap:10px;align-items:flex-start;border:1px solid #d4d4d4;border-radius:8px;padding:12px;margin-bottom:10px;font-size:14px;background:#fff}
+.jm-acard.sel{border-color:var(--green);background:#f3fbf7}
+#jmAddrList{margin-bottom:18px}
+#jmAddrList .place-order{margin-top:10px}
+.jm-gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#fff}
+.jm-gal img{flex:none;width:100%;height:280px;object-fit:contain;scroll-snap-align:center;padding:14px}.jm-gal{scrollbar-width:thin}.jm-gal img{background:#fff}
+.jm-ptitle{font-size:18px}
+.jm-pprice{font-size:24px;font-weight:bold;color:var(--green);margin-top:6px}
+.jm-chips{display:flex;gap:10px;flex-wrap:wrap}
+.jm-chip{border:1.5px solid #d4ddd8;background:#fff;border-radius:10px;padding:8px 14px;font-weight:bold;font-size:14px}
+.jm-chip small{display:block;font-weight:normal;color:#666}
+.jm-chip.on{border-color:var(--green);background:#e8f6ef;color:var(--dark)}
+.jm-desc{font-size:14px;line-height:1.6;color:#444}
+.jm-bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid #e0e0e0;padding:10px 14px}
+.jm-bar-in{max-width:700px;margin:0 auto}
+.jm-qty{display:flex;align-items:center;gap:10px}
+.jm-qty button{width:52px;height:46px;border:1px solid var(--green);border-radius:10px;background:#fff;color:var(--dark);font-size:24px;font-weight:bold}
+.jm-qty span{flex:1;text-align:center;background:var(--green);color:#fff;border-radius:10px;line-height:46px;font-weight:bold}
+.jm-ocard{display:flex;gap:12px;align-items:center;border:1px solid #e0e0e0;border-radius:12px;padding:12px;margin:10px 0;cursor:pointer}
+.jm-thumbs{display:flex}
+.jm-thumbs img{width:48px;height:48px;object-fit:contain;border:1px solid #eee;border-radius:8px;background:#fff;margin-right:-12px}
+.jm-oinfo{flex:1;margin-left:14px}
+.jm-oinfo small{display:block;color:#666}
+.jm-item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #f0f0f0}
+.jm-item img{width:56px;height:56px;object-fit:contain}
+.jm-item div{flex:1}.jm-item small{display:block;color:#666}
+.jm-line{display:flex;justify-content:space-between;font-size:14px;padding:5px 0}
+.jm-line.t{border-top:1px dashed #ccc;margin-top:6px;padding-top:10px;font-weight:bold}
+.jm-auth-in{max-width:420px;margin:0 auto;padding:calc(var(--jm-safe) + 16px) 18px 30px;position:relative}
+.jm-auth-x{position:absolute;right:14px;top:calc(var(--jm-safe) + 8px);border:0;background:#ffffff33;color:#fff;width:36px;height:36px;border-radius:50%;font-size:22px}
+.jm-auth-hero{text-align:center;color:#fff;padding:10px 0 18px}
+.jm-card{background:#fff;border-radius:22px;padding:20px 18px;box-shadow:0 14px 40px #04483180}
+.jm-card h2{margin-bottom:12px}
+.jm-tabs{display:flex;background:#eef3f0;border-radius:12px;padding:4px;margin-bottom:16px}
+.jm-tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:10px;font-weight:bold;color:#6b7a73}
+.jm-tabs button.on{background:#fff;color:#078b62}
+.jm-field{position:relative;margin-bottom:12px}
+.jm-field>span.ic{position:absolute;left:13px;top:50%;transform:translateY(-50%)}
+.jm-field input{width:100%;padding:13px 40px;border:1.5px solid #dbe5e0;border-radius:12px;background:#f8fbf9}
+.jm-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none}
+.jm-err{display:none;background:#fdecea;color:#b3261e;font-size:13px;font-weight:bold;padding:10px;border-radius:10px;margin-bottom:12px}
+.jm-err.show{display:block}
+.jm-go{width:100%;border:0;padding:14px;border-radius:12px;background:linear-gradient(90deg,#078b62,#3fae66);color:#fff;font-weight:bold;font-size:16px}
+.jm-go:disabled{opacity:.6}
+.jm-link{display:block;width:100%;border:0;background:none;color:#078b62;font-weight:bold;font-size:14px;padding-top:12px}
+.jm-otp{text-align:center;letter-spacing:8px;font-size:20px!important;font-weight:bold}
+.jm-file{position:absolute;width:1px;height:1px;opacity:0}
+.jm-fbtn{display:block;text-align:center;padding:12px;border:2px dashed #2874f0;border-radius:8px;color:#2874f0;font-weight:bold;cursor:pointer;background:#f3f8ff}
+.jm-fname{font-size:12px;margin-top:6px;color:#555}
+.jm-fprev{display:none;max-width:100%;max-height:180px;margin-top:8px;border-radius:8px}
+#jmThemes{position:fixed;left:10px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;gap:6px;align-items:center;padding:6px 8px;background:rgba(255,255,255,.94);border-radius:30px;box-shadow:0 2px 12px #0002;font:bold 11px Arial,sans-serif;transform:scale(.85);transform-origin:left bottom}
+#jmThemes button{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0003}
+#jmThemes button[aria-pressed="true"]{box-shadow:0 0 0 2.5px #111}
+body[data-theme="j-mart-1-mango"]{--green:#1d7a3a;--dark:#14532d;background:#fffaf0}
+body[data-theme="j-mart-1-mango"] .jm-cover,body[data-theme="j-mart-1-mango"] .jm-band{background:#ffd24a;color:#14532d}
+body[data-theme="j-mart-2-minimal"]{--green:#d62828;--dark:#111}
+body[data-theme="j-mart-2-minimal"] .jm-cover,body[data-theme="j-mart-2-minimal"] .jm-band{background:#111;color:#fff}
+body[data-theme="j-mart-3-spice"]{--green:#9b1c2e;--dark:#6d0f1e;background:#fbf3e4}
+body[data-theme="j-mart-3-spice"] .jm-cover,body[data-theme="j-mart-3-spice"] .jm-band{background:#6d0f1e;color:#f6d77a}
+body[data-theme="j-mart-4-night"]{background:#12141f;color:#e8eaf2}
+body[data-theme="j-mart-4-night"] header,body[data-theme="j-mart-4-night"] .amz-cat-strip,body[data-theme="j-mart-4-night"] .jm-bn{background:#171a29;border-color:#2a2f45}
+body[data-theme="j-mart-4-night"] .product,body[data-theme="j-mart-4-night"] .amz-hcard,body[data-theme="j-mart-4-night"] .amz-section{background:#1b1e30;border-color:#2a2f45;color:#fff}
+body[data-theme="j-mart-4-night"] .amz-hcard h4,body[data-theme="j-mart-4-night"] .amz-strip-item,body[data-theme="j-mart-4-night"] .amz-round-tile span{color:#eee}
+</style>
+</head>
+<body>
+<div class="jm-cover"></div>
+<div class="jm-band">FRESH NEEDS, HAPPY HOMES</div>
+<header>
+  <div class="jm-top">
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="Search J-Mart.in products..." aria-label="Search products" oninput="renderProducts()">
+      <span class="search-icon">🔎</span>
+    </div>
+    <button id="jmLangBtn" class="jm-lang" type="button" onclick="jmToggleLang()" aria-label="Change language">తెలుగు</button>
+  </div>
+</header>
+<div class="jm-ticker" aria-live="off"><div class="jm-ticker-in" id="jmTicker"></div></div>
+<div class="amz-cat-strip" id="amzTopStrip"></div>
+<section class="jm-banner" id="jmBanner" aria-label="Offers">
+  <div class="jm-btrack" id="jmTrack"></div>
+  <div class="jm-dots" id="jmDots"></div>
+</section>
+<div id="amzShelvesContainer"></div>
+<main class="products-section" id="productsSection">
+  <div class="section-heading">
+    <div><h2 id="sectionTitle">All Products</h2> <span id="itemCount"></span></div>
+    <select id="sortSelect" aria-label="Sort products" onchange="renderProducts()">
+      <option value="popular" data-i18n="s_pop">Sort: Popularity</option>
+      <option value="low" data-i18n="s_low">Price: Low to High</option>
+      <option value="high" data-i18n="s_high">Price: High to Low</option>
+      <option value="az" data-i18n="s_az">Name: A to Z</option>
+    </select>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</main>
+<footer>
+  <h2>🛒 J-Mart</h2>
+  <p>Fresh Needs, Happy Homes</p>
+  <p>Quality products for your everyday needs.</p>
+  <p>© <span id="year"></span> J-Mart. All rights reserved.</p>
+</footer>
+
+
+<nav class="jm-bn" aria-label="Main navigation">
+  <button type="button" id="navHomeBtn" class="active" onclick="jmSwitchTab('home')"><span class="ic">🏠</span><span data-i18n="home">Home</span></button>
+  <button type="button" id="navCatBtn" onclick="jmSwitchTab('categories')"><span class="ic">⊞</span><span data-i18n="cats">Categories</span></button>
+  <button type="button" id="navOrdBtn" onclick="jmSwitchTab('orders')"><span class="ic">📦</span><span data-i18n="orders">Orders</span></button>
+  <button type="button" id="loginNavBtn" onclick="jmSwitchTab('account')"><span class="ic">👤</span><span id="loginNavText">Account</span></button>
+  <button type="button" id="navCartBtn" onclick="jmSwitchTab('cart')"><span class="ic">🛒</span><b class="cart-bubble" id="cartCount">0</b><span data-i18n="cart">Cart</span></button>
+</nav>
+
+<div class="fk-cat-overlay" id="fkCatOverlay">
+  <div class="fk-cat-top">
+    <h2 id="fkDrawerHeading">Categories</h2>
+    <button class="checkout-close-btn" onclick="jmSwitchTab('home')" aria-label="Close">×</button>
+  </div>
+  <div class="fk-split"><div class="fk-left" id="fkCatLeft"></div><div class="fk-right" id="fkCatRight"></div></div>
+</div>
+
+<div class="fk-acc-overlay" id="fkAccOverlay">
+  <div class="fk-acc-head">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 id="fkAccGreeting">Hey, J-Mart User</h2>
+      <button onclick="jmSwitchTab('home')" style="background:none;border:0;color:#fff;font-size:26px" aria-label="Close">×</button>
+    </div>
+    <p id="fkAccSub">Manage your orders, saved addresses & account</p>
+  </div>
+  <div class="fk-acc-grid">
+    <button class="fk-acc-tile" onclick="openOrders()"><span>📦</span><span data-i18n="orders">Orders</span></button>
+    <button class="fk-acc-tile" onclick="jmWizard(-1)"><span>📍</span><span>Saved Addresses</span></button>
+    <button class="fk-acc-tile" onclick="jmSwitchTab('cart')"><span>🛒</span><span data-i18n="cart">Cart</span></button>
+    <button class="fk-acc-tile" onclick="jmToggleLang()"><span>🌐</span><span>Language (తె/EN)</span></button>
+  </div>
+  <div class="fk-acc-card">
+    <h3>Account Details</h3>
+    <div id="fkAccDetailsBody" style="font-size:14px;line-height:1.7;color:#444"></div>
+    <button id="fkAccAuthBtn" class="place-order jm-blue" style="margin-top:12px" onclick="jmHandleAccAuth()">Login / Sign Up</button>
+  </div>
+  <div class="fk-acc-card">
+    <h3>Default Delivery Address</h3>
+    <div id="fkAccAddrBody" style="font-size:14px;line-height:1.6;color:#555">No address saved yet.</div>
+  </div>
+</div>
+
+<aside class="cart-panel" id="cartPanel" role="dialog" aria-label="Shopping cart" aria-modal="true">
+  <div class="cart-header"><button class="cart-close" onclick="jmSwitchTab('home')" aria-label="Back">←</button><h2>My Cart</h2></div>
+  <div class="cart-list" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-summary" id="cartTotal"></div>
+    <button class="place-order" onclick="handlePlaceOrderClick()">Place Order</button>
+  </div>
+</aside>
+
+<div class="full-checkout-overlay" id="fullCheckoutOverlay">
+  <div class="checkout-container" id="checkoutMainContainer">
+    <div class="checkout-header-bar"><h2>J-Mart Checkout</h2><button class="checkout-close-btn" onclick="closeFullCheckout()" aria-label="Close">×</button></div>
+
+    <div id="addressSectionView">
+      <div id="jmAddrList"></div>
+      <div style="margin-top:20px;border-top:1px solid #eee;padding-top:15px">
+        <h3 style="margin-bottom:10px;font-size:16px;color:var(--dark)">Order Items List</h3>
+        <div id="checkoutItemsList" style="max-height:200px;overflow-y:auto;margin-bottom:15px;border:1px solid #eee;padding:10px;border-radius:6px"></div>
+      </div>
+    </div>
+
+    <div id="paymentSectionView" style="margin-top:20px">
+      <h3 style="margin-bottom:15px;color:var(--dark)" data-i18n="payh">Pay with UPI</h3>
+      <div style="border:1px solid #ddd;padding:15px;border-radius:6px;margin-bottom:15px;background:#fafafa">
+        <label><input type="radio" name="payMethod" value="upi" checked> <b data-i18n="upi">UPI / Online Payment (QR Scanner)</b></label>
+      </div>
+      <button class="place-order" onclick="proceedToPaymentOrOrder()"><span data-i18n="proceed">Proceed to Pay (UPI)</span></button>
+      <button class="jm-link" onclick="backToAddress()">← Back to Address</button>
+    </div>
+
+    <div id="upiScannerSection" data-active="no" style="display:none;text-align:center;margin-top:20px;padding:20px;border:1px solid #ccc;border-radius:8px;background:#fafafa">
+      <h3 style="color:var(--dark);margin-bottom:10px">Scan & Pay via UPI</h3>
+      <p style="font-size:14px;color:#666;margin-bottom:15px">సమయం ముగిసేలోపు చెల్లింపు పూర్తి చేయండి మరియు పేమెంట్ ప్రూఫ్ (స్క్రీన్ షాట్) అప్‌లోడ్ చేయండి:</p>
+      <div id="timerDisplay" style="font-size:20px;font-weight:bold;color:#e53935;margin-bottom:15px">05:00</div>
+      <div style="margin-bottom:15px"><img id="upiQrImg" src="" alt="UPI QR Code" style="width:200px;height:200px;border:1px solid #ddd;padding:5px;background:#fff"></div>
+      <p style="font-size:13px;margin-bottom:6px">UPI ID: <b id="upiIdText"></b></p>
+      <p style="font-size:13px;margin-bottom:15px">Amount: <b id="upiAmtText"></b></p>
+      <div style="margin-bottom:15px;text-align:left;background:#fff;padding:12px;border:1px solid #ddd;border-radius:6px">
+        <label style="font-size:13px;font-weight:bold;display:block;margin-bottom:8px" data-i18n="upl">Upload Payment Proof (Screenshot):</label>
+        <input type="file" id="paymentProofInput" class="jm-file" accept="image/*">
+        <label for="paymentProofInput" class="jm-fbtn" data-i18n="choose">📷 Choose screenshot</label>
+        <div class="jm-fname" id="jmFname"></div>
+        <img id="jmFprev" class="jm-fprev" alt="Screenshot preview">
+      </div>
+      <button id="confirmBtn" class="place-order" style="background:#2874f0" onclick="finalizeVerifiedOrder()"><span data-i18n="confirm">Payment Completed / Confirm Order</span></button>
+    </div>
+
+    <div id="receiptSection" style="display:none;margin-top:20px;padding:20px;border:2px dashed var(--green);border-radius:8px;background:#f8fff9">
+      <div style="text-align:center;margin-bottom:15px">
+        <h2 style="color:var(--green)">🎉 Order Successful!</h2>
+        <p style="font-size:13px;color:#555">మీ ఆర్డర్ విజయవంతంగా స్వీకరించబడింది. ధన్యవాదాలు!</p>
+      </div>
+      <div id="receiptDetails" style="font-size:14px;margin-bottom:15px;line-height:1.6"></div>
+      <h4 style="margin-bottom:10px;border-bottom:1px solid #ddd;padding-bottom:5px">Ordered Items & Photos:</h4>
+      <div id="receiptItemsList" style="max-height:250px;overflow-y:auto;margin-bottom:15px"></div>
+      <button class="place-order" onclick="closeFullCheckout()">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<div class="orders-overlay" id="ordersOverlay">
+  <section class="orders-container">
+    <div class="orders-top">
+      <div><h2>📦 Your Orders</h2><p id="ordersEmail" style="font-size:13px;color:#778">Sign in to view your orders</p></div>
+      <button class="checkout-close-btn" onclick="closeOrders()" aria-label="Close orders">×</button>
+    </div>
+    <div id="ordersContent"><p>Loading your orders...</p></div>
+  </section>
+</div>
+
+<div id="jmSplash"><div><div class="jm-sp-cart">🛒</div><h1>J-Mart</h1><p>FRESH NEEDS, HAPPY HOMES</p><div class="jm-sp-bar"><i></i></div></div></div>
+
+<div class="jm-overlay" id="jmAddrOverlay"><div class="jm-wrap">
+  <div class="jm-top-bar"><button class="jm-back" onclick="jmBack()" aria-label="Back">←</button><h2 id="jmAddrTitle">Address</h2><button class="jm-x" onclick="jmCloseAddr()" aria-label="Close">×</button></div>
+  <div class="jm-body" id="jmAddrBody"></div>
+</div></div>
+
+<div class="jm-overlay" id="jmOrderOverlay"><div class="jm-wrap">
+  <div class="jm-top-bar"><button class="jm-back" onclick="jmCloseOrder()" aria-label="Back">←</button><h2>Order Details</h2></div>
+  <div id="jmOrderBody"></div>
+</div></div>
+
+<div class="jm-overlay" id="jmProdOverlay">
+  <div class="jm-wrap">
+    <div class="jm-top-bar"><button class="jm-back" onclick="jmCloseProd()" aria-label="Back">←</button><h2 id="jmPTop">Product</h2><button class="jm-cartb" onclick="jmCloseProd();openCart()" aria-label="Cart">🛍️<b class="cart-bubble" id="jmPCount">0</b></button></div>
+    <div id="jmPGal"></div>
+    <div id="jmPInfo"></div>
+  </div>
+  <div class="jm-bar"><div class="jm-bar-in" id="jmPBar"></div></div>
+</div>
+
+<div class="jm-overlay" id="jmAuth"><div class="jm-auth-in">
+  <button class="jm-auth-x" onclick="jmAuthClose()" aria-label="Close">×</button>
+  <div class="jm-auth-hero"><div style="font-size:48px">🛒</div><h1>J-Mart</h1><p>FRESH NEEDS, HAPPY HOMES</p></div>
+  <div class="jm-card" id="jmAuthCard"></div>
+</div></div>
+
+<div id="jmThemes" role="group" aria-label="Choose design">
+  <span>Design</span>
+  <button type="button" data-t="j-mart-1-mango" title="Mango" style="background:linear-gradient(135deg,#ffd24a 50%,#1d7a3a 50%)"></button>
+  <button type="button" data-t="j-mart-2-minimal" title="Minimal" style="background:linear-gradient(135deg,#fff 33%,#d62828 33% 66%,#111 66%)"></button>
+  <button type="button" data-t="j-mart-3-spice" title="Spice" style="background:linear-gradient(135deg,#6d0f1e 50%,#d9a21b 50%)"></button>
+  <button type="button" data-t="j-mart-4-night" title="Night" style="background:linear-gradient(135deg,#2b2f6b 50%,#ffb020 50%)"></button>
+</div>
+
+<script>
+const BACKEND_URL = "https://j-mart-mawl.onrender.com";
+/* Single source of truth for the UPI ID: used for the QR code AND shown on screen */
+const MERCHANT_UPI = "6281167223-k982@axl";
+const REPO = "https://raw.githubusercontent.com/jmartvontimitta/j-mart/main/";
+const imageURL = filename => REPO + encodeURIComponent(filename).replace(/%2F/g, "/");
+
+const products = [{"name":"All Out Mosquito Fast Card.jpg","file":"All Out Mosquito Fast Card-1.jpg","gallery":["All Out Mosquito Fast Card-1.jpg","All Out Mosquito Fast Card-2.jpg","All Out Mosquito Fast Card-3.jpg"],"price":null,"category":"Household Care"},{"name":"All Out Ultra Liquid Vaporizer Mosquito Killer Machine with Refill 1 pack.jpg","file":"All Out Ultra Liquid Vaporizer Mosquito Killer Machine with Refill 1 pack-1.jpg","gallery":["All Out Ultra Liquid Vaporizer Mosquito Killer Machine with Refill 1 pack-1.jpg","All Out Ultra Liquid Vaporizer Mosquito Killer Machine with Refill 1 pack-2.jpg","All Out Ultra Liquid Vaporizer Mosquito Killer Machine with Refill 1 pack-3.jpg","All Out Ultra Liquid Vaporizer Mosquito Killer Machine with Refill 1 pack-4.jpg","All Out Ultra Liquid Vaporizer Mosquito Killer Machine with Refill 1 pack-5.jpg","All Out Ultra Liquid Vaporizer Mosquito Killer Machine with Refill 1 pack-6.jpg","All Out Ultra Liquid Vaporizer Mosquito Killer Machine with Refill 1 pack-7.jpg"],"price":null,"category":"Household Care"},{"name":"All Out Ultra Liquid Vaporizer Mosquito Repellent Refill 2 x 45 ml.jpg","file":"All Out Ultra Liquid Vaporizer Mosquito Repellent Refill 2 x 45 ml-1.jpg","gallery":["All Out Ultra Liquid Vaporizer Mosquito Repellent Refill 2 x 45 ml-1.jpg","All Out Ultra Liquid Vaporizer Mosquito Repellent Refill 2 x 45 ml-2.jpg","All Out Ultra Liquid Vaporizer Mosquito Repellent Refill 2 x 45 ml-3.jpg","All Out Ultra Liquid Vaporizer Mosquito Repellent Refill 2 x 45 ml-4.jpg","All Out Ultra Liquid Vaporizer Mosquito Repellent Refill 2 x 45 ml-5.jpg","All Out Ultra Liquid Vaporizer Mosquito Repellent Refill 2 x 45 ml-6.jpg"],"price":null,"category":"Household Care"},{"name":"Ariel Perfect Wash Detergent Powder 10 rupees.jpg","file":"Ariel Perfect Wash Detergent Powder 10 rupees-1.jpg","gallery":["Ariel Perfect Wash Detergent Powder 10 rupees-1.jpg"],"price":null,"category":"Household Care"},{"name":"Ariel Perfect Wash Detergent Powder 1kg.jpg","file":"Ariel Perfect Wash Detergent Powder 1kg-01.jpg","gallery":["Ariel Perfect Wash Detergent Powder 1kg-01.jpg","Ariel Perfect Wash Detergent Powder 1kg-02.jpg","Ariel Perfect Wash Detergent Powder 1kg-03.jpg","Ariel Perfect Wash Detergent Powder 1kg-04.jpg","Ariel Perfect Wash Detergent Powder 1kg-05.jpg","Ariel Perfect Wash Detergent Powder 1kg-06.jpg","Ariel Perfect Wash Detergent Powder 1kg-07.jpg","Ariel Perfect Wash Detergent Powder 1kg-08.jpg","Ariel Perfect Wash Detergent Powder 1kg-09.jpg","Ariel Perfect Wash Detergent Powder 1kg-10.jpg","Ariel Perfect Wash Detergent Powder 1kg-11.jpg"],"price":null,"category":"Household Care"},{"name":"Ariel Power Gel Top Load Liquid Detergent 900 g.jpg","file":"Ariel Power Gel Top Load Liquid Detergent 900 g-1.jpg","gallery":["Ariel Power Gel Top Load Liquid Detergent 900 g-1.jpg","Ariel Power Gel Top Load Liquid Detergent 900 g-2.jpg","Ariel Power Gel Top Load Liquid Detergent 900 g-3.jpg","Ariel Power Gel Top Load Liquid Detergent 900 g-4.jpg","Ariel Power Gel Top Load Liquid Detergent 900 g-5.jpg","Ariel Power Gel Top Load Liquid Detergent 900 g-6.jpg","Ariel Power Gel Top Load Liquid Detergent 900 g-7.jpg","Ariel Power Gel Top Load Liquid Detergent 900 g-8.jpg"],"price":null,"category":"Household Care"},{"name":"Clinic Plus Strong & Long Shampoo with Milk Proteins 175 ml.jpg","file":"Clinic Plus Strong & Long Shampoo with Milk Proteins 175 ml-1.jpg","gallery":["Clinic Plus Strong & Long Shampoo with Milk Proteins 175 ml-1.jpg","Clinic Plus Strong & Long Shampoo with Milk Proteins 175 ml-2.jpg","Clinic Plus Strong & Long Shampoo with Milk Proteins 175 ml-3.jpg","Clinic Plus Strong & Long Shampoo with Milk Proteins 175 ml-4.jpg","Clinic Plus Strong & Long Shampoo with Milk Proteins 175 ml-5.jpg","Clinic Plus Strong & Long Shampoo with Milk Proteins 175 ml-6.jpg","Clinic Plus Strong & Long Shampoo with Milk Proteins 175 ml-7.jpg"],"price":null,"category":"Personal Care"},{"name":"Clinic Plus Strong & Long Shampoo with Milk Proteins 40 ml.jpg","file":"Clinic Plus Strong & Long Shampoo with Milk Proteins 40 ml-1.jpg","gallery":["Clinic Plus Strong & Long Shampoo with Milk Proteins 40 ml-1.jpg","Clinic Plus Strong & Long Shampoo with Milk Proteins 40 ml-2.jpg","Clinic Plus Strong & Long Shampoo with Milk Proteins 40 ml-3.jpg","Clinic Plus Strong & Long Shampoo with Milk Proteins 40 ml-4.jpg","Clinic Plus Strong & Long Shampoo with Milk Proteins 40 ml-5.jpg","Clinic Plus Strong & Long Shampoo with Milk Proteins 40 ml-6.jpg","Clinic Plus Strong & Long Shampoo with Milk Proteins 40 ml-7.jpg","Clinic Plus Strong & Long Shampoo with Milk Proteins 40 ml-8.jpg","Clinic Plus Strong & Long Shampoo with Milk Proteins 40 ml-9.jpg"],"price":null,"category":"Personal Care"},{"name":"Clinic Plus Strong & Long Shampoo with Milk Proteins 80 ml.jpg","file":"Clinic Plus Strong & Long Shampoo with Milk Proteins 80 ml-1.jpg","gallery":["Clinic Plus Strong & Long Shampoo with Milk Proteins 80 ml-1.jpg","Clinic Plus Strong & Long Shampoo with Milk Proteins 80 ml-2.jpg","Clinic Plus Strong & Long Shampoo with Milk Proteins 80 ml-3.jpg","Clinic Plus Strong & Long Shampoo with Milk Proteins 80 ml-4.jpg","Clinic Plus Strong & Long Shampoo with Milk Proteins 80 ml-5.jpg","Clinic Plus Strong & Long Shampoo with Milk Proteins 80 ml-6.jpg","Clinic Plus Strong & Long Shampoo with Milk Proteins 80 ml-7.jpg"],"price":null,"category":"Personal Care"},{"name":"Closeup Everfresh+ Gel Toothpaste (Red Hot) 150 g.jpg","file":"Closeup Everfresh+ Gel Toothpaste (Red Hot) 150 g-1.jpg","gallery":["Closeup Everfresh+ Gel Toothpaste (Red Hot) 150 g-1.jpg","Closeup Everfresh+ Gel Toothpaste (Red Hot) 150 g-2.jpg","Closeup Everfresh+ Gel Toothpaste (Red Hot) 150 g-3.jpg","Closeup Everfresh+ Gel Toothpaste (Red Hot) 150 g-4.jpg","Closeup Everfresh+ Gel Toothpaste (Red Hot) 150 g-5.jpg"],"price":null,"category":"Personal Care"},{"name":"Closeup Everfresh+ Gel Toothpaste (Red Hot) 150g.jpg","file":"Closeup Everfresh+ Gel Toothpaste (Red Hot) 150g-6.jpg","gallery":["Closeup Everfresh+ Gel Toothpaste (Red Hot) 150g-6.jpg"],"price":null,"category":"Personal Care"},{"name":"Closeup Red Hot Gel Toothpaste 10 rupees.jpg","file":"Closeup Red Hot Gel Toothpaste 10 rupees-1.jpg","gallery":["Closeup Red Hot Gel Toothpaste 10 rupees-1.jpg","Closeup Red Hot Gel Toothpaste 10 rupees-2.jpg","Closeup Red Hot Gel Toothpaste 10 rupees-3.jpg","Closeup Red Hot Gel Toothpaste 10 rupees-4.jpg"],"price":null,"category":"Personal Care"},{"name":"Closeup Red Hot Gel Toothpaste 40g.jpg","file":"Closeup Red Hot Gel Toothpaste 40g-1.jpg","gallery":["Closeup Red Hot Gel Toothpaste 40g-1.jpg","Closeup Red Hot Gel Toothpaste 40g-2.jpg","Closeup Red Hot Gel Toothpaste 40g-3.jpg","Closeup Red Hot Gel Toothpaste 40g-4.jpg"],"price":null,"category":"Personal Care"},{"name":"Closeup Red Hot Gel Toothpaste 80g.jpg","file":"Closeup Red Hot Gel Toothpaste 80g-1.jpg","gallery":["Closeup Red Hot Gel Toothpaste 80g-1.jpg","Closeup Red Hot Gel Toothpaste 80g-2.jpg","Closeup Red Hot Gel Toothpaste 80g-3.jpg","Closeup Red Hot Gel Toothpaste 80g-4.jpg","Closeup Red Hot Gel Toothpaste 80g-5.jpg"],"price":null,"category":"Personal Care"},{"name":"Colgate Active Salt Mint Daily Germ Protection Toothpaste (200 g).jpg","file":"Colgate Active Salt Mint Daily Germ Protection Toothpaste (200 g)-1.jpg","gallery":["Colgate Active Salt Mint Daily Germ Protection Toothpaste (200 g)-1.jpg","Colgate Active Salt Mint Daily Germ Protection Toothpaste (200 g)-2.jpg","Colgate Active Salt Mint Daily Germ Protection Toothpaste (200 g)-3.jpg","Colgate Active Salt Mint Daily Germ Protection Toothpaste (200 g)-4.jpg","Colgate Active Salt Mint Daily Germ Protection Toothpaste (200 g)-5.jpg","Colgate Active Salt Mint Daily Germ Protection Toothpaste (200 g)-6.jpg","Colgate Active Salt Mint Daily Germ Protection Toothpaste (200 g)-7.jpg","Colgate Active Salt Mint Daily Germ Protection Toothpaste (200 g)-8.jpg","Colgate Active Salt Mint Daily Germ Protection Toothpaste (200 g)-9.jpg"],"price":null,"category":"Personal Care"},{"name":"Colgate Active Salt Mint Daily Germ Protection Toothpaste (20g).jpg","file":"Colgate Active Salt Mint Daily Germ Protection Toothpaste (20g)-1.jpg","gallery":["Colgate Active Salt Mint Daily Germ Protection Toothpaste (20g)-1.jpg","Colgate Active Salt Mint Daily Germ Protection Toothpaste (20g)-2.jpg","Colgate Active Salt Mint Daily Germ Protection Toothpaste (20g)-3.jpg","Colgate Active Salt Mint Daily Germ Protection Toothpaste (20g)-4.jpg","Colgate Active Salt Mint Daily Germ Protection Toothpaste (20g)-5.jpg","Colgate Active Salt Mint Daily Germ Protection Toothpaste (20g)-6.jpg","Colgate Active Salt Mint Daily Germ Protection Toothpaste (20g)-7.jpg"],"price":null,"category":"Personal Care"},{"name":"Colgate Active Salt Mint Daily Germ Protection Toothpaste (36g).jpg","file":"Colgate Active Salt Mint Daily Germ Protection Toothpaste (36g)-1.jpg","gallery":["Colgate Active Salt Mint Daily Germ Protection Toothpaste (36g)-1.jpg","Colgate Active Salt Mint Daily Germ Protection Toothpaste (36g)-2.jpg","Colgate Active Salt Mint Daily Germ Protection Toothpaste (36g)-3.jpg","Colgate Active Salt Mint Daily Germ Protection Toothpaste (36g)-4.jpg","Colgate Active Salt Mint Daily Germ Protection Toothpaste (36g)-5.jpg","Colgate Active Salt Mint Daily Germ Protection Toothpaste (36g)-6.jpg","Colgate Active Salt Mint Daily Germ Protection Toothpaste (36g)-7.jpg"],"price":null,"category":"Personal Care"},{"name":"Colgate Active Salt Toothpaste, Daily Germ Protection 100g.jpg","file":"Colgate Active Salt Toothpaste, Daily Germ Protection 100g-1.jpg","gallery":["Colgate Active Salt Toothpaste, Daily Germ Protection 100g-1.jpg","Colgate Active Salt Toothpaste, Daily Germ Protection 100g-2.jpg","Colgate Active Salt Toothpaste, Daily Germ Protection 100g-3.jpg","Colgate Active Salt Toothpaste, Daily Germ Protection 100g-4.jpg","Colgate Active Salt Toothpaste, Daily Germ Protection 100g-5.jpg","Colgate Active Salt Toothpaste, Daily Germ Protection 100g-6.jpg","Colgate Active Salt Toothpaste, Daily Germ Protection 100g-7.jpg","Colgate Active Salt Toothpaste, Daily Germ Protection 100g-8.jpg","Colgate Active Salt Toothpaste, Daily Germ Protection 100g-9.jpg"],"price":null,"category":"Personal Care"},{"name":"Colgate MaxFresh Charcoal Gel Toothpaste 130 g.jpg","file":"Colgate MaxFresh Charcoal Gel Toothpaste 130 g-01.jpg","gallery":["Colgate MaxFresh Charcoal Gel Toothpaste 130 g-01.jpg","Colgate MaxFresh Charcoal Gel Toothpaste 130 g-02.jpg","Colgate MaxFresh Charcoal Gel Toothpaste 130 g-03.jpg","Colgate MaxFresh Charcoal Gel Toothpaste 130 g-04.jpg","Colgate MaxFresh Charcoal Gel Toothpaste 130 g-05.jpg","Colgate MaxFresh Charcoal Gel Toothpaste 130 g-06.jpg","Colgate MaxFresh Charcoal Gel Toothpaste 130 g-07.jpg","Colgate MaxFresh Charcoal Gel Toothpaste 130 g-08.jpg","Colgate MaxFresh Charcoal Gel Toothpaste 130 g-09.jpg","Colgate MaxFresh Charcoal Gel Toothpaste 130 g-10.jpg","Colgate MaxFresh Charcoal Gel Toothpaste 130 g-11.jpg"],"price":null,"category":"Personal Care"},{"name":"Colgate Strong Teeth Anticavity Toothpaste 100g.jpg","file":"Colgate Strong Teeth Anticavity Toothpaste 100g-01.jpg","gallery":["Colgate Strong Teeth Anticavity Toothpaste 100g-01.jpg","Colgate Strong Teeth Anticavity Toothpaste 100g-02.jpg","Colgate Strong Teeth Anticavity Toothpaste 100g-03.jpg","Colgate Strong Teeth Anticavity Toothpaste 100g-04.jpg","Colgate Strong Teeth Anticavity Toothpaste 100g-05.jpg","Colgate Strong Teeth Anticavity Toothpaste 100g-06.jpg","Colgate Strong Teeth Anticavity Toothpaste 100g-07.jpg","Colgate Strong Teeth Anticavity Toothpaste 100g-08.jpg","Colgate Strong Teeth Anticavity Toothpaste 100g-09.jpg","Colgate Strong Teeth Anticavity Toothpaste 100g-10.jpg"],"price":null,"category":"Personal Care"},{"name":"Colgate Strong Teeth Anticavity Toothpaste 150 g.jpg","file":"Colgate Strong Teeth Anticavity Toothpaste 150 g-01.jpg","gallery":["Colgate Strong Teeth Anticavity Toothpaste 150 g-01.jpg","Colgate Strong Teeth Anticavity Toothpaste 150 g-02.jpg","Colgate Strong Teeth Anticavity Toothpaste 150 g-03.jpg","Colgate Strong Teeth Anticavity Toothpaste 150 g-04.jpg","Colgate Strong Teeth Anticavity Toothpaste 150 g-05.jpg","Colgate Strong Teeth Anticavity Toothpaste 150 g-06.jpg","Colgate Strong Teeth Anticavity Toothpaste 150 g-07.jpg","Colgate Strong Teeth Anticavity Toothpaste 150 g-08.jpg","Colgate Strong Teeth Anticavity Toothpaste 150 g-09.jpg","Colgate Strong Teeth Anticavity Toothpaste 150 g-10.jpg","Colgate Strong Teeth Anticavity Toothpaste 150 g-11.jpg"],"price":null,"category":"Personal Care"},{"name":"Colgate Strong Teeth Anticavity Toothpaste 200g.jpg","file":"Colgate Strong Teeth Anticavity Toothpaste 200g-01.jpg","gallery":["Colgate Strong Teeth Anticavity Toothpaste 200g-01.jpg","Colgate Strong Teeth Anticavity Toothpaste 200g-02.jpg","Colgate Strong Teeth Anticavity Toothpaste 200g-03.jpg","Colgate Strong Teeth Anticavity Toothpaste 200g-04.jpg","Colgate Strong Teeth Anticavity Toothpaste 200g-05.jpg","Colgate Strong Teeth Anticavity Toothpaste 200g-06.jpg","Colgate Strong Teeth Anticavity Toothpaste 200g-07.jpg","Colgate Strong Teeth Anticavity Toothpaste 200g-08.jpg","Colgate Strong Teeth Anticavity Toothpaste 200g-09.jpg","Colgate Strong Teeth Anticavity Toothpaste 200g-10.jpg"],"price":null,"category":"Personal Care"},{"name":"Colgate Strong Teeth Anticavity Toothpaste 38g.jpg","file":"Colgate Strong Teeth Anticavity Toothpaste 38g-1.jpg","gallery":["Colgate Strong Teeth Anticavity Toothpaste 38g-1.jpg","Colgate Strong Teeth Anticavity Toothpaste 38g-2.jpg","Colgate Strong Teeth Anticavity Toothpaste 38g-3.jpg","Colgate Strong Teeth Anticavity Toothpaste 38g-4.jpg","Colgate Strong Teeth Anticavity Toothpaste 38g-5.jpg","Colgate Strong Teeth Anticavity Toothpaste 38g-6.jpg","Colgate Strong Teeth Anticavity Toothpaste 38g-7.jpg","Colgate Strong Teeth Anticavity Toothpaste 38g-8.jpg","Colgate Strong Teeth Anticavity Toothpaste 38g-9.jpg"],"price":null,"category":"Personal Care"},{"name":"Colgate Toothpaste Maxfresh Spicy Fresh- 80G (Red Gel).jpg","file":"Colgate Toothpaste Maxfresh Spicy Fresh- 80G (Red Gel)-01.jpg","gallery":["Colgate Toothpaste Maxfresh Spicy Fresh- 80G (Red Gel)-01.jpg","Colgate Toothpaste Maxfresh Spicy Fresh- 80G (Red Gel)-03.jpg","Colgate Toothpaste Maxfresh Spicy Fresh- 80G (Red Gel)-04.jpg","Colgate Toothpaste Maxfresh Spicy Fresh- 80G (Red Gel)-05.jpg","Colgate Toothpaste Maxfresh Spicy Fresh- 80G (Red Gel)-06.jpg","Colgate Toothpaste Maxfresh Spicy Fresh- 80G (Red Gel)-07.jpg","Colgate Toothpaste Maxfresh Spicy Fresh- 80G (Red Gel)-08.jpg","Colgate Toothpaste Maxfresh Spicy Fresh- 80G (Red Gel)-09.jpg","Colgate Toothpaste Maxfresh Spicy Fresh- 80G (Red Gel)-10.jpg"],"price":null,"category":"Personal Care"},{"name":"Colgate Toothpaste Maxfresh Spicy Fresh-80G (Red Gel).jpg","file":"Colgate Toothpaste Maxfresh Spicy Fresh-80G (Red Gel)-02.jpg","gallery":["Colgate Toothpaste Maxfresh Spicy Fresh-80G (Red Gel)-02.jpg"],"price":null,"category":"Personal Care"},{"name":"Colgate Vedshakti Ayurvedic Herbal Toothpaste 200 g.jpg","file":"Colgate Vedshakti Ayurvedic Herbal Toothpaste 200 g-1.jpg","gallery":["Colgate Vedshakti Ayurvedic Herbal Toothpaste 200 g-1.jpg","Colgate Vedshakti Ayurvedic Herbal Toothpaste 200 g-2.jpg","Colgate Vedshakti Ayurvedic Herbal Toothpaste 200 g-3.jpg","Colgate Vedshakti Ayurvedic Herbal Toothpaste 200 g-4.jpg","Colgate Vedshakti Ayurvedic Herbal Toothpaste 200 g-5.jpg","Colgate Vedshakti Ayurvedic Herbal Toothpaste 200 g-6.jpg","Colgate Vedshakti Ayurvedic Herbal Toothpaste 200 g-7.jpg","Colgate Vedshakti Ayurvedic Herbal Toothpaste 200 g-8.jpg"],"price":null,"category":"Personal Care"},{"name":"Colgate Vedshakti Ayurvedic Herbal Toothpaste 100 g.jpg","file":"Colgate Vedshakti Ayurvedic Herbal Toothpaste 100 g-1.jpg","gallery":["Colgate Vedshakti Ayurvedic Herbal Toothpaste 100 g-1.jpg","Colgate Vedshakti Ayurvedic Herbal Toothpaste 100 g-2.jpg","Colgate Vedshakti Ayurvedic Herbal Toothpaste 100 g-3.jpg","Colgate Vedshakti Ayurvedic Herbal Toothpaste 100 g-4.jpg","Colgate Vedshakti Ayurvedic Herbal Toothpaste 100 g-6.jpg","Colgate Vedshakti Ayurvedic Herbal Toothpaste 100 g-7.jpg","Colgate Vedshakti Ayurvedic Herbal Toothpaste 100 g-8.jpg"],"price":null,"category":"Personal Care"},{"name":"Colgate Vedshakti Ayurvedic HerbalToothpaste 100 g.jpg","file":"Colgate Vedshakti Ayurvedic HerbalToothpaste 100 g-5.jpg","gallery":["Colgate Vedshakti Ayurvedic HerbalToothpaste 100 g-5.jpg"],"price":null,"category":"Personal Care"},{"name":"Colgate Zig Zag Deep Clean Toothbrush (Medium) 3 pcs.jpg","file":"Colgate Zig Zag Deep Clean Toothbrush (Medium) 3 pcs-01.jpg","gallery":["Colgate Zig Zag Deep Clean Toothbrush (Medium) 3 pcs-01.jpg","Colgate Zig Zag Deep Clean Toothbrush (Medium) 3 pcs-02.jpg","Colgate Zig Zag Deep Clean Toothbrush (Medium) 3 pcs-03.jpg","Colgate Zig Zag Deep Clean Toothbrush (Medium) 3 pcs-04.jpg","Colgate Zig Zag Deep Clean Toothbrush (Medium) 3 pcs-05.jpg","Colgate Zig Zag Deep Clean Toothbrush (Medium) 3 pcs-06.jpg","Colgate Zig Zag Deep Clean Toothbrush (Medium) 3 pcs-07.jpg","Colgate Zig Zag Deep Clean Toothbrush (Medium) 3 pcs-08.jpg","Colgate Zig Zag Deep Clean Toothbrush (Medium) 3 pcs-09.jpg","Colgate Zig Zag Deep Clean Toothbrush (Medium) 3 pcs-10.jpg"],"price":null,"category":"Personal Care"},{"name":"Colin Glass Cleaner 500ml.jpg","file":"Colin Glass Cleaner 500ml-1.jpg","gallery":["Colin Glass Cleaner 500ml-1.jpg","Colin Glass Cleaner 500ml-2.jpg","Colin Glass Cleaner 500ml-3.jpg","Colin Glass Cleaner 500ml-4.jpg","Colin Glass Cleaner 500ml-5.jpg","Colin Glass Cleaner 500ml-6.jpg","Colin Glass Cleaner 500ml-7.jpg","Colin Glass Cleaner 500ml-8.jpg","Colin Glass Cleaner 500ml-9.jpg"],"price":null,"category":"Household Care"},{"name":"Comfort After Wash Fabric Conditioner (Lily Fresh) 210 ml.jpg","file":"Comfort After Wash Fabric Conditioner (Lily Fresh) 210 ml-1.jpg","gallery":["Comfort After Wash Fabric Conditioner (Lily Fresh) 210 ml-1.jpg","Comfort After Wash Fabric Conditioner (Lily Fresh) 210 ml-2.jpg","Comfort After Wash Fabric Conditioner (Lily Fresh) 210 ml-3.jpg","Comfort After Wash Fabric Conditioner (Lily Fresh) 210 ml-4.jpg","Comfort After Wash Fabric Conditioner (Lily Fresh) 210 ml-5.jpg","Comfort After Wash Fabric Conditioner (Lily Fresh) 210 ml-6.jpg","Comfort After Wash Fabric Conditioner (Lily Fresh) 210 ml-7.jpg"],"price":null,"category":"Household Care"},{"name":"Comfort After Wash Fabric Conditioner - Morning Fresh 210 ml.jpg","file":"Comfort After Wash Fabric Conditioner - Morning Fresh 210 ml-1.jpg","gallery":["Comfort After Wash Fabric Conditioner - Morning Fresh 210 ml-1.jpg","Comfort After Wash Fabric Conditioner - Morning Fresh 210 ml-2.jpg","Comfort After Wash Fabric Conditioner - Morning Fresh 210 ml-3.jpg","Comfort After Wash Fabric Conditioner - Morning Fresh 210 ml-4.jpg","Comfort After Wash Fabric Conditioner - Morning Fresh 210 ml-5.jpg","Comfort After Wash Fabric Conditioner - Morning Fresh 210 ml-6.jpg","Comfort After Wash Fabric Conditioner - Morning Fresh 210 ml-7.jpg","Comfort After Wash Fabric Conditioner - Morning Fresh 210 ml-8.jpg"],"price":null,"category":"Household Care"},{"name":"Comfort After Wash Fabric Conditioner - Morning Fresh 430 ml.jpg","file":"Comfort After Wash Fabric Conditioner - Morning Fresh 430 ml-1.jpg","gallery":["Comfort After Wash Fabric Conditioner - Morning Fresh 430 ml-1.jpg","Comfort After Wash Fabric Conditioner - Morning Fresh 430 ml-2.jpg","Comfort After Wash Fabric Conditioner - Morning Fresh 430 ml-3.jpg","Comfort After Wash Fabric Conditioner - Morning Fresh 430 ml-4.jpg","Comfort After Wash Fabric Conditioner - Morning Fresh 430 ml-5.jpg","Comfort After Wash Fabric Conditioner - Morning Fresh 430 ml-6.jpg","Comfort After Wash Fabric Conditioner - Morning Fresh 430 ml-7.jpg","Comfort After Wash Fabric Conditioner - Morning Fresh 430 ml-8.jpg"],"price":null,"category":"Household Care"},{"name":"Cycle Pure Agarbathies Three in One 102g.jpg","file":"Cycle Pure Agarbathies Three in One 102g-1.jpg","gallery":["Cycle Pure Agarbathies Three in One 102g-1.jpg","Cycle Pure Agarbathies Three in One 102g-2.jpg","Cycle Pure Agarbathies Three in One 102g-3.jpg","Cycle Pure Agarbathies Three in One 102g-4.jpg","Cycle Pure Agarbathies Three in One 102g-5.jpg","Cycle Pure Agarbathies Three in One 102g-6.jpg"],"price":null,"category":"Biscuits & Snacks"},{"name":"Cycle Pure Agarbathies Three in One 110g.jpg","file":"Cycle Pure Agarbathies Three in One 110g-1.jpg","gallery":["Cycle Pure Agarbathies Three in One 110g-1.jpg","Cycle Pure Agarbathies Three in One 110g-2.jpg","Cycle Pure Agarbathies Three in One 110g-3.jpg","Cycle Pure Agarbathies Three in One 110g-4.jpg","Cycle Pure Agarbathies Three in One 110g-5.jpg","Cycle Pure Agarbathies Three in One 110g-6.jpg"],"price":null,"category":"Biscuits & Snacks"},{"name":"Cycle Pure Agarbathies Three in One 25g.jpg","file":"Cycle Pure Agarbathies Three in One 25g_page-0001.jpg","gallery":["Cycle Pure Agarbathies Three in One 25g_page-0001.jpg","Cycle Pure Agarbathies Three in One 25g_page-0002.jpg","Cycle Pure Agarbathies Three in One 25g_page-0003.jpg"],"price":null,"category":"Biscuits & Snacks"},{"name":"Cycle Pure Agarbathies Three in One 40g.jpg","file":"Cycle Pure Agarbathies Three in One 40g_page-0001.jpg","gallery":["Cycle Pure Agarbathies Three in One 40g_page-0001.jpg","Cycle Pure Agarbathies Three in One 40g_page-0002.jpg","Cycle Pure Agarbathies Three in One 40g_page-0003.jpg","Cycle Pure Agarbathies Three in One 40g_page-0004.jpg","Cycle Pure Agarbathies Three in One 40g_page-0005.jpg","Cycle Pure Agarbathies Three in One 40g_page-0006.jpg","Cycle Pure Agarbathies Three in One 40g_page-0007.jpg"],"price":null,"category":"Biscuits & Snacks"},{"name":"Cycle Pure Agarbathies Three in One 50g.jpg","file":"Cycle Pure Agarbathies Three in One 50g-1.jpg","gallery":["Cycle Pure Agarbathies Three in One 50g-1.jpg","Cycle Pure Agarbathies Three in One 50g-2.jpg","Cycle Pure Agarbathies Three in One 50g-3.jpg","Cycle Pure Agarbathies Three in One 50g-4.jpg","Cycle Pure Agarbathies Three in One 50g-5.jpg","Cycle Pure Agarbathies Three in One 50g-6.jpg","Cycle Pure Agarbathies Three in One 50g-7.jpg"],"price":null,"category":"Biscuits & Snacks"},{"name":"Cycle Pure Agarbathies Three in One 88g.jpg","file":"Cycle Pure Agarbathies Three in One 88g-1.jpg","gallery":["Cycle Pure Agarbathies Three in One 88g-1.jpg","Cycle Pure Agarbathies Three in One 88g-4.jpg","Cycle Pure Agarbathies Three in One 88g-5.jpg","Cycle Pure Agarbathies Three in One 88g-6.jpg"],"price":null,"category":"Biscuits & Snacks"},{"name":"Cyde Pure Agarbathies Three in One 88g.jpg","file":"Cyde Pure Agarbathies Three in One 88g-2.jpg","gallery":["Cyde Pure Agarbathies Three in One 88g-2.jpg"],"price":null,"category":"Biscuits & Snacks"},{"name":"Cycle Pure Agarbathies Three in One 95g.jpg","file":"Cycle Pure Agarbathies Three in One 95g-1.jpg","gallery":["Cycle Pure Agarbathies Three in One 95g-1.jpg","Cycle Pure Agarbathies Three in One 95g-2.jpg","Cycle Pure Agarbathies Three in One 95g-3.jpg","Cycle Pure Agarbathies Three in One 95g-4.jpg","Cycle Pure Agarbathies Three in One 95g-5.jpg","Cycle Pure Agarbathies Three in One 95g-6.jpg"],"price":null,"category":"Biscuits & Snacks"},{"name":"Cycle Three in One 250g.jpg","file":"Cycle Three in One 250g-1.jpg","gallery":["Cycle Three in One 250g-1.jpg","Cycle Three in One 250g-2.jpg","Cycle Three in One 250g-3.jpg","Cycle Three in One 250g-4.jpg","Cycle Three in One 250g-5.jpg","Cycle Three in One 250g-6.jpg","Cycle Three in One 250g-7.jpg","Cycle Three in One 250g-8.jpg","Cycle Three in One 250g-9.jpg"],"price":null,"category":"Biscuits & Snacks"},{"name":"Dabur Red Herbal Toothpaste 100g.jpg","file":"Dabur Red Herbal Toothpaste 100g-1.jpg","gallery":["Dabur Red Herbal Toothpaste 100g-1.jpg","Dabur Red Herbal Toothpaste 100g-2.jpg","Dabur Red Herbal Toothpaste 100g-3.jpg","Dabur Red Herbal Toothpaste 100g-4.jpg","Dabur Red Herbal Toothpaste 100g-5.jpg","Dabur Red Herbal Toothpaste 100g-6.jpg","Dabur Red Herbal Toothpaste 100g-7.jpg"],"price":null,"category":"Personal Care"},{"name":"Dabur Red Herbal Toothpaste 200g.jpg","file":"Dabur Red Herbal Toothpaste 200g-1.jpg","gallery":["Dabur Red Herbal Toothpaste 200g-1.jpg","Dabur Red Herbal Toothpaste 200g-2.jpg","Dabur Red Herbal Toothpaste 200g-3.jpg","Dabur Red Herbal Toothpaste 200g-4.jpg","Dabur Red Herbal Toothpaste 200g-5.jpg","Dabur Red Herbal Toothpaste 200g-6.jpg","Dabur Red Herbal Toothpaste 200g-7.jpg","Dabur Red Herbal Toothpaste 200g-8.jpg"],"price":null,"category":"Personal Care"},{"name":"Dabur Red Herbal Toothpaste 20g.jpg","file":"Dabur Red Herbal Toothpaste 20g-1.jpg","gallery":["Dabur Red Herbal Toothpaste 20g-1.jpg","Dabur Red Herbal Toothpaste 20g-2.jpg","Dabur Red Herbal Toothpaste 20g-3.jpg","Dabur Red Herbal Toothpaste 20g-4.jpg","Dabur Red Herbal Toothpaste 20g-5.jpg","Dabur Red Herbal Toothpaste 20g-6.jpg"],"price":null,"category":"Personal Care"},{"name":"Dabur Red Herbal Toothpaste 300 g.jpg","file":"Dabur Red Herbal Toothpaste 300 g-1.jpg","gallery":["Dabur Red Herbal Toothpaste 300 g-1.jpg","Dabur Red Herbal Toothpaste 300 g-2.jpg","Dabur Red Herbal Toothpaste 300 g-3.jpg","Dabur Red Herbal Toothpaste 300 g-4.jpg","Dabur Red Herbal Toothpaste 300 g-5.jpg","Dabur Red Herbal Toothpaste 300 g-6.jpg","Dabur Red Herbal Toothpaste 300 g-7.jpg","Dabur Red Herbal Toothpaste 300 g-8.jpg"],"price":null,"category":"Personal Care"},{"name":"Dabur Red Herbal Toothpaste 36g.jpg","file":"Dabur Red Herbal Toothpaste 36g-1.jpg","gallery":["Dabur Red Herbal Toothpaste 36g-1.jpg","Dabur Red Herbal Toothpaste 36g-2.jpg","Dabur Red Herbal Toothpaste 36g-3.jpg","Dabur Red Herbal Toothpaste 36g-4.jpg","Dabur Red Herbal Toothpaste 36g-5.jpg","Dabur Red Herbal Toothpaste 36g-6.jpg","Dabur Red Herbal Toothpaste 36g-7.jpg"],"price":null,"category":"Personal Care"},{"name":"Denver Caliber Deodorant 150 ml.jpg","file":"Denver Caliber Deodorant 150 ml-1.jpg","gallery":["Denver Caliber Deodorant 150 ml-1.jpg","Denver Caliber Deodorant 150 ml-2.jpg","Denver Caliber Deodorant 150 ml-3.jpg","Denver Caliber Deodorant 150 ml-4.jpg","Denver Caliber Deodorant 150 ml-5.jpg","Denver Caliber Deodorant 150 ml-6.jpg","Denver Caliber Deodorant 150 ml-7.jpg","Denver Caliber Deodorant 150 ml-8.jpg"],"price":null,"category":"Personal Care"},{"name":"Denver Hamilton Men's Deodorant 150 ml.jpg","file":"Denver Hamilton Men's Deodorant 150 ml-1.jpg","gallery":["Denver Hamilton Men's Deodorant 150 ml-1.jpg","Denver Hamilton Men's Deodorant 150 ml-2.jpg","Denver Hamilton Men's Deodorant 150 ml-3.jpg","Denver Hamilton Men's Deodorant 150 ml-4.jpg","Denver Hamilton Men's Deodorant 150 ml-5.jpg","Denver Hamilton Men's Deodorant 150 ml-6.jpg","Denver Hamilton Men's Deodorant 150 ml-7.jpg","Denver Hamilton Men's Deodorant 150 ml-8.jpg"],"price":null,"category":"Personal Care"},{"name":"Denver Sporting Club Victor Deodorant Body Spray for men 180ml.jpg","file":"Denver Sporting Club Victor Deodorant Body Spray for men 180ml-1.jpg","gallery":["Denver Sporting Club Victor Deodorant Body Spray for men 180ml-1.jpg","Denver Sporting Club Victor Deodorant Body Spray for men 180ml-2.jpg","Denver Sporting Club Victor Deodorant Body Spray for men 180ml-3.jpg","Denver Sporting Club Victor Deodorant Body Spray for men 180ml-4.jpg","Denver Sporting Club Victor Deodorant Body Spray for men 180ml-5.jpg"],"price":null,"category":"Personal Care"},{"name":"Enchanteur Perfumed Talc 75g.jpg","file":"Enchanteur Perfumed Talc 75g_page-0001.jpg","gallery":["Enchanteur Perfumed Talc 75g_page-0001.jpg","Enchanteur Perfumed Talc 75g_page-0002.jpg","Enchanteur Perfumed Talc 75g_page-0003.jpg","Enchanteur Perfumed Talc 75g_page-0004.jpg","Enchanteur Perfumed Talc 75g_page-0005.jpg","Enchanteur Perfumed Talc 75g_page-0006.jpg","Enchanteur Perfumed Talc 75g_page-0007.jpg"],"price":null,"category":"Personal Care"},{"name":"Exo Ginger Dishwash Bar with Power Of Bio-Enzymes 4 x 90 g.jpg","file":"Exo Ginger Dishwash Bar with Power Of Bio-Enzymes 4 x 90 g-1.jpg","gallery":["Exo Ginger Dishwash Bar with Power Of Bio-Enzymes 4 x 90 g-1.jpg","Exo Ginger Dishwash Bar with Power Of Bio-Enzymes 4 x 90 g-2.jpg","Exo Ginger Dishwash Bar with Power Of Bio-Enzymes 4 x 90 g-3.jpg","Exo Ginger Dishwash Bar with Power Of Bio-Enzymes 4 x 90 g-4.jpg","Exo Ginger Dishwash Bar with Power Of Bio-Enzymes 4 x 90 g-5.jpg"],"price":null,"category":"Household Care"},{"name":"Exo Ginger Dishwashing Tub with Power Of Bio Enzymes 500 g 6.jpg","file":"Exo Ginger Dishwashing Tub with Power Of Bio Enzymes 500 g 6.jpg","gallery":["Exo Ginger Dishwashing Tub with Power Of Bio Enzymes 500 g 6.jpg"],"price":null,"category":"Household Care"},{"name":"Exo Steel Scrubber 1 pc.jpg","file":"Exo Steel Scrubber 1 pc-1.jpg","gallery":["Exo Steel Scrubber 1 pc-1.jpg","Exo Steel Scrubber 1 pc-2.jpg","Exo Steel Scrubber 1 pc-3.jpg","Exo Steel Scrubber 1 pc-4.jpg","Exo Steel Scrubber 1 pc-5.jpg"],"price":null,"category":"Household Care"},{"name":"Fogg Absolute Men's Deodorant 150 ml.jpg","file":"Fogg Absolute Men's Deodorant 150 ml-1.jpg","gallery":["Fogg Absolute Men's Deodorant 150 ml-1.jpg","Fogg Absolute Men's Deodorant 150 ml-2.jpg","Fogg Absolute Men's Deodorant 150 ml-3.jpg","Fogg Absolute Men's Deodorant 150 ml-4.jpg"],"price":null,"category":"Personal Care"},{"name":"Fogg Dynamic Men's Deodorant 150 ml.jpg","file":"Fogg Dynamic Men's Deodorant 150 ml-1.jpg","gallery":["Fogg Dynamic Men's Deodorant 150 ml-1.jpg","Fogg Dynamic Men's Deodorant 150 ml-2.jpg","Fogg Dynamic Men's Deodorant 150 ml-3.jpg","Fogg Dynamic Men's Deodorant 150 ml-4.jpg","Fogg Dynamic Men's Deodorant 150 ml-5.jpg","Fogg Dynamic Men's Deodorant 150 ml-6.jpg","Fogg Dynamic Men's Deodorant 150 ml-7.jpg"],"price":null,"category":"Personal Care"},{"name":"Fogg Napoleon Men's Deodorant 150ml.jpg","file":"Fogg Napoleon Men's Deodorant 150ml-1.jpg","gallery":["Fogg Napoleon Men's Deodorant 150ml-1.jpg","Fogg Napoleon Men's Deodorant 150ml-2.jpg","Fogg Napoleon Men's Deodorant 150ml-3.jpg","Fogg Napoleon Men's Deodorant 150ml-4.jpg","Fogg Napoleon Men's Deodorant 150ml-5.jpg","Fogg Napoleon Men's Deodorant 150ml-6.jpg","Fogg Napoleon Men's Deodorant 150ml-7.jpg"],"price":null,"category":"Personal Care"},{"name":"Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (15 g).jpg","file":"Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (15 g)-1.jpg","gallery":["Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (15 g)-1.jpg","Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (15 g)-2.jpg","Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (15 g)-3.jpg","Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (15 g)-4.jpg","Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (15 g)-5.jpg","Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (15 g)-6.jpg"],"price":null,"category":"Personal Care"},{"name":"Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (9 g).jpg","file":"Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (9 g)-1.jpg","gallery":["Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (9 g)-1.jpg","Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (9 g)-2.jpg","Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (9 g)-3.jpg","Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (9 g)-4.jpg"],"price":null,"category":"Personal Care"},{"name":"Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g.jpg","file":"Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-01.jpg","gallery":["Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-01.jpg","Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-02.jpg","Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-03.jpg","Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-04.jpg","Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-05.jpg","Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-06.jpg","Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-07.jpg","Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-08.jpg","Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-09.jpg","Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-10.jpg","Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-11.jpg","Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-12.jpg"],"price":null,"category":"Personal Care"},{"name":"Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g.jpg","file":"Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g-01.jpg","gallery":["Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g-01.jpg","Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g-02.jpg","Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g-03.jpg","Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g-04.jpg","Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g-05.jpg","Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g-06.jpg","Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g-07.jpg","Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g-08.jpg","Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g-09.jpg","Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g-10.jpg","Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g-11.jpg"],"price":null,"category":"Personal Care"},{"name":"Godrej Fab Top Load Liquid Detergent Refill Pouch 800g.jpg","file":"Godrej Fab Top Load Liquid Detergent Refill Pouch 800g-1.jpg","gallery":["Godrej Fab Top Load Liquid Detergent Refill Pouch 800g-1.jpg","Godrej Fab Top Load Liquid Detergent Refill Pouch 800g-2.jpg","Godrej Fab Top Load Liquid Detergent Refill Pouch 800g-3.jpg","Godrej Fab Top Load Liquid Detergent Refill Pouch 800g-4.jpg","Godrej Fab Top Load Liquid Detergent Refill Pouch 800g-5.jpg","Godrej Fab Top Load Liquid Detergent Refill Pouch 800g-6.jpg","Godrej Fab Top Load Liquid Detergent Refill Pouch 800g-7.jpg"],"price":null,"category":"Household Care"},{"name":"Gokul Santol Pure Sandalwood Talcum Powder 140g.jpg","file":"Gokul Santol Pure Sandalwood Talcum Powder 140g-1.jpg","gallery":["Gokul Santol Pure Sandalwood Talcum Powder 140g-1.jpg","Gokul Santol Pure Sandalwood Talcum Powder 140g-2.jpg","Gokul Santol Pure Sandalwood Talcum Powder 140g-3.jpg","Gokul Santol Pure Sandalwood Talcum Powder 140g-4.jpg","Gokul Santol Pure Sandalwood Talcum Powder 140g-5.jpg"],"price":null,"category":"Personal Care"},{"name":"Good Knight Flash Liquid Mosquito Repellent Machine.jpg","file":"Good Knight Flash Liquid Mosquito Repellent Machine-1.jpg","gallery":["Good Knight Flash Liquid Mosquito Repellent Machine-1.jpg","Good Knight Flash Liquid Mosquito Repellent Machine-2.jpg","Good Knight Flash Liquid Mosquito Repellent Machine-3.jpg","Good Knight Flash Liquid Mosquito Repellent Machine-4.jpg","Good Knight Flash Liquid Mosquito Repellent Machine-5.jpg","Good Knight Flash Liquid Mosquito Repellent Machine-6.jpg"],"price":null,"category":"Household Care"},{"name":"Good Knight Flash Liquid Vaporiser Mosquito Repellent Machine with 2 Refills.jpg","file":"Good Knight Flash Liquid Vaporiser Mosquito Repellent Machine with 2 Refills-1.jpg","gallery":["Good Knight Flash Liquid Vaporiser Mosquito Repellent Machine with 2 Refills-1.jpg","Good Knight Flash Liquid Vaporiser Mosquito Repellent Machine with 2 Refills-2.jpg","Good Knight Flash Liquid Vaporiser Mosquito Repellent Machine with 2 Refills-3.jpg","Good Knight Flash Liquid Vaporiser Mosquito Repellent Machine with 2 Refills-4.jpg","Good Knight Flash Liquid Vaporiser Mosquito Repellent Machine with 2 Refills-5.jpg","Good Knight Flash Liquid Vaporiser Mosquito Repellent Machine with 2 Refills-6.jpg","Good Knight Flash Liquid Vaporiser Mosquito Repellent Machine with 2 Refills-7.jpg"],"price":null,"category":"Household Care"},{"name":"Good Knight Flash Liquid Vaporiser Mosquito Repellent Refill (2 x 45 ml).jpg","file":"Good Knight Flash Liquid Vaporiser Mosquito Repellent Refill (2 x 45 ml)-1.jpg","gallery":["Good Knight Flash Liquid Vaporiser Mosquito Repellent Refill (2 x 45 ml)-1.jpg","Good Knight Flash Liquid Vaporiser Mosquito Repellent Refill (2 x 45 ml)-2.jpg","Good Knight Flash Liquid Vaporiser Mosquito Repellent Refill (2 x 45 ml)-3.jpg","Good Knight Flash Liquid Vaporiser Mosquito Repellent Refill (2 x 45 ml)-4.jpg","Good Knight Flash Liquid Vaporiser Mosquito Repellent Refill (2 x 45 ml)-5.jpg","Good Knight Flash Liquid Vaporiser Mosquito Repellent Refill (2 x 45 ml)-7.jpg","Good Knight Flash Liquid Vaporiser Mosquito Repellent Refill (2 x 45 ml)-8.jpg","Good Knight Flash Liquid Vaporiser Mosquito Repellent Refill (2 x 45 ml)-9.jpg"],"price":null,"category":"Household Care"},{"name":"Good Knight Flash Liquid Vaporiser Mosquito Repellent Refill (2 x 45ml).jpg","file":"Good Knight Flash Liquid Vaporiser Mosquito Repellent Refill (2 x 45ml)-6.jpg","gallery":["Good Knight Flash Liquid Vaporiser Mosquito Repellent Refill (2 x 45ml)-6.jpg"],"price":null,"category":"Household Care"},{"name":"Good Knight Maha Jumbo Mosquito Coil 10 pcs.jpg","file":"Good Knight Maha Jumbo Mosquito Coil 10 pcs-1.jpg","gallery":["Good Knight Maha Jumbo Mosquito Coil 10 pcs-1.jpg","Good Knight Maha Jumbo Mosquito Coil 10 pcs-2.jpg","Good Knight Maha Jumbo Mosquito Coil 10 pcs-3.jpg","Good Knight Maha Jumbo Mosquito Coil 10 pcs-4.jpg"],"price":null,"category":"Household Care"},{"name":"Good Knight Mosquito Fast Card.jpg","file":"Good Knight Mosquito Fast Card-1.jpg","gallery":["Good Knight Mosquito Fast Card-1.jpg","Good Knight Mosquito Fast Card-2.jpg","Good Knight Mosquito Fast Card-3.jpg"],"price":null,"category":"Household Care"},{"name":"Harpic Disinfectant Bathroom Cleaner (Floral) 250ml.jpg","file":"Harpic Disinfectant Bathroom Cleaner (Floral) 250ml-1.jpg","gallery":["Harpic Disinfectant Bathroom Cleaner (Floral) 250ml-1.jpg","Harpic Disinfectant Bathroom Cleaner (Floral) 250ml-2.jpg","Harpic Disinfectant Bathroom Cleaner (Floral) 250ml-3.jpg","Harpic Disinfectant Bathroom Cleaner (Floral) 250ml-4.jpg","Harpic Disinfectant Bathroom Cleaner (Floral) 250ml-5.jpg","Harpic Disinfectant Bathroom Cleaner (Floral) 250ml-6.jpg","Harpic Disinfectant Bathroom Cleaner (Floral) 250ml-7.jpg"],"price":null,"category":"Biscuits & Snacks"},{"name":"Harpic Disinfectant Bathroom Cleaner (Floral) 500ml.jpg","file":"Harpic Disinfectant Bathroom Cleaner (Floral) 500ml-1.jpg","gallery":["Harpic Disinfectant Bathroom Cleaner (Floral) 500ml-1.jpg","Harpic Disinfectant Bathroom Cleaner (Floral) 500ml-2.jpg","Harpic Disinfectant Bathroom Cleaner (Floral) 500ml-3.jpg","Harpic Disinfectant Bathroom Cleaner (Floral) 500ml-4.jpg","Harpic Disinfectant Bathroom Cleaner (Floral) 500ml-5.jpg","Harpic Disinfectant Bathroom Cleaner (Floral) 500ml-6.jpg","Harpic Disinfectant Bathroom Cleaner (Floral) 500ml-7.jpg"],"price":null,"category":"Biscuits & Snacks"},{"name":"Harpic Disinfectant Liquid Toilet Cleaner - Original 500ml.jpg","file":"Harpic Disinfectant Liquid Toilet Cleaner - Original 500ml-1.jpg","gallery":["Harpic Disinfectant Liquid Toilet Cleaner - Original 500ml-1.jpg","Harpic Disinfectant Liquid Toilet Cleaner - Original 500ml-2.jpg","Harpic Disinfectant Liquid Toilet Cleaner - Original 500ml-3.jpg","Harpic Disinfectant Liquid Toilet Cleaner - Original 500ml-4.jpg","Harpic Disinfectant Liquid Toilet Cleaner - Original 500ml-5.jpg","Harpic Disinfectant Liquid Toilet Cleaner - Original 500ml-6.jpg","Harpic Disinfectant Liquid Toilet Cleaner - Original 500ml-7.jpg"],"price":null,"category":"Biscuits & Snacks"},{"name":"Harpic Disinfectant Liquid Toilet Cleaner - Original 200ml.jpg","file":"Harpic Disinfectant Liquid Toilet Cleaner - Original 200ml-1.jpg","gallery":["Harpic Disinfectant Liquid Toilet Cleaner - Original 200ml-1.jpg","Harpic Disinfectant Liquid Toilet Cleaner - Original 200ml-2.jpg","Harpic Disinfectant Liquid Toilet Cleaner - Original 200ml-3.jpg","Harpic Disinfectant Liquid Toilet Cleaner - Original 200ml-4.jpg","Harpic Disinfectant Liquid Toilet Cleaner - Original 200ml-5.jpg","Harpic Disinfectant Liquid Toilet Cleaner - Original 200ml-6.jpg","Harpic Disinfectant Liquid Toilet Cleaner - Original 200ml-7.jpg"],"price":null,"category":"Biscuits & Snacks"},{"name":"Head & Shoulders Anti Dandruff Anti Hairfall Shampoo 180 ml.jpg","file":"Head & Shoulders Anti Dandruff Anti Hairfall Shampoo 180 ml-1.jpg","gallery":["Head & Shoulders Anti Dandruff Anti Hairfall Shampoo 180 ml-1.jpg","Head & Shoulders Anti Dandruff Anti Hairfall Shampoo 180 ml-2.jpg","Head & Shoulders Anti Dandruff Anti Hairfall Shampoo 180 ml-3.jpg","Head & Shoulders Anti Dandruff Anti Hairfall Shampoo 180 ml-4.jpg","Head & Shoulders Anti Dandruff Anti Hairfall Shampoo 180 ml-5.jpg","Head & Shoulders Anti Dandruff Anti Hairfall Shampoo 180 ml-6.jpg","Head & Shoulders Anti Dandruff Anti Hairfall Shampoo 180 ml-7.jpg","Head & Shoulders Anti Dandruff Anti Hairfall Shampoo 180 ml-8.jpg"],"price":null,"category":"Personal Care"},{"name":"Head & Shoulders Cool Menthol Anti Dandruff Shampoo 180 ml.jpg","file":"Head & Shoulders Cool Menthol Anti Dandruff Shampoo 180 ml-1.jpg","gallery":["Head & Shoulders Cool Menthol Anti Dandruff Shampoo 180 ml-1.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 180 ml-2.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 180 ml-3.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 180 ml-4.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 180 ml-5.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 180 ml-6.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 180 ml-7.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 180 ml-8.jpg"],"price":null,"category":"Personal Care"},{"name":"Head & Shoulders Cool Menthol Anti Dandruff Shampoo 340 ml.jpg","file":"Head & Shoulders Cool Menthol Anti Dandruff Shampoo 340 ml-1.jpg","gallery":["Head & Shoulders Cool Menthol Anti Dandruff Shampoo 340 ml-1.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 340 ml-2.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 340 ml-3.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 340 ml-4.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 340 ml-5.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 340 ml-6.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 340 ml-7.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 340 ml-8.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 340 ml-9.jpg"],"price":null,"category":"Personal Care"},{"name":"Head & Shoulders Cool Menthol Anti Dandruff Shampoo 72ml.jpg","file":"Head & Shoulders Cool Menthol Anti Dandruff Shampoo 72ml-1.jpg","gallery":["Head & Shoulders Cool Menthol Anti Dandruff Shampoo 72ml-1.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 72ml-2.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 72ml-3.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 72ml-4.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 72ml-5.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 72ml-6.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 72ml-7.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 72ml-8.jpg","Head & Shoulders Cool Menthol Anti Dandruff Shampoo 72ml-9.jpg"],"price":null,"category":"Personal Care"},{"name":"Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 180 ml.jpg","file":"Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 180 ml-01.jpg","gallery":["Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 180 ml-01.jpg","Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 180 ml-02.jpg","Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 180 ml-03.jpg","Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 180 ml-04.jpg","Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 180 ml-05.jpg","Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 180 ml-06.jpg","Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 180 ml-07.jpg","Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 180 ml-08.jpg","Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 180 ml-09.jpg","Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 180 ml-10.jpg","Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 180 ml-11.jpg"],"price":null,"category":"Personal Care"},{"name":"Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 72 ml.jpg","file":"Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 72 ml-1.jpg","gallery":["Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 72 ml-1.jpg","Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 72 ml-2.jpg","Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 72 ml-3.jpg","Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 72 ml-4.jpg","Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 72 ml-5.jpg","Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 72 ml-6.jpg","Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 72 ml-7.jpg","Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 72 ml-8.jpg","Head & Shoulders Smooth & Silky Anti Dandruff Shampoo 72 ml-9.jpg"],"price":null,"category":"Personal Care"},{"name":"Himalaya Face Aloe Vera Gel 100 ml.jpg","file":"Himalaya Face Aloe Vera Gel 100 ml-1.jpg","gallery":["Himalaya Face Aloe Vera Gel 100 ml-1.jpg","Himalaya Face Aloe Vera Gel 100 ml-2.jpg","Himalaya Face Aloe Vera Gel 100 ml-3.jpg"],"price":null,"category":"Biscuits & Snacks"},{"name":"Lizol Disinfectant Surface & Floor Cleaner (Lavender) 500 ml.jpg","file":"Lizol Disinfectant Surface & Floor Cleaner (Lavender) 500 ml-1.jpg","gallery":["Lizol Disinfectant Surface & Floor Cleaner (Lavender) 500 ml-1.jpg","Lizol Disinfectant Surface & Floor Cleaner (Lavender) 500 ml-2.jpg","Lizol Disinfectant Surface & Floor Cleaner (Lavender) 500 ml-3.jpg","Lizol Disinfectant Surface & Floor Cleaner (Lavender) 500 ml-4.jpg","Lizol Disinfectant Surface & Floor Cleaner (Lavender) 500 ml-5.jpg","Lizol Disinfectant Surface & Floor Cleaner (Lavender) 500 ml-6.jpg"],"price":null,"category":"Biscuits & Snacks"},{"name":"Lizol Disinfectant Surface & Floor Cleaner 200 ml.jpg","file":"Lizol Disinfectant Surface & Floor Cleaner 200 ml-1.jpg","gallery":["Lizol Disinfectant Surface & Floor Cleaner 200 ml-1.jpg","Lizol Disinfectant Surface & Floor Cleaner 200 ml-2.jpg","Lizol Disinfectant Surface & Floor Cleaner 200 ml-3.jpg","Lizol Disinfectant Surface & Floor Cleaner 200 ml-4.jpg","Lizol Disinfectant Surface & Floor Cleaner 200 ml-5.jpg","Lizol Disinfectant Surface & Floor Cleaner 200 ml-6.jpg","Lizol Disinfectant Surface & Floor Cleaner 200 ml-7.jpg","Lizol Disinfectant Surface & Floor Cleaner 200 ml-8.jpg"],"price":null,"category":"Biscuits & Snacks"},{"name":"Lizol Disinfectant Surface & Floor Cleaner 625 ml.jpg","file":"Lizol Disinfectant Surface & Floor Cleaner 625 ml-1.jpg","gallery":["Lizol Disinfectant Surface & Floor Cleaner 625 ml-1.jpg","Lizol Disinfectant Surface & Floor Cleaner 625 ml-2.jpg","Lizol Disinfectant Surface & Floor Cleaner 625 ml-3.jpg","Lizol Disinfectant Surface & Floor Cleaner 625 ml-4.jpg","Lizol Disinfectant Surface & Floor Cleaner 625 ml-5.jpg","Lizol Disinfectant Surface & Floor Cleaner 625 ml-6.jpg","Lizol Disinfectant Surface & Floor Cleaner 625 ml-7.jpg","Lizol Disinfectant Surface & Floor Cleaner 625 ml-8.jpg","Lizol Disinfectant Surface & Floor Cleaner 625 ml-9.jpg"],"price":null,"category":"Biscuits & Snacks"},{"name":"Lux natural soap.jpg","file":"Lux natural soap-1.jpg","gallery":["Lux natural soap-1.jpg","Lux natural soap-2.jpg","Lux natural soap-3.jpg","Lux natural soap-4.jpg","Lux natural soap-5.jpg"],"price":null,"category":"Personal Care"},{"name":"Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 180 ml.jpg","file":"Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 180 ml-1.jpg","gallery":["Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 180 ml-1.jpg","Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 180 ml-2.jpg","Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 180 ml-3.jpg","Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 180 ml-4.jpg","Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 180 ml-5.jpg","Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 180 ml-6.jpg"],"price":null,"category":"Personal Care"},{"name":"Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 40 ml.jpg","file":"Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 40 ml-1.jpg","gallery":["Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 40 ml-1.jpg","Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 40 ml-2.jpg","Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 40 ml-3.jpg","Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 40 ml-4.jpg","Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 40 ml-5.jpg","Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 40 ml-6.jpg"],"price":null,"category":"Personal Care"},{"name":"Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 80 ml.jpg","file":"Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 80 ml-1.jpg","gallery":["Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 80 ml-1.jpg","Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 80 ml-2.jpg","Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 80 ml-3.jpg","Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 80 ml-4.jpg","Meera Anti Dandruff Shampoo with Small Onion & Fenugreek 80 ml-5.jpg"],"price":null,"category":"Personal Care"},{"name":"Meera Badam & Shikakai Hairfall Care Shampoo 180 ml.jpg","file":"Meera Badam & Shikakai Hairfall Care Shampoo 180 ml-1.jpg","gallery":["Meera Badam & Shikakai Hairfall Care Shampoo 180 ml-1.jpg","Meera Badam & Shikakai Hairfall Care Shampoo 180 ml-2.jpg","Meera Badam & Shikakai Hairfall Care Shampoo 180 ml-3.jpg","Meera Badam & Shikakai Hairfall Care Shampoo 180 ml-4.jpg","Meera Badam & Shikakai Hairfall Care Shampoo 180 ml-5.jpg","Meera Badam & Shikakai Hairfall Care Shampoo 180 ml-6.jpg"],"price":null,"category":"Personal Care"},{"name":"Meera Badam & Shikakai Hairfall Care Shampoo 40ml.jpg","file":"Meera Badam & Shikakai Hairfall Care Shampoo 40ml-1.jpg","gallery":["Meera Badam & Shikakai Hairfall Care Shampoo 40ml-1.jpg","Meera Badam & Shikakai Hairfall Care Shampoo 40ml-2.jpg","Meera Badam & Shikakai Hairfall Care Shampoo 40ml-3.jpg","Meera Badam & Shikakai Hairfall Care Shampoo 40ml-4.jpg","Meera Badam & Shikakai Hairfall Care Shampoo 40ml-5.jpg","Meera Badam & Shikakai Hairfall Care Shampoo 40ml-6.jpg"],"price":null,"category":"Personal Care"},{"name":"Meera Badam & Shikakai Hairfall Care Shampoo 80 ml.jpg","file":"Meera Badam & Shikakai Hairfall Care Shampoo 80 ml-1.jpg","gallery":["Meera Badam & Shikakai Hairfall Care Shampoo 80 ml-1.jpg","Meera Badam & Shikakai Hairfall Care Shampoo 80 ml-2.jpg","Meera Badam & Shikakai Hairfall Care Shampoo 80 ml-3.jpg","Meera Badam & Shikakai Hairfall Care Shampoo 80 ml-4.jpg","Meera Badam & Shikakai Hairfall Care Shampoo 80 ml-5.jpg","Meera Badam & Shikakai Hairfall Care Shampoo 80 ml-6.jpg"],"price":null,"category":"Personal Care"},{"name":"Mysore Sandal 3 Soap.jpg","file":"Mysore Sandal 3 Soap-1.jpg","gallery":["Mysore Sandal 3 Soap-1.jpg","Mysore Sandal 3 Soap-2.jpg","Mysore Sandal 3 Soap-3.jpg","Mysore Sandal 3 Soap-4.jpg"],"price":null,"category":"Personal Care"},{"name":"Mysore sandal soap.jpg","file":"Mysore sandal soap-1.jpg","gallery":["Mysore sandal soap-1.jpg","Mysore sandal soap-2.jpg","Mysore sandal soap-3.jpg","Mysore sandal soap-4.jpg","Mysore sandal soap-5.jpg","Mysore sandal soap-6.jpg"],"price":null,"category":"Personal Care"},{"name":"NIVEA Nourishing Lotion Body Milk (5 in 1 Complete Care) 75 ml.jpg","file":"NIVEA Nourishing Lotion Body Milk (5 in 1 Complete Care) 75 ml-1.jpg","gallery":["NIVEA Nourishing Lotion Body Milk (5 in 1 Complete Care) 75 ml-1.jpg","NIVEA Nourishing Lotion Body Milk (5 in 1 Complete Care) 75 ml-2.jpg","NIVEA Nourishing Lotion Body Milk (5 in 1 Complete Care) 75 ml-3.jpg"],"price":null,"category":"Biscuits & Snacks"},{"name":"NIVEA Nourishing Lotion BodyMilk (5 in 1 Complete Care) 120 ml.jpg","file":"NIVEA Nourishing Lotion BodyMilk (5 in 1 Complete Care) 120 ml-1.jpg","gallery":["NIVEA Nourishing Lotion BodyMilk (5 in 1 Complete Care) 120 ml-1.jpg","NIVEA Nourishing Lotion BodyMilk (5 in 1 Complete Care) 120 ml-2.jpg","NIVEA Nourishing Lotion BodyMilk (5 in 1 Complete Care) 120 ml-3.jpg","NIVEA Nourishing Lotion BodyMilk (5 in 1 Complete Care) 120 ml-4.jpg","NIVEA Nourishing Lotion BodyMilk (5 in 1 Complete Care) 120 ml-5.jpg"],"price":null,"category":"Biscuits & Snacks"},{"name":"Nature Power Papaya Beauty Soap.jpg","file":"Nature Power Papaya Beauty Soap-1.jpg","gallery":["Nature Power Papaya Beauty Soap-1.jpg","Nature Power Papaya Beauty Soap-2.jpg","Nature Power Papaya Beauty Soap-3.jpg"],"price":null,"category":"Personal Care"},{"name":"POND's Bright Beauty with SPF 15 PA++ (35 g).jpg","file":"POND's Bright Beauty with SPF 15 PA++ (35 g)-1.jpg","gallery":["POND's Bright Beauty with SPF 15 PA++ (35 g)-1.jpg","POND's Bright Beauty with SPF 15 PA++ (35 g)-2.jpg","POND's Bright Beauty with SPF 15 PA++ (35 g)-3.jpg","POND's Bright Beauty with SPF 15 PA++ (35 g)-4.jpg","POND's Bright Beauty with SPF 15 PA++ (35 g)-5.jpg","POND's Bright Beauty with SPF 15 PA++ (35 g)-6.jpg","POND's Bright Beauty with SPF 15 PA++ (35 g)-7.jpg","POND's Bright Beauty with SPF 15 PA++ (35 g)-8.jpg"],"price":null,"category":"Personal Care"},{"name":"POND's Bright Beauty with SPF 15 PA++ (50 g).jpg","file":"POND's Bright Beauty with SPF 15 PA++ (50 g)-1.jpg","gallery":["POND's Bright Beauty with SPF 15 PA++ (50 g)-1.jpg","POND's Bright Beauty with SPF 15 PA++ (50 g)-2.jpg","POND's Bright Beauty with SPF 15 PA++ (50 g)-3.jpg","POND's Bright Beauty with SPF 15 PA++ (50 g)-4.jpg","POND's Bright Beauty with SPF 15 PA++ (50 g)-5.jpg","POND's Bright Beauty with SPF 15 PA++ (50 g)-6.jpg","POND's Bright Beauty with SPF 15 PA++ (50 g)-7.jpg","POND's Bright Beauty with SPF 15 PA++ (50 g)-8.jpg"],"price":null,"category":"Personal Care"},{"name":"Parachute 100% Pure Coconut Oil 100ml.jpg","file":"Parachute 100% Pure Coconut Oil 100ml-1.jpg","gallery":["Parachute 100% Pure Coconut Oil 100ml-1.jpg","Parachute 100% Pure Coconut Oil 100ml-2.jpg","Parachute 100% Pure Coconut Oil 100ml-3.jpg","Parachute 100% Pure Coconut Oil 100ml-4.jpg","Parachute 100% Pure Coconut Oil 100ml-5.jpg","Parachute 100% Pure Coconut Oil 100ml-6.jpg"],"price":null,"category":"Personal Care"},{"name":"Parachute 100% Pure Coconut Oil 175ml.jpg","file":"Parachute 100% Pure Coconut Oil 175ml-1.jpg","gallery":["Parachute 100% Pure Coconut Oil 175ml-1.jpg","Parachute 100% Pure Coconut Oil 175ml-2.jpg","Parachute 100% Pure Coconut Oil 175ml-3.jpg","Parachute 100% Pure Coconut Oil 175ml-4.jpg","Parachute 100% Pure Coconut Oil 175ml-5.jpg","Parachute 100% Pure Coconut Oil 175ml-6.jpg"],"price":null,"category":"Personal Care"},{"name":"Parachute 100% Pure Coconut Oil 20ml.jpg","file":"Parachute 100% Pure Coconut Oil 20ml-1.jpg","gallery":["Parachute 100% Pure Coconut Oil 20ml-1.jpg","Parachute 100% Pure Coconut Oil 20ml-2.jpg","Parachute 100% Pure Coconut Oil 20ml-3.jpg","Parachute 100% Pure Coconut Oil 20ml-4.jpg"],"price":null,"category":"Personal Care"},{"name":"Parachute 100% Pure Coconut Oil 250ml.jpg","file":"Parachute 100% Pure Coconut Oil 250ml-1.jpg","gallery":["Parachute 100% Pure Coconut Oil 250ml-1.jpg","Parachute 100% Pure Coconut Oil 250ml-2.jpg","Parachute 100% Pure Coconut Oil 250ml-3.jpg","Parachute 100% Pure Coconut Oil 250ml-4.jpg","Parachute 100% Pure Coconut Oil 250ml-5.jpg","Parachute 100% Pure Coconut Oil 250ml-6.jpg"],"price":null,"category":"Personal Care"},{"name":"Parachute 100% Pure Coconut Oil 40ml.jpg","file":"Parachute 100% Pure Coconut Oil 40ml-1.jpg","gallery":["Parachute 100% Pure Coconut Oil 40ml-1.jpg","Parachute 100% Pure Coconut Oil 40ml-2.jpg","Parachute 100% Pure Coconut Oil 40ml-3.jpg","Parachute 100% Pure Coconut Oil 40ml-4.jpg"],"price":null,"category":"Personal Care"},{"name":"Parachute 100% Pure Coconut Oil 500ml.jpg","file":"Parachute 100% Pure Coconut Oil 500ml-1.jpg","gallery":["Parachute 100% Pure Coconut Oil 500ml-1.jpg","Parachute 100% Pure Coconut Oil 500ml-2.jpg","Parachute 100% Pure Coconut Oil 500ml-3.jpg","Parachute 100% Pure Coconut Oil 500ml-4.jpg","Parachute 100% Pure Coconut Oil 500ml-5.jpg","Parachute 100% Pure Coconut Oil 500ml-6.jpg"],"price":null,"category":"Personal Care"},{"name":"Parachute Pure Coconut Oil 1 ltr.jpg","file":"Parachute Pure Coconut Oil 1 ltr-1.jpg","gallery":["Parachute Pure Coconut Oil 1 ltr-1.jpg"],"price":null,"category":"Personal Care"},{"name":"Parachute Pure Coconut Oil 1 Itr.jpg","file":"Parachute Pure Coconut Oil 1 Itr-2.jpg","gallery":["Parachute Pure Coconut Oil 1 Itr-2.jpg","Parachute Pure Coconut Oil 1 Itr-3.jpg","Parachute Pure Coconut Oil 1 Itr-4.jpg","Parachute Pure Coconut Oil 1 Itr-5.jpg","Parachute Pure Coconut Oil 1 Itr-6.jpg","Parachute Pure Coconut Oil 1 Itr-7.jpg","Parachute Pure Coconut Oil 1 Itr-8.jpg","Parachute Pure Coconut Oil 1 Itr-9.jpg"],"price":null,"category":"Personal Care"},{"name":"Pitambari Copper & Brass Metal Dishwash Powder (200 g).jpg","file":"Pitambari Copper & Brass Metal Dishwash Powder (200 g)-1.jpg","gallery":["Pitambari Copper & Brass Metal Dishwash Powder (200 g)-1.jpg","Pitambari Copper & Brass Metal Dishwash Powder (200 g)-2.jpg","Pitambari Copper & Brass Metal Dishwash Powder (200 g)-3.jpg","Pitambari Copper & Brass Metal Dishwash Powder (200 g)-4.jpg"],"price":null,"category":"Household Care"},{"name":"Pond's Bright Beauty Light Creme Body Lotion 90ml.jpg","file":"Pond's Bright Beauty Light Creme Body Lotion 90ml-1.jpg","gallery":["Pond's Bright Beauty Light Creme Body Lotion 90ml-1.jpg","Pond's Bright Beauty Light Creme Body Lotion 90ml-2.jpg","Pond's Bright Beauty Light Creme Body Lotion 90ml-3.jpg"],"price":null,"category":"Personal Care"},{"name":"Pond's Bright Beauty Spot-Less Glow Face Wash 50 g.jpg","file":"Pond's Bright Beauty Spot-Less Glow Face Wash 50 g-1.jpg","gallery":["Pond's Bright Beauty Spot-Less Glow Face Wash 50 g-1.jpg","Pond's Bright Beauty Spot-Less Glow Face Wash 50 g-2.jpg","Pond's Bright Beauty Spot-Less Glow Face Wash 50 g-3.jpg","Pond's Bright Beauty Spot-Less Glow Face Wash 50 g-4.jpg","Pond's Bright Beauty Spot-Less Glow Face Wash 50 g-5.jpg","Pond's Bright Beauty Spot-Less Glow Face Wash 50 g-6.jpg","Pond's Bright Beauty Spot-Less Glow Face Wash 50 g-7.jpg"],"price":null,"category":"Personal Care"},{"name":"Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g.jpg","file":"Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g-01.jpg","gallery":["Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g-01.jpg","Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g-02.jpg","Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g-03.jpg","Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g-04.jpg","Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g-05.jpg","Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g-06.jpg","Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g-07.jpg","Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g-08.jpg","Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g-09.jpg","Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g-10.jpg"],"price":null,"category":"Personal Care"},{"name":"Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 50g.jpg","file":"Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 50g-1.jpg","gallery":["Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 50g-1.jpg","Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 50g-2.jpg","Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 50g-3.jpg","Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 50g-4.jpg","Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 50g-5.jpg","Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 50g-6.jpg"],"price":null,"category":"Personal Care"},{"name":"Rin Detergent Bar 120g.jpg","file":"Rin Detergent Bar 120g-1.jpg","gallery":["Rin Detergent Bar 120g-1.jpg","Rin Detergent Bar 120g-2.jpg","Rin Detergent Bar 120g-3.jpg","Rin Detergent Bar 120g-4.jpg","Rin Detergent Bar 120g-5.jpg","Rin Detergent Bar 120g-6.jpg","Rin Detergent Bar 120g-7.jpg","Rin Detergent Bar 120g-8.jpg","Rin Detergent Bar 120g-8.jpg"],"price":null,"category":"Household Care"},{"name":"Rin Detergent Bar 230g.jpg","file":"Rin Detergent Bar 230g-1.jpg","gallery":["Rin Detergent Bar 230g-1.jpg","Rin Detergent Bar 230g-2.jpg","Rin Detergent Bar 230g-3.jpg","Rin Detergent Bar 230g-4.jpg","Rin Detergent Bar 230g-5.jpg","Rin Detergent Bar 230g-6.jpg","Rin Detergent Bar 230g-7.jpg","Rin Detergent Bar 230g-1.jpg","Rin Detergent Bar 230g-2.jpg","Rin Detergent Bar 230g-3.jpg","Rin Detergent Bar 230g-4.jpg","Rin Detergent Bar 230g-5.jpg","Rin Detergent Bar 230g-6.jpg","Rin Detergent Bar 230g-7.jpg"],"price":null,"category":"Household Care"},{"name":"Rin Matic Top Load Liquid Detergent 850 g.jpg","file":"Rin Matic Top Load Liquid Detergent 850 g-1.jpg","gallery":["Rin Matic Top Load Liquid Detergent 850 g-1.jpg","Rin Matic Top Load Liquid Detergent 850 g-2.jpg","Rin Matic Top Load Liquid Detergent 850 g-3.jpg","Rin Matic Top Load Liquid Detergent 850 g-4.jpg","Rin Matic Top Load Liquid Detergent 850 g-5.jpg","Rin Matic Top Load Liquid Detergent 850 g-6.jpg","Rin Matic Top Load Liquid Detergent 850 g-7.jpg","Rin Matic Top Load Liquid Detergent 850 g-8.jpg","Rin Matic Top Load Liquid Detergent 850 g-9.jpg"],"price":null,"category":"Household Care"},{"name":"Santoor Fresh Skin Aloe Vera & Lime Soap 6 x 125 g.jpg","file":"Santoor Fresh Skin Aloe Vera & Lime Soap 6 x 125 g-1.jpg","gallery":["Santoor Fresh Skin Aloe Vera & Lime Soap 6 x 125 g-1.jpg","Santoor Fresh Skin Aloe Vera & Lime Soap 6 x 125 g-2.jpg","Santoor Fresh Skin Aloe Vera & Lime Soap 6 x 125 g-3.jpg","Santoor Fresh Skin Aloe Vera & Lime Soap 6 x 125 g-4.jpg","Santoor Fresh Skin Aloe Vera & Lime Soap 6 x 125 g-5.jpg","Santoor Fresh Skin Aloe Vera & Lime Soap 6 x 125 g-6.jpg","Santoor Fresh Skin Aloe Vera & Lime Soap 6 x 125 g-7.jpg"],"price":null,"category":"Personal Care"},{"name":"Santoor Skin Softening Sandal & Almond Milk Soap 5 x 125 g.jpg","file":"Santoor Skin Softening Sandal & Almond Milk Soap 5 x 125 g-1.jpg","gallery":["Santoor Skin Softening Sandal & Almond Milk Soap 5 x 125 g-1.jpg","Santoor Skin Softening Sandal & Almond Milk Soap 5 x 125 g-2.jpg","Santoor Skin Softening Sandal & Almond Milk Soap 5 x 125 g-3.jpg","Santoor Skin Softening Sandal & Almond Milk Soap 5 x 125 g-4.jpg","Santoor Skin Softening Sandal & Almond Milk Soap 5 x 125 g-5.jpg"],"price":null,"category":"Personal Care"},{"name":"Sensodyne Rapid Relief Sensitive Toothpaste 40g.jpg","file":"Sensodyne Rapid Relief Sensitive Toothpaste 40g-1.jpg","gallery":["Sensodyne Rapid Relief Sensitive Toothpaste 40g-1.jpg","Sensodyne Rapid Relief Sensitive Toothpaste 40g-2.jpg","Sensodyne Rapid Relief Sensitive Toothpaste 40g-3.jpg","Sensodyne Rapid Relief Sensitive Toothpaste 40g-4.jpg","Sensodyne Rapid Relief Sensitive Toothpaste 40g-5.jpg","Sensodyne Rapid Relief Sensitive Toothpaste 40g-6.jpg","Sensodyne Rapid Relief Sensitive Toothpaste 40g-7.jpg","Sensodyne Rapid Relief Sensitive Toothpaste 40g-8.jpg","Sensodyne Rapid Relief Sensitive Toothpaste 40g-9.jpg"],"price":null,"category":"Personal Care"},{"name":"Sensodyne Rapid Relief Sensitive Toothpaste 80g.jpg","file":"Sensodyne Rapid Relief Sensitive Toothpaste 80g-01.jpg","gallery":["Sensodyne Rapid Relief Sensitive Toothpaste 80g-01.jpg","Sensodyne Rapid Relief Sensitive Toothpaste 80g-02.jpg","Sensodyne Rapid Relief Sensitive Toothpaste 80g-03.jpg","Sensodyne Rapid Relief Sensitive Toothpaste 80g-04.jpg","Sensodyne Rapid Relief Sensitive Toothpaste 80g-05.jpg","Sensodyne Rapid Relief Sensitive Toothpaste 80g-06.jpg","Sensodyne Rapid Relief Sensitive Toothpaste 80g-07.jpg","Sensodyne Rapid Relief Sensitive Toothpaste 80g-08.jpg","Sensodyne Rapid Relief Sensitive Toothpaste 80g-09.jpg","Sensodyne Rapid Relief Sensitive Toothpaste 80g-10.jpg"],"price":null,"category":"Personal Care"},{"name":"Smart and Handsome Men Bright ChargeFace Cream 60 g.jpg","file":"Smart and Handsome Men Bright ChargeFace Cream 60 g-01.jpg","gallery":["Smart and Handsome Men Bright ChargeFace Cream 60 g-01.jpg","Smart and Handsome Men Bright ChargeFace Cream 60 g-02.jpg","Smart and Handsome Men Bright ChargeFace Cream 60 g-03.jpg","Smart and Handsome Men Bright ChargeFace Cream 60 g-04.jpg","Smart and Handsome Men Bright ChargeFace Cream 60 g-05.jpg","Smart and Handsome Men Bright ChargeFace Cream 60 g-06.jpg","Smart and Handsome Men Bright ChargeFace Cream 60 g-07.jpg","Smart and Handsome Men Bright ChargeFace Cream 60 g-09.jpg","Smart and Handsome Men Bright ChargeFace Cream 60 g-10.jpg","Smart and Handsome Men Bright ChargeFace Cream 60 g-11.jpg"],"price":null,"category":"Personal Care"},{"name":"Smart and Handsome Men Bright Chargeface Cream 60 g.jpg","file":"Smart and Handsome Men Bright Chargeface Cream 60 g-08.jpg","gallery":["Smart and Handsome Men Bright Chargeface Cream 60 g-08.jpg"],"price":null,"category":"Personal Care"},{"name":"Softouch 2X French Perfume Fabric Conditioner 200 ml.jpg","file":"Softouch 2X French Perfume Fabric Conditioner 200 ml-1.jpg","gallery":["Softouch 2X French Perfume Fabric Conditioner 200 ml-1.jpg","Softouch 2X French Perfume Fabric Conditioner 200 ml-2.jpg","Softouch 2X French Perfume Fabric Conditioner 200 ml-3.jpg","Softouch 2X French Perfume Fabric Conditioner 200 ml-4.jpg"],"price":null,"category":"Household Care"},{"name":"Sunsilk Stunning Black Shine Shampo 80 ml.jpg","file":"Sunsilk Stunning Black Shine Shampo 80 ml-1.jpg","gallery":["Sunsilk Stunning Black Shine Shampo 80 ml-1.jpg","Sunsilk Stunning Black Shine Shampo 80 ml-2.jpg","Sunsilk Stunning Black Shine Shampo 80 ml-3.jpg","Sunsilk Stunning Black Shine Shampo 80 ml-4.jpg","Sunsilk Stunning Black Shine Shampo 80 ml-5.jpg","Sunsilk Stunning Black Shine Shampo 80 ml-6.jpg","Sunsilk Stunning Black Shine Shampo 80 ml-7.jpg","Sunsilk Stunning Black Shine Shampo 80 ml-8.jpg"],"price":null,"category":"Personal Care"},{"name":"Sunsilk Stunning Black Shine Shampoo 180 ml.jpg","file":"Sunsilk Stunning Black Shine Shampoo 180 ml-1.jpg","gallery":["Sunsilk Stunning Black Shine Shampoo 180 ml-1.jpg","Sunsilk Stunning Black Shine Shampoo 180 ml-2.jpg","Sunsilk Stunning Black Shine Shampoo 180 ml-3.jpg","Sunsilk Stunning Black Shine Shampoo 180 ml-4.jpg","Sunsilk Stunning Black Shine Shampoo 180 ml-5.jpg","Sunsilk Stunning Black Shine Shampoo 180 ml-6.jpg","Sunsilk Stunning Black Shine Shampoo 180 ml-7.jpg","Sunsilk Stunning Black Shine Shampoo 180 ml-8.jpg"],"price":null,"category":"Personal Care"},{"name":"Sunsilk Stunning Black Shine Shampoo 350 ml.jpg","file":"Sunsilk Stunning Black Shine Shampoo 350 ml-1.jpg","gallery":["Sunsilk Stunning Black Shine Shampoo 350 ml-1.jpg","Sunsilk Stunning Black Shine Shampoo 350 ml-2.jpg","Sunsilk Stunning Black Shine Shampoo 350 ml-3.jpg","Sunsilk Stunning Black Shine Shampoo 350 ml-4.jpg","Sunsilk Stunning Black Shine Shampoo 350 ml-5.jpg","Sunsilk Stunning Black Shine Shampoo 350 ml-6.jpg","Sunsilk Stunning Black Shine Shampoo 350 ml-7.jpg","Sunsilk Stunning Black Shine Shampoo 350 ml-8.jpg","Sunsilk Stunning Black Shine Shampoo 350 ml-1.jpg","Sunsilk Stunning Black Shine Shampoo 350 ml-2.jpg","Sunsilk Stunning Black Shine Shampoo 350 ml-3.jpg","Sunsilk Stunning Black Shine Shampoo 350 ml-4.jpg","Sunsilk Stunning Black Shine Shampoo 350 ml-5.jpg","Sunsilk Stunning Black Shine Shampoo 350 ml-6.jpg","Sunsilk Stunning Black Shine Shampoo 350 ml-7.jpg","Sunsilk Stunning Black Shine Shampoo 350 ml-8.jpg","Sunsilk Stunning Black Shine Shampoo 350 ml-9.jpg"],"price":null,"category":"Personal Care"},{"name":"Surf Excel Easy Wash Detergent Powder 1kg.jpg","file":"Surf Excel Easy Wash Detergent Powder 1kg-1.jpg","gallery":["Surf Excel Easy Wash Detergent Powder 1kg-1.jpg","Surf Excel Easy Wash Detergent Powder 1kg-2.jpg","Surf Excel Easy Wash Detergent Powder 1kg-3.jpg","Surf Excel Easy Wash Detergent Powder 1kg-4.jpg","Surf Excel Easy Wash Detergent Powder 1kg-5.jpg","Surf Excel Easy Wash Detergent Powder 1kg-6.jpg"],"price":null,"category":"Household Care"},{"name":"Surf Excel Quick Wash Detergent Powder 1kg.jpg","file":"Surf Excel Quick Wash Detergent Powder 1kg-1.jpg","gallery":["Surf Excel Quick Wash Detergent Powder 1kg-1.jpg","Surf Excel Quick Wash Detergent Powder 1kg-2.jpg","Surf Excel Quick Wash Detergent Powder 1kg-3.jpg","Surf Excel Quick Wash Detergent Powder 1kg-4.jpg","Surf Excel Quick Wash Detergent Powder 1kg-5.jpg","Surf Excel Quick Wash Detergent Powder 1kg-6.jpg"],"price":null,"category":"Household Care"},{"name":"Surf Excel Quick Wash Detergent Powder 10 rupees.jpg","file":"Surf Excel Quick Wash Detergent Powder 10 rupees-1.jpg","gallery":["Surf Excel Quick Wash Detergent Powder 10 rupees-1.jpg"],"price":null,"category":"Household Care"},{"name":"Surf Excel Quick Wash Detergent Powder 500 g.jpg","file":"Surf Excel Quick Wash Detergent Powder 500 g-1.jpg","gallery":["Surf Excel Quick Wash Detergent Powder 500 g-1.jpg","Surf Excel Quick Wash Detergent Powder 500 g-2.jpg","Surf Excel Quick Wash Detergent Powder 500 g-3.jpg","Surf Excel Quick Wash Detergent Powder 500 g-4.jpg","Surf Excel Quick Wash Detergent Powder 500 g-5.jpg","Surf Excel Quick Wash Detergent Powder 500 g-6.jpg","Surf Excel Quick Wash Detergent Powder 500 g-7.jpg"],"price":null,"category":"Household Care"},{"name":"Surf Excel Stain Eraser Detergent Bar 145 g.jpg","file":"Surf Excel Stain Eraser Detergent Bar 145 g-1.jpg","gallery":["Surf Excel Stain Eraser Detergent Bar 145 g-1.jpg","Surf Excel Stain Eraser Detergent Bar 145 g-2.jpg","Surf Excel Stain Eraser Detergent Bar 145 g-3.jpg","Surf Excel Stain Eraser Detergent Bar 145 g-4.jpg","Surf Excel Stain Eraser Detergent Bar 145 g-5.jpg","Surf Excel Stain Eraser Detergent Bar 145 g-6.jpg","Surf Excel Stain Eraser Detergent Bar 145 g-7.jpg","Surf Excel Stain Eraser Detergent Bar 145 g-8.jpg","Surf Excel Stain Eraser Detergent Bar 145 g-9.jpg"],"price":null,"category":"Household Care"},{"name":"Surf Excel Stain Eraser Detergent Bar 84 g.jpg","file":"Surf Excel Stain Eraser Detergent Bar 84 g-1.jpg","gallery":["Surf Excel Stain Eraser Detergent Bar 84 g-1.jpg","Surf Excel Stain Eraser Detergent Bar 84 g-2.jpg","Surf Excel Stain Eraser Detergent Bar 84 g-3.jpg","Surf Excel Stain Eraser Detergent Bar 84 g-4.jpg","Surf Excel Stain Eraser Detergent Bar 84 g-5.jpg","Surf Excel Stain Eraser Detergent Bar 84 g-6.jpg"],"price":null,"category":"Household Care"},{"name":"Surf Excel Top Load Liquid Detergent 1 Itr.jpg","file":"Surf Excel Top Load Liquid Detergent 1 Itr-1.jpg","gallery":["Surf Excel Top Load Liquid Detergent 1 Itr-1.jpg","Surf Excel Top Load Liquid Detergent 1 Itr-2.jpg","Surf Excel Top Load Liquid Detergent 1 Itr-3.jpg","Surf Excel Top Load Liquid Detergent 1 Itr-4.jpg","Surf Excel Top Load Liquid Detergent 1 Itr-5.jpg","Surf Excel Top Load Liquid Detergent 1 Itr-6.jpg","Surf Excel Top Load Liquid Detergent 1 Itr-7.jpg","Surf Excel Top Load Liquid Detergent 1 Itr-8.jpg"],"price":null,"category":"Household Care"},{"name":"Surf Excel Top Load Liquid Detergent 900g.jpg","file":"Surf Excel Top Load Liquid Detergent 900g-1.jpg","gallery":["Surf Excel Top Load Liquid Detergent 900g-1.jpg","Surf Excel Top Load Liquid Detergent 900g-2.jpg","Surf Excel Top Load Liquid Detergent 900g-3.jpg","Surf Excel Top Load Liquid Detergent 900g-4.jpg","Surf Excel Top Load Liquid Detergent 900g-5.jpg","Surf Excel Top Load Liquid Detergent 900g-6.jpg","Surf Excel Top Load Liquid Detergent 900g-7.jpg"],"price":null,"category":"Household Care"},{"name":"Tide Deep Clean Washing Detergent Powder Jasmine & Rose 3kg.jpg","file":"Tide Deep Clean Washing Detergent Powder Jasmine & Rose 3kg-1.jpg","gallery":["Tide Deep Clean Washing Detergent Powder Jasmine & Rose 3kg-1.jpg","Tide Deep Clean Washing Detergent Powder Jasmine & Rose 3kg-2.jpg","Tide Deep Clean Washing Detergent Powder Jasmine & Rose 3kg-3.jpg","Tide Deep Clean Washing Detergent Powder Jasmine & Rose 3kg-4.jpg","Tide Deep Clean Washing Detergent Powder Jasmine & Rose 3kg-5.jpg","Tide Deep Clean Washing Detergent Powder Jasmine & Rose 3kg-7.jpg","Tide Deep Clean Washing Detergent Powder Jasmine & Rose 3kg-6.jpg"],"price":null,"category":"Household Care"},{"name":"Tide Deep Clean Washing Detergent Powder Jasmine & Rose 970g.jpg","file":"Tide Deep Clean Washing Detergent Powder Jasmine & Rose 970g-1.jpg","gallery":["Tide Deep Clean Washing Detergent Powder Jasmine & Rose 970g-1.jpg","Tide Deep Clean Washing Detergent Powder Jasmine & Rose 970g-2.jpg","Tide Deep Clean Washing Detergent Powder Jasmine & Rose 970g-3.jpg","Tide Deep Clean Washing Detergent Powder Jasmine & Rose 970g-4.jpg","Tide Deep Clean Washing Detergent Powder Jasmine & Rose 970g-5.jpg","Tide Deep Clean Washing Detergent Powder Jasmine & Rose 970g-6.jpg","Tide Deep Clean Washing Detergent Powder Jasmine & Rose 970g-7.jpg"],"price":null,"category":"Household Care"},{"name":"Tide Matic Liquid Detergent Front Load 850ml.jpg","file":"Tide Matic Liquid Detergent Front Load 850ml-1.jpg","gallery":["Tide Matic Liquid Detergent Front Load 850ml-1.jpg","Tide Matic Liquid Detergent Front Load 850ml-2.jpg","Tide Matic Liquid Detergent Front Load 850ml-3.jpg","Tide Matic Liquid Detergent Front Load 850ml-4.jpg","Tide Matic Liquid Detergent Front Load 850ml-5.jpg"],"price":null,"category":"Household Care"},{"name":"Vaseline Total Moisture Cocoa Glow Body Lotion 100ml.jpg","file":"Vaseline Total Moisture Cocoa Glow Body Lotion 100ml-1.jpg","gallery":["Vaseline Total Moisture Cocoa Glow Body Lotion 100ml-1.jpg","Vaseline Total Moisture Cocoa Glow Body Lotion 100ml-2.jpg","Vaseline Total Moisture Cocoa Glow Body Lotion 100ml-3.jpg","Vaseline Total Moisture Cocoa Glow Body Lotion 100ml-4.jpg"],"price":null,"category":"Personal Care"},{"name":"Vatika Enriched Coconut Hair Oil 150ml.jpg","file":"Vatika Enriched Coconut Hair Oil 150ml_page-0001.jpg","gallery":["Vatika Enriched Coconut Hair Oil 150ml_page-0001.jpg","Vatika Enriched Coconut Hair Oil 150ml_page-0002.jpg","Vatika Enriched Coconut Hair Oil 150ml_page-0003.jpg","Vatika Enriched Coconut Hair Oil 150ml_page-0004.jpg","Vatika Enriched Coconut Hair Oil 150ml_page-0005.jpg","Vatika Enriched Coconut Hair Oil 150ml_page-0006.jpg","Vatika Enriched Coconut Hair Oil 150ml_page-0007.jpg","Vatika Enriched Coconut Hair Oil 150ml_page-0008.jpg","Vatika Enriched Coconut Hair Oil 150ml_page-0009.jpg","Vatika Enriched Coconut Hair Oil 150ml_page-0010.jpg"],"price":null,"category":"Personal Care"},{"name":"Vatika Enriched Coconut Hair Oil 300 ml.jpg","file":"Vatika Enriched Coconut Hair Oil 300 ml_page-0001.jpg","gallery":["Vatika Enriched Coconut Hair Oil 300 ml_page-0001.jpg","Vatika Enriched Coconut Hair Oil 300 ml_page-0002.jpg","Vatika Enriched Coconut Hair Oil 300 ml_page-0003.jpg","Vatika Enriched Coconut Hair Oil 300 ml_page-0004.jpg","Vatika Enriched Coconut Hair Oil 300 ml_page-0005.jpg","Vatika Enriched Coconut Hair Oil 300 ml_page-0006.jpg","Vatika Enriched Coconut Hair Oil 300 ml_page-0007.jpg","Vatika Enriched Coconut Hair Oil 300 ml_page-0008.jpg","Vatika Enriched Coconut Hair Oil 300 ml_page-0009.jpg"],"price":null,"category":"Personal Care"},{"name":"Vatika Enriched Coconut Hair Oil 75ml.jpg","file":"Vatika Enriched Coconut Hair Oil 75ml_page-0001.jpg","gallery":["Vatika Enriched Coconut Hair Oil 75ml_page-0001.jpg","Vatika Enriched Coconut Hair Oil 75ml_page-0002.jpg","Vatika Enriched Coconut Hair Oil 75ml_page-0003.jpg","Vatika Enriched Coconut Hair Oil 75ml_page-0004.jpg","Vatika Enriched Coconut Hair Oil 75ml_page-0005.jpg","Vatika Enriched Coconut Hair Oil 75ml_page-0006.jpg","Vatika Enriched Coconut Hair Oil 75ml_page-0007.jpg","Vatika Enriched Coconut Hair Oil 75ml_page-0008.jpg","Vatika Enriched Coconut Hair Oil 75ml_page-0009.jpg"],"price":null,"category":"Personal Care"},{"name":"Vatika_Enriched_Coconut_Hair_Oil_75ml.jpg","file":"Vatika_Enriched_Coconut_Hair_Oil_75ml_page-0001.jpg","gallery":["Vatika_Enriched_Coconut_Hair_Oil_75ml_page-0001.jpg","Vatika_Enriched_Coconut_Hair_Oil_75ml_page-0002.jpg","Vatika_Enriched_Coconut_Hair_Oil_75ml_page-0003.jpg","Vatika_Enriched_Coconut_Hair_Oil_75ml_page-0004.jpg","Vatika_Enriched_Coconut_Hair_Oil_75ml_page-0005.jpg","Vatika_Enriched_Coconut_Hair_Oil_75ml_page-0006.jpg","Vatika_Enriched_Coconut_Hair_Oil_75ml_page-0007.jpg","Vatika_Enriched_Coconut_Hair_Oil_75ml_page-0008.jpg","Vatika_Enriched_Coconut_Hair_Oil_75ml_page-0009.jpg"],"price":null,"category":"Personal Care"},{"name":"Vicks Original Inhaler Keychain (Instant Relief From Blocked Nose).jpg","file":"Vicks Original Inhaler Keychain (Instant Relief From Blocked Nose)-1.jpg","gallery":["Vicks Original Inhaler Keychain (Instant Relief From Blocked Nose)-1.jpg","Vicks Original Inhaler Keychain (Instant Relief From Blocked Nose)-2.jpg","Vicks Original Inhaler Keychain (Instant Relief From Blocked Nose)-3.jpg","Vicks Original Inhaler Keychain (Instant Relief From Blocked Nose)-4.jpg","Vicks Original Inhaler Keychain (Instant Relief From Blocked Nose)-5.jpg","Vicks Original Inhaler Keychain (Instant Relief From Blocked Nose)-6.jpg","Vicks Original Inhaler Keychain (Instant Relief From Blocked Nose)-7.jpg"],"price":null,"category":"Personal Care"},{"name":"Vicks Vaporub Xtra Strong Chest Rub & Balm 25 ml.jpg","file":"Vicks Vaporub Xtra Strong Chest Rub & Balm 25 ml-1.jpg","gallery":["Vicks Vaporub Xtra Strong Chest Rub & Balm 25 ml-1.jpg","Vicks Vaporub Xtra Strong Chest Rub & Balm 25 ml-2.jpg","Vicks Vaporub Xtra Strong Chest Rub & Balm 25 ml-3.jpg","Vicks Vaporub Xtra Strong Chest Rub & Balm 25 ml-4.jpg","Vicks Vaporub Xtra Strong Chest Rub & Balm 25 ml-5.jpg","Vicks Vaporub Xtra Strong Chest Rub & Balm 25 ml-6.jpg"],"price":null,"category":"Personal Care"},{"name":"Vim Dishwash Bar (100 g).jpg","file":"Vim Dishwash Bar (100 g)-1.jpg","gallery":["Vim Dishwash Bar (100 g)-1.jpg","Vim Dishwash Bar (100 g)-2.jpg","Vim Dishwash Bar (100 g)-3.jpg","Vim Dishwash Bar (100 g)-4.jpg","Vim Dishwash Bar (100 g)-5.jpg","Vim Dishwash Bar (100 g)-6.jpg"],"price":null,"category":"Household Care"},{"name":"Vim Lemon Dishwash Bar (275 g).jpg","file":"Vim Lemon Dishwash Bar (275 g)-1.jpg","gallery":["Vim Lemon Dishwash Bar (275 g)-1.jpg","Vim Lemon Dishwash Bar (275 g)-2.jpg","Vim Lemon Dishwash Bar (275 g)-3.jpg","Vim Lemon Dishwash Bar (275 g)-4.jpg","Vim Lemon Dishwash Bar (275 g)-5.jpg","Vim Lemon Dishwash Bar (275 g)-6.jpg"],"price":null,"category":"Household Care"},{"name":"Vim Lemon Dishwash Gel (500 ml).jpg","file":"Vim Lemon Dishwash Gel (500 ml)-7.jpg","gallery":["Vim Lemon Dishwash Gel (500 ml)-7.jpg"],"price":null,"category":"Household Care"},{"name":"Vim Lemon Dishwash Gel (900 ml).jpg","file":"Vim Lemon Dishwash Gel (900 ml)-1.jpg","gallery":["Vim Lemon Dishwash Gel (900 ml)-1.jpg","Vim Lemon Dishwash Gel (900 ml)-2.jpg","Vim Lemon Dishwash Gel (900 ml)-3.jpg","Vim Lemon Dishwash Gel (900 ml)-4.jpg","Vim Lemon Dishwash Gel (900 ml)-5.jpg","Vim Lemon Dishwash Gel (900 ml)-6.jpg","Vim Lemon Dishwash Gel (900 ml)-7.jpg","Vim Lemon Dishwash Gel (900 ml)-8.jpg","Vim Lemon Dishwash Gel (900 ml)-9.jpg"],"price":null,"category":"Household Care"},{"name":"Vim Lemon Dishwash Gel 130 ml.jpg","file":"Vim Lemon Dishwash Gel 130 ml-1.jpg","gallery":["Vim Lemon Dishwash Gel 130 ml-1.jpg","Vim Lemon Dishwash Gel 130 ml-2.jpg","Vim Lemon Dishwash Gel 130 ml-3.jpg","Vim Lemon Dishwash Gel 130 ml-4.jpg","Vim Lemon Dishwash Gel 130 ml-5.jpg"],"price":null,"category":"Household Care"},{"name":"Vim Lemon Dishwash Gel 250 ml.jpg","file":"Vim Lemon Dishwash Gel 250 ml-1.jpg","gallery":["Vim Lemon Dishwash Gel 250 ml-1.jpg","Vim Lemon Dishwash Gel 250 ml-2.jpg","Vim Lemon Dishwash Gel 250 ml-3.jpg"],"price":null,"category":"Household Care"},{"name":"Vim Lemon Dishwash Gel 450 ml.jpg","file":"Vim Lemon Dishwash Gel 450 ml-1.jpg","gallery":["Vim Lemon Dishwash Gel 450 ml-1.jpg","Vim Lemon Dishwash Gel 450 ml-2.jpg","Vim Lemon Dishwash Gel 450 ml-3.jpg","Vim Lemon Dishwash Gel 450 ml-4.jpg","Vim Lemon Dishwash Gel 450 ml-5.jpg","Vim Lemon Dishwash Gel 450 ml-6.jpg","Vim Lemon Dishwash Gel 450 ml-7.jpg"],"price":null,"category":"Household Care"},{"name":"Vim Lemon Dishwash Gel 750 ml.jpg","file":"Vim Lemon Dishwash Gel 750 ml-1.jpg","gallery":["Vim Lemon Dishwash Gel 750 ml-1.jpg","Vim Lemon Dishwash Gel 750 ml-2.jpg","Vim Lemon Dishwash Gel 750 ml-3.jpg","Vim Lemon Dishwash Gel 750 ml-4.jpg","Vim Lemon Dishwash Gel 750 ml-5.jpg"],"price":null,"category":"Household Care"},{"name":"Vim Lemon Dishwash Gel 900 ml.jpg","file":"Vim Lemon Dishwash Gel 900 ml-1.jpg","gallery":["Vim Lemon Dishwash Gel 900 ml-1.jpg","Vim Lemon Dishwash Gel 900 ml-2.jpg","Vim Lemon Dishwash Gel 900 ml-3.jpg","Vim Lemon Dishwash Gel 900 ml-4.jpg","Vim Lemon Dishwash Gel 900 ml-5.jpg"],"price":null,"category":"Household Care"},{"name":"Vim Lemon Tub Dishwashing Tub 480 g.jpg","file":"Vim Lemon Tub Dishwashing Tub 480 g-1.jpg","gallery":["Vim Lemon Tub Dishwashing Tub 480 g-1.jpg","Vim Lemon Tub Dishwashing Tub 480 g-2.jpg","Vim Lemon Tub Dishwashing Tub 480 g-3.jpg","Vim Lemon Tub Dishwashing Tub 480 g-4.jpg","Vim Lemon Tub Dishwashing Tub 480 g-5.jpg","Vim Lemon Tub Dishwashing Tub 480 g-6.jpg","Vim Lemon Tub Dishwashing Tub 480 g-7.jpg","Vim Lemon Tub Dishwashing Tub 480 g-8.jpg"],"price":null,"category":"Household Care"},{"name":"Wheel Active 2 in 1 Detergent Powder 1 kg.jpg","file":"Wheel Active 2 in 1 Detergent Powder 1 kg-1.jpg","gallery":["Wheel Active 2 in 1 Detergent Powder 1 kg-1.jpg","Wheel Active 2 in 1 Detergent Powder 1 kg-2.jpg","Wheel Active 2 in 1 Detergent Powder 1 kg-3.jpg","Wheel Active 2 in 1 Detergent Powder 1 kg-4.jpg","Wheel Active 2 in 1 Detergent Powder 1 kg-5.jpg","Wheel Active 2 in 1 Detergent Powder 1 kg-6.jpg","Wheel Active 2 in 1 Detergent Powder 1 kg-7.jpg"],"price":null,"category":"Household Care"},{"name":"White Tone Soft & Smooth Skin TreatmentCream 50 g.jpg","file":"White Tone Soft & Smooth Skin TreatmentCream 50 g-1.jpg","gallery":["White Tone Soft & Smooth Skin TreatmentCream 50 g-1.jpg","White Tone Soft & Smooth Skin TreatmentCream 50 g-2.jpg","White Tone Soft & Smooth Skin TreatmentCream 50 g-3.jpg","White Tone Soft & Smooth Skin TreatmentCream 50 g-4.jpg"],"price":null,"category":"Personal Care"}];
+
+const categories = [
+  ["All Products","☷"],["Biscuits & Snacks","🍟"],["Rice & Grains","🌾"],["Pickles & Masala","🥭"],["Noodles","🍜"],
+  ["Sugar & Salt","🧂"],["Beverages","🥤"],["Tea & Coffee","☕"],["Household Care","🧽"],["Personal Care","🧼"],["Fresh Produce","🥬"]
+];
+
+/* Sub-categories shown in the split-screen drawer */
+const SUB_FILTERS = [
+  {id:"All",label:"All Items",img:"tata_salt.png",match:()=>true},
+  {id:"Soaps",label:"Soap Bars",img:"dove_cream_beauty_bar.png",match:p=>/soap|beauty bar/i.test(p.name)},
+  {id:"Hair",label:"Hair Care & Oil",img:"parachute_coconut_oil_600ml_bottle.webp",match:p=>/oil|shampoo|pantene|sunsilk|head &/i.test(p.name)},
+  {id:"Oral",label:"Oral Care",img:"colgate_maxfresh_toothpaste.png",match:p=>/tooth|colgate|closeup|dabur|sensodyne/i.test(p.name)},
+  {id:"Deo",label:"Deos & Perfumes",img:"fogg_paradise_body_spray.png",match:p=>/spray|fogg/i.test(p.name)},
+  {id:"Grains",label:"Atta, Rice & Dal",img:"toor_dal.png",match:p=>p.category==="Rice & Grains"},
+  {id:"Noodles",label:"Noodles",img:"maggi_masala_noodles_multipack.jpg",match:p=>p.category==="Noodles"},
+  {id:"Masala",label:"Masala & Pickles",img:"mtr_special_garam_masala_100g.jpg",match:p=>p.category==="Pickles & Masala"},
+  {id:"SugarSalt",label:"Sugar & Salt",img:"parrys_white_label_sugar.png",match:p=>p.category==="Sugar & Salt"},
+  {id:"Tea",label:"Tea & Coffee",img:"brooke_bond_3_roses_natural_care.png",match:p=>p.category==="Tea & Coffee"},
+  {id:"Drinks",label:"Juices & Drinks",img:"minute_maid_pulpy_orange.png",match:p=>p.category==="Beverages"},
+  {id:"Biscuits",label:"Biscuits & Chips",img:"britannia_good_day_butter_cookies.png",match:p=>p.category==="Biscuits & Snacks"&&!/dairy milk|kitkat|snickers|bounty|choco/i.test(p.name)},
+  {id:"Chocolates",label:"Chocolates",img:"cadbury_dairy_milk_silk.png",match:p=>/dairy milk|kitkat|snickers|bounty|choco/i.test(p.name)},
+  {id:"Home",label:"Laundry & Home",img:"ariel_complete_plus.png",match:p=>p.category==="Household Care"},
+  {id:"Fresh",label:"Fresh Produce",img:"small_red_onions.png",match:p=>p.category==="Fresh Produce"}
+];
+
+let selectedCategory = "All Products";
+let fkSplitCat = "Soaps";
+let cart = [];
+let savedAddress = null;
+let loggedInUserEmail = localStorage.getItem("jmart_user_email") || null;
+let loggedInUserName = localStorage.getItem("jmart_user_name") || "";
+let checkoutStep = 1;
+let timerInterval = null;
+let submittingOrder = false;
+const $ = id => document.getElementById(id);
+const safeText = v => String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+
+/* Language & Pricing */
+const JM_FREE_AT = 149, JM_FEE = 20, JM_DISC = 5;
+const JM_I18N = {
+ en:{ph:"Search J-Mart.in products...",ticker:"🚚 Orders below ₹{free}: delivery charge ₹{fee}  ·  ₹{free} and above: FREE delivery  ·  🏷️ 5% OFF on every product",
+  home:"Home",cats:"Categories",orders:"Orders",account:"Account",cart:"Cart",add:"Add",off:"5% OFF",itemsw:"items",items:"Items",subtotal:"Subtotal",delivery:"Delivery",free:"FREE",total:"Total",addmore:"Add ₹{n} more for free delivery",
+  s_pop:"Sort: Popularity",s_low:"Price: Low to High",s_high:"Price: High to Low",s_az:"Name: A to Z",
+  upi:"UPI / Online Payment (QR Scanner)",payh:"Pay with UPI",proceed:"Proceed to Pay (UPI)",upl:"Upload Payment Proof (Screenshot):",choose:"📷 Choose screenshot",confirm:"Payment Completed / Confirm Order",
+  b1:"5% OFF on every product",b2:"FREE delivery above ₹{free}",b3:"Fresh Tea & Coffee",b4:"Daily essentials, delivered fast"},
+ te:{ph:"వస్తువులు లేదా కేటగిరీలు వెతకండి...",ticker:"🚚 ₹{free} లోపు ఆర్డర్లకు డెలివరీ ఛార్జ్ ₹{fee}  ·  ₹{free} పైన ఉచిత డెలివరీ  ·  🏷️ ప్రతి వస్తువుపై 5% తగ్గింపు",
+  home:"హోమ్",cats:"కేటగిరీలు",orders:"ఆర్డర్లు",account:"అకౌంట్",cart:"కార్ట్",add:"యాడ్",off:"5% తగ్గింపు",itemsw:"వస్తువులు",items:"వస్తువులు",subtotal:"సబ్‌టోటల్",delivery:"డెలివరీ",free:"ఉచితం",total:"మొత్తం",addmore:"ఉచిత డెలివరీకి ఇంకా ₹{n} యాడ్ చేయండి",
+  s_pop:"క్రమం: ప్రజాదరణ",s_low:"ధర: తక్కువ నుండి ఎక్కువ",s_high:"ధర: ఎక్కువ నుండి తక్కువ",s_az:"పేరు: A నుండి Z",
+  upi:"UPI / ఆన్‌లైన్ పేమెంట్ (QR స్కానర్)",payh:"UPI తో చెల్లించండి",proceed:"చెల్లింపుకు కొనసాగండి (UPI)",upl:"పేమెంట్ ప్రూఫ్ (స్క్రీన్‌షాట్) అప్‌లోడ్ చేయండి:",choose:"📷 స్క్రీన్‌షాట్ ఎంచుకోండి",confirm:"పేమెంట్ పూర్తయింది / ఆర్డర్ కన్ఫర్మ్",
+  b1:"ప్రతి వస్తువుపై 5% తగ్గింపు",b2:"₹{free} పైన ఉచిత డెలివరీ",b3:"తాజా టీ & కాఫీ",b4:"రోజువారీ అవసరాలు, వేగంగా మీ ఇంటికి"}
+};
+const JM_CAT_TE = {"All Products":"అన్ని వస్తువులు","Biscuits & Snacks":"బిస్కెట్లు & స్నాక్స్","Rice & Grains":"బియ్యం & ధాన్యాలు","Pickles & Masala":"ఊరగాయలు & మసాలాలు","Noodles":"నూడుల్స్","Sugar & Salt":"చక్కెర & ఉప్పు","Beverages":"పానీయాలు","Tea & Coffee":"టీ & కాఫీ","Household Care":"గృహ సంరక్షణ","Personal Care":"వ్యక్తిగత సంరక్షణ","Fresh Produce":"తాజా కూరగాయలు"};
+let jmLang = localStorage.getItem("jmart_lang") || "en";
+function T(k){ const s = (JM_I18N[jmLang] && JM_I18N[jmLang][k]) || JM_I18N.en[k] || k; return s.replace(/\{fee\}/g, JM_FEE).replace(/\{free\}/g, JM_FREE_AT); }
+function CT(n){ return jmLang === "te" && JM_CAT_TE[n] ? JM_CAT_TE[n] : n; }
+function jmMrp(price){ return Math.round(price / (1 - JM_DISC / 100)); }
+function jmSub(){ return cart.reduce((s,i) => s + i.price * i.quantity, 0); }
+function jmFee(sub){ return sub > 0 && sub < JM_FREE_AT ? JM_FEE : 0; }
+function jmPayable(){ const s = jmSub(); return s + jmFee(s); }
+function jmCartLine(count){
+  const sub = jmSub(), fee = jmFee(sub);
+  let t = T("items") + ": " + count + " · " + T("subtotal") + ": ₹" + sub + " · " + T("delivery") + ": " + (sub === 0 ? "—" : fee ? "₹" + fee : T("free")) + " · " + T("total") + ": ₹" + (sub + fee);
+  if (sub > 0 && fee) t += " — " + T("addmore").replace("{n}", JM_FREE_AT - sub);
+  return t;
+}
+
+/* Tabs */
+function jmSwitchTab(tab) {
+  $("fkCatOverlay").classList.remove("show");
+  $("fkAccOverlay").classList.remove("show");
+  $("ordersOverlay").classList.remove("show");
+  closeCart();
+  document.querySelectorAll(".jm-bn button").forEach(b => b.classList.remove("active"));
+  if (tab === "home") { $("navHomeBtn").classList.add("active"); window.scrollTo({top:0,behavior:"smooth"}); }
+  else if (tab === "categories") { $("navCatBtn").classList.add("active"); $("fkCatOverlay").classList.add("show"); renderFkSplitCategories(); }
+  else if (tab === "orders") { $("navOrdBtn").classList.add("active"); openOrders(); }
+  else if (tab === "account") { $("loginNavBtn").classList.add("active"); $("fkAccOverlay").classList.add("show"); renderFkAccountView(); }
+  else if (tab === "cart") { $("navCartBtn").classList.add("active"); openCart(); }
+}
+
+function renderTopCategoryStrip() {
+  $("amzTopStrip").innerHTML = categories.map(([name, icon]) => {
+    const sample = products.find(p => p.category === name);
+    const visual = sample ? `<img src="${imageURL(sample.file)}" alt="" onerror="this.remove()">` : icon;
+    return `<button type="button" class="amz-strip-item ${selectedCategory === name ? "active" : ""}" onclick="selectCategory('${name}')"><div class="ico">${visual}</div><span>${CT(name).split(" ")[0]}</span></button>`;
+  }).join("");
+}
+
+/* Product card HTML shared by shelves / category panel / grid */
+function jmBtnHtml(idx) {
+  const p = products[idx];
+  if (p.price == null) return `<button class="add-button" type="button" disabled title="Set product price first" style="opacity:.65;cursor:not-allowed">Price update soon</button>`;
+  const q = jmCardQty(p.name);
+  return q > 0
+    ? `<div class="jm-cq"><button type="button" onclick="event.stopPropagation();jmCardQByIdx(${idx},-1)">−</button><span>✓ ${q}</span><button type="button" onclick="event.stopPropagation();jmCardQByIdx(${idx},1)">+</button></div>`
+    : `<button class="add-button" onclick="event.stopPropagation();addToCart(${idx})">${T("add")}</button>`;
+}
+function jmPriceHtml(p) { return p.price == null ? `<div class="jm-pr"><b class="price" style="font-size:12px;color:#777">Price update soon</b></div>` : `<div class="jm-pr"><b class="price">₹${p.price}</b><s>₹${jmMrp(p.price)}</s></div>`; }
+
+/* Open the split-screen drawer directly on a sub-category */
+function openSubFilterDrawer(subId) { fkSplitCat = subId || "All"; jmSwitchTab("categories"); }
+
+/* Shelves: products are looked up by NAME (not array position) so editing the list never breaks them */
+function renderAmazonShelves() {
+  const byCat = cat => products.filter(p => p.category === cat);
+  const byNames = names => names.map(n => products.find(p => p.name === n)).filter(Boolean);
+  const shelfCard = p => {
+    const idx = products.indexOf(p);
+    return `<div class="amz-hcard" onclick="jmOpenProd(products[${idx}])"><span class="jm-off">${T("off")}</span>
+      <img src="${imageURL(p.file)}" alt="${safeText(p.name)}" loading="lazy"><h4>${safeText(p.name)}</h4>${jmPriceHtml(p)}${jmBtnHtml(idx)}</div>`;
+  };
+  const rec = byNames(["Aashirvaad Iodized Salt","Tata Tea Chakra Gold Gemini","Maggi Masala Noodles Multipack","Bingo Mad Angles","Coca-Cola","Dove Beauty Bar"]);
+  const deals = byNames(["Ariel Complete Plus","Brooke Bond Red Label","Parachute Coconut Oil Jar","Cadbury Dairy Milk","Quaker Oats","Unibic Butter Cookies"]);
+  const dealZone = byNames(["Parachute Coconut Oil Super Saver","Maggi Masala Noodles Multipack","Sunfeast Yippee Magic Masala 6-in-1","Quaker Oats","Toor Dal","MTR Special Garam Masala 100g","Brooke Bond Taj Mahal","Tata Tea Chakra Gold Elaichi"]);
+  const hair = products.filter(p => /oil|shampoo|pantene|sunsilk|head &/i.test(p.name));
+  const household = byCat("Household Care").concat(byCat("Sugar & Salt"));
+  const round = (list, cls) => list.map(t => `<div class="amz-round-tile" onclick="openSubFilterDrawer('${t.id}')"><div class="amz-round-circle ${cls}"><img src="${imageURL(t.img)}" alt="${t.label}"></div><span>${t.label}</span></div>`).join("");
+  const groceries = [
+    {id:"Grains",label:"Atta, rice & dal",img:"toor_dal.png"},
+    {id:"SugarSalt",label:"Sugar & salt",img:"parrys_white_label_sugar.png"},
+    {id:"Masala",label:"Masala & pickles",img:"mtr_special_garam_masala_100g.jpg"},
+    {id:"Noodles",label:"Noodles",img:"maggi_masala_noodles_multipack.jpg"},
+    {id:"Tea",label:"Tea & coffee",img:"brooke_bond_3_roses_natural_care.png"},
+    {id:"Drinks",label:"Juices & cold drinks",img:"minute_maid_pulpy_orange.png"},
+    {id:"Biscuits",label:"Chips & biscuits",img:"lays_american_style_cream_onion.png"},
+    {id:"Chocolates",label:"Chocolates & sweets",img:"cadbury_dairy_milk_silk.png"}
+  ];
+  const beauty = [
+    {id:"Soaps",label:"Bath & body soaps",img:"dove_cream_beauty_bar.png"},
+    {id:"Hair",label:"Hair care & oils",img:"parachute_coconut_oil_600ml_bottle.webp"},
+    {id:"Oral",label:"Oral care",img:"colgate_maxfresh_toothpaste.png"},
+    {id:"Deo",label:"Deos & perfumes",img:"fogg_paradise_body_spray.png"}
+  ];
+  const sec = (cls, title, linkTxt, subId, list) => `<section class="amz-section ${cls}"><div class="amz-sec-header"><h3>${title}</h3><span onclick="openSubFilterDrawer('${subId}')">${linkTxt} ›</span></div><div class="amz-hscroll">${list.map(shelfCard).join("")}</div></section>`;
+  const grid = (title, subId, html) => `<section class="amz-section"><div class="amz-sec-header"><h3>${title}</h3><span onclick="openSubFilterDrawer('${subId}')">See all ›</span></div><div class="amz-round-grid">${html}</div></section>`;
+  $("amzShelvesContainer").innerHTML =
+    sec("shade-mint","⭐ Recommended for you","See all","All",rec) +
+    sec("shade-amber","⚡ Deals For You","View offers","Biscuits",deals) +
+    grid("Groceries & food","Grains",round(groceries,"")) +
+    grid("Beauty & personal care","Soaps",round(beauty,"beauty-bg")) +
+    sec("shade-pink","🔥 DEAL ZONE · Big Packs, Big Savings!","View All","Grains",dealZone) +
+    sec("shade-blue","🧴 Hair oil & Personal care","Explore","Hair",hair) +
+    sec("shade-purple","🧺 Household & Kitchen Essentials","See more","Home",household);
+}
+
+function renderFkSplitCategories() {
+  const active = SUB_FILTERS.find(s => s.id === fkSplitCat) || SUB_FILTERS[0];
+  $("fkDrawerHeading").textContent = active.label;
+  $("fkCatLeft").innerHTML = SUB_FILTERS.map(s => `<button type="button" class="fk-left-item ${fkSplitCat === s.id ? "active" : ""}" onclick="fkSelectSplitCat('${s.id}')"><div class="f-ico"><img src="${imageURL(s.img)}" alt=""></div><span>${s.label}</span></button>`).join("");
+  const items = products.filter(active.match);
+  $("fkCatRight").innerHTML = `<div class="fk-right-title">${active.label} (${items.length})</div><div class="fk-right-grid">${items.map(p => {
+    const idx = products.indexOf(p);
+    return `<div class="product" onclick="jmOpenProd(products[${idx}])"><span class="jm-off">${T("off")}</span><img src="${imageURL(p.file)}" alt="${safeText(p.name)}"><h3>${safeText(p.name)}</h3>${jmPriceHtml(p)}${jmBtnHtml(idx)}</div>`;
+  }).join("")}</div>`;
+}
+function fkSelectSplitCat(id) { fkSplitCat = id; renderFkSplitCategories(); }
+
+function renderFkAccountView() {
+  if (loggedInUserEmail) {
+    $("fkAccGreeting").textContent = "Hey, " + (loggedInUserName || loggedInUserEmail.split("@")[0]);
+    $("fkAccSub").textContent = loggedInUserEmail;
+    $("fkAccDetailsBody").innerHTML = `<p><b>Name:</b> ${safeText(loggedInUserName || "J-Mart Customer")}</p><p><b>Email:</b> ${safeText(loggedInUserEmail)}</p><p><b>Status:</b> Verified Member ✓</p>`;
+    $("fkAccAuthBtn").textContent = "Logout";
+    $("fkAccAuthBtn").style.background = "#d32f2f";
+  } else {
+    $("fkAccGreeting").textContent = "Hey, Guest User";
+    $("fkAccSub").textContent = "Log in to view your orders & saved addresses";
+    $("fkAccDetailsBody").innerHTML = "<p>You are currently browsing as a guest. Sign in with your email to track orders and sync your cart.</p>";
+    $("fkAccAuthBtn").textContent = "Login / Sign Up";
+    $("fkAccAuthBtn").style.background = "#2874f0";
+  }
+  if (savedAddress) $("fkAccAddrBody").innerHTML = `<b>${safeText(savedAddress.name)}</b> (${safeText(savedAddress.phone)})<br>${safeText(jmFmt(savedAddress))}`;
+  else $("fkAccAddrBody").textContent = "No delivery address saved yet.";
+}
+function jmHandleAccAuth() {
+  if (loggedInUserEmail) {
+    if (confirm("Logout from J-Mart?")) {
+      loggedInUserEmail = null; loggedInUserName = "";
+      ["jmart_user_email","jmart_user_name","jmart_session_token"].forEach(k => localStorage.removeItem(k));
+      checkLoginState(); renderFkAccountView();
+    }
+  } else { jmA = {view:"login",email:"",name:""}; $("jmAuth").classList.add("show"); jmAuthDraw(); }
+}
+
+
+/* Products & cart */
+function selectCategory(name) {
+  selectedCategory = name;
+  $("searchInput").value = "";
+  renderTopCategoryStrip(); renderProducts();
+  $("productsSection").scrollIntoView({behavior:"smooth"});
+}
+const jmCardQty = name => cart.filter(i => i.name === name || i.name.indexOf(name + " (") === 0).reduce((s, i) => s + i.quantity, 0);
+function jmCardQByIdx(idx, d) {
+  const name = products[idx].name;
+  if (d > 0) return addToCart(idx);
+  let i = cart.findIndex(x => x.name === name);
+  if (i < 0) for (let k = cart.length - 1; k >= 0; k--) if (cart[k].name.indexOf(name + " (") === 0) { i = k; break; }
+  if (i >= 0) changeQuantity(i, -1);
+}
+function renderProducts() {
+  const query = $("searchInput").value.trim().toLowerCase();
+  const sort = $("sortSelect").value;
+  /* When searching, look in ALL categories (not just the selected one) */
+  let list = products.filter(p => query
+    ? (p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query))
+    : (selectedCategory === "All Products" || p.category === selectedCategory));
+  if (sort === "low") list.sort((a,b) => (a.price ?? Infinity) - (b.price ?? Infinity));
+  if (sort === "high") list.sort((a,b) => (b.price ?? -Infinity) - (a.price ?? -Infinity));
+  if (sort === "az") list.sort((a,b) => a.name.localeCompare(b.name));
+  $("sectionTitle").textContent = query ? "🔎 " + $("searchInput").value.trim() : CT(selectedCategory);
+  $("itemCount").textContent = `(${list.length} ${T("itemsw")})`;
+  if (!list.length) { $("productGrid").innerHTML = '<p class="empty">No products found. Try another search.</p>'; return; }
+  $("productGrid").innerHTML = list.map(p => {
+    const i = products.indexOf(p);
+    return `<article class="product" onclick="jmOpenProd(products[${i}])"><span class="jm-off">${T("off")}</span>
+      <img src="${imageURL(p.file)}" alt="${safeText(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/300x220/f2f7f4/078b62?text=J-Mart'">
+      <h3>${safeText(p.name)}</h3>${jmPriceHtml(p)}${jmBtnHtml(i)}</article>`;
+  }).join("");
+}
+function addToCart(index) {
+  const product = products[index];
+  if (product.price == null) { alert("ఈ వస్తువు ధర ఇంకా నమోదు చేయలేదు. ముందుగా ధరను update చేయండి."); return; }
+  const found = cart.find(item => item.name === product.name);
+  if (found) found.quantity++; else cart.push({...product, quantity: 1});
+  updateCart();
+}
+function updateCart() {
+  const count = cart.reduce((s,i) => s + i.quantity, 0);
+  $("cartCount").textContent = count;
+  $("cartItems").innerHTML = cart.length
+    ? cart.map((item,index) => `<div class="cart-row"><img src="${imageURL(item.file)}" alt="${safeText(item.name)}" onerror="this.style.visibility='hidden'"><div>
+        <div class="cart-product-name">${safeText(item.name)}</div>
+        <div class="cart-product-price">₹${item.price} × ${item.quantity} = ₹${item.price * item.quantity}</div>
+        <div class="quantity-controls"><button onclick="changeQuantity(${index},-1)">−</button><span>${item.quantity}</span><button onclick="changeQuantity(${index},1)">+</button></div></div>
+        <button class="remove-item" onclick="removeItem(${index})" aria-label="Remove">🗑</button></div>`).join("")
+    : '<div class="empty-cart"><div style="font-size:42px">🛒</div><h3>Your J-Mart Cart is empty!</h3><p>Add groceries & daily essentials to get started.</p></div>';
+  $("cartTotal").textContent = jmCartLine(count);
+  renderProducts(); renderAmazonShelves();
+  if ($("fkCatOverlay").classList.contains("show")) renderFkSplitCategories();
+  persistJmartState();
+}
+function changeQuantity(index, delta) { cart[index].quantity += delta; if (cart[index].quantity <= 0) cart.splice(index, 1); updateCart(); }
+function removeItem(index) { cart.splice(index, 1); updateCart(); }
+function openCart() { $("cartPanel").classList.add("open"); }
+function closeCart() { $("cartPanel").classList.remove("open"); }
+
+/* Persistence */
+const JMART_STATE_KEY = "jmart_checkout_state_v2";
+function persistJmartState() {
+  try { localStorage.setItem(JMART_STATE_KEY, JSON.stringify({email:loggedInUserEmail,name:loggedInUserName,address:savedAddress,cart,step:checkoutStep})); } catch (e) {}
+}
+function restoreJmartState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(JMART_STATE_KEY) || "null"); if (!s) return;
+    if (Array.isArray(s.cart)) cart = s.cart;
+    if (s.address) savedAddress = s.address;
+  } catch (e) {}
+}
+function checkLoginState() { $("loginNavText").textContent = loggedInUserEmail ? (loggedInUserName || loggedInUserEmail.split("@")[0]) : T("account"); }
+
+/* Checkout */
+function handlePlaceOrderClick() {
+  if (!cart.length) { alert("మీ కార్ట్ ఖాళీగా ఉంది."); return; }
+  if (!loggedInUserEmail) { alert("దయచేసి ముందుగా లాగిన్ చేయండి."); jmSwitchTab("account"); jmHandleAccAuth(); return; }
+  closeCart(); openFullCheckout();
+}
+function openFullCheckout() {
+  $("fullCheckoutOverlay").classList.add("show");
+  $("upiScannerSection").dataset.active = "no";
+  renderCheckoutItems(); renderSavedAddress(); goCheckoutStep(1);
+}
+function closeFullCheckout() {
+  $("fullCheckoutOverlay").classList.remove("show");
+  if (timerInterval) clearInterval(timerInterval);
+  $("upiScannerSection").dataset.active = "no";
+  checkoutStep = 1;
+}
+function updateCheckoutStepUI() {
+  let bar = $("checkoutStepBar");
+  if (!bar) {
+    bar = document.createElement("div"); bar.id = "checkoutStepBar"; bar.className = "checkout-steps";
+    $("checkoutMainContainer").querySelector(".checkout-header-bar").after(bar);
+  }
+  bar.innerHTML = [1,2,3].map((n,i) => `<div class="checkout-step ${checkoutStep === n ? "active" : ""}">${n}. ${["Address","Payment","Confirm"][i]}</div>`).join("");
+  const scanning = checkoutStep === 2 && $("upiScannerSection").dataset.active === "yes";
+  $("addressSectionView").style.display = checkoutStep === 1 ? "block" : "none";
+  $("paymentSectionView").style.display = checkoutStep === 2 && !scanning ? "block" : "none";
+  $("upiScannerSection").style.display = scanning ? "block" : "none";
+  $("receiptSection").style.display = checkoutStep === 3 ? "block" : "none";
+}
+function goCheckoutStep(step) { checkoutStep = step; updateCheckoutStepUI(); }
+function nextToPayment() { if (!savedAddress) return alert("ముందుగా Delivery Address సేవ్ చేయండి."); goCheckoutStep(2); }
+function backToAddress() { if (timerInterval) clearInterval(timerInterval); $("upiScannerSection").dataset.active = "no"; goCheckoutStep(1); }
+
+function renderCheckoutItems() {
+  const sub = jmSub(), fee = jmFee(sub);
+  $("checkoutItemsList").innerHTML = cart.map(item => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f0f0f0;font-size:13px"><div><b>${safeText(item.name)}</b> × ${item.quantity}</div><div>₹${item.price * item.quantity}</div></div>`).join("") +
+    `<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px"><span>${T("delivery")}</span><b>${fee ? "₹" + fee : T("free")}</b></div>` +
+    `<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:14px;border-top:1px solid #ddd"><b>${T("total")}</b><b>₹${sub + fee}</b></div>`;
+}
+
+function proceedToPaymentOrOrder() {
+  if (!savedAddress) { alert("దయచేసి ముందుగా అడ్రస్ సేవ్ చేయండి."); return goCheckoutStep(1); }
+  const total = jmPayable();
+  const upiLink = `upi://pay?pa=${encodeURIComponent(MERCHANT_UPI)}&pn=J-Mart&am=${total}&cu=INR`;
+  $("upiQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiLink)}`;
+  $("upiIdText").textContent = MERCHANT_UPI;
+  $("upiAmtText").textContent = "₹" + total;
+  $("upiScannerSection").dataset.active = "yes";
+  updateCheckoutStepUI();
+  startUpiTimer(300);
+}
+function startUpiTimer(duration) {
+  if (timerInterval) clearInterval(timerInterval);
+  let timer = duration;
+  const tick = () => {
+    $("timerDisplay").textContent = String(Math.floor(timer / 60)).padStart(2,"0") + ":" + String(timer % 60).padStart(2,"0");
+    if (--timer < 0) {
+      clearInterval(timerInterval);
+      $("upiScannerSection").dataset.active = "no";
+      updateCheckoutStepUI();
+      alert("సమయం ముగిసింది! దయచేసి మళ్లీ ప్రయత్నించండి.");
+    }
+  };
+  tick(); timerInterval = setInterval(tick, 1000);
+}
+function finalizeVerifiedOrder() {
+  if (submittingOrder) return;
+  const proof = $("paymentProofInput").files[0];
+  if (!proof) { alert("UPI payment screenshot upload చేయండి."); return; }
+  if (proof.size > 5 * 1024 * 1024) { alert("Screenshot 5 MB కంటే చిన్నదిగా ఉండాలి."); return; }
+  if (timerInterval) clearInterval(timerInterval);
+  submitOrderToBackend(proof, "upi_pending_review");
+}
+async function submitOrderToBackend(proofFile, paymentMethod) {
+  submittingOrder = true; $("confirmBtn").disabled = true;
+  const total = jmPayable();
+  const formData = new FormData();
+  formData.append("email", loggedInUserEmail);
+  formData.append("customerName", loggedInUserName);
+  formData.append("address", JSON.stringify(savedAddress));
+  formData.append("items", JSON.stringify(cart.map(({name,file,price,quantity}) => ({name,file,price,quantity}))));
+  formData.append("totalAmount", String(total));
+  formData.append("paymentMethod", paymentMethod);
+  if (proofFile) formData.append("paymentProof", proofFile);
+  try {
+    const response = await fetch(`${BACKEND_URL}/api/place-order`, {method:"POST", headers:{Authorization:"Bearer " + localStorage.getItem("jmart_session_token")}, body: formData});
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error(result.message || "Order failed");
+    $("receiptDetails").innerHTML = `<p><b>Order ID:</b> ${safeText(result.order?.order_number || result.order?.id || "Created")}</p><p><b>Email:</b> ${safeText(loggedInUserEmail)}</p><p><b>Delivery:</b> ${safeText(jmFmt(savedAddress))}</p><p><b>Total:</b> ₹${total}</p>`;
+    $("receiptItemsList").innerHTML = cart.map(item => `<div style="display:flex;gap:10px;align-items:center;padding:7px;border-bottom:1px solid #eee"><img src="${imageURL(item.file)}" style="width:42px;height:42px;object-fit:contain" alt=""><span>${safeText(item.name)} × ${item.quantity} — ₹${item.price * item.quantity}</span></div>`).join("");
+    $("upiScannerSection").dataset.active = "no";
+    goCheckoutStep(3);
+    cart = []; updateCart();
+    $("paymentProofInput").value = ""; $("jmFname").textContent = ""; $("jmFprev").style.display = "none";
+  } catch (e) { alert("Order error: " + e.message); }
+  finally { submittingOrder = false; $("confirmBtn").disabled = false; }
+}
+
+/* Address wizard */
+let jmStep = 1, jmDraft = {}, jmEditIdx = -1;
+const jmFmt = a => `${a.house}, ${a.street}, ${a.landmark ? a.landmark + ", " : ""}${a.city} - ${a.pincode}`;
+const jmKey = () => "jmart_address_book_v1:" + (loggedInUserEmail || "guest");
+const jmLoad = () => { try { const b = JSON.parse(localStorage.getItem(jmKey()) || "null"); if (b && Array.isArray(b.list)) return b; } catch (e) {} return {list:[],sel:0}; };
+const jmSave = b => { try { localStorage.setItem(jmKey(), JSON.stringify(b)); } catch (e) {} };
+const jmF = (k, label, ph, extra = "") => `<div class="form-group"><label>${label}</label><input type="text" ${extra} value="${safeText(jmDraft[k] || "")}" placeholder="${ph}" oninput="jmDraft.${k}=this.value"></div>`;
+
+function renderSavedAddress() {
+  const b = jmLoad();
+  if (!b.list.length && savedAddress) { b.list = [savedAddress]; b.sel = 0; jmSave(b); }
+  if (b.list.length) { b.sel = Math.min(b.sel || 0, b.list.length - 1); savedAddress = b.list[b.sel]; persistJmartState(); }
+  const box = $("jmAddrList"); if (!box) return;
+  if (!b.list.length) { box.innerHTML = '<button type="button" class="place-order" onclick="jmWizard(-1)">+ Add Delivery Address</button>'; return; }
+  box.innerHTML = b.list.map((a, i) => `<label class="jm-acard ${i === b.sel ? "sel" : ""}"><input type="radio" name="jmAddrSel" ${i === b.sel ? "checked" : ""} onchange="jmPick(${i})"><div><b>${safeText(a.name)} · ${safeText(a.phone)}</b><br>${safeText(jmFmt(a))}</div></label>`).join("") +
+    `<div class="jm-row"><button type="button" class="place-order jm-ghost" onclick="jmWizard(${b.sel})">✏️ Change</button><button type="button" class="place-order jm-ghost" onclick="jmWizard(-1)">+ Add New</button></div><button type="button" class="place-order jm-blue" onclick="nextToPayment()">Continue to Payment →</button>`;
+}
+function jmPick(i) { const b = jmLoad(); b.sel = i; jmSave(b); savedAddress = b.list[i]; persistJmartState(); renderSavedAddress(); }
+function jmWizard(idx) {
+  const b = jmLoad(); jmEditIdx = idx;
+  jmDraft = idx >= 0 && b.list[idx] ? Object.assign({}, b.list[idx]) : {};
+  jmStep = 1; $("jmAddrOverlay").classList.add("show"); jmRenderAddr();
+}
+function jmCloseAddr() { $("jmAddrOverlay").classList.remove("show"); renderSavedAddress(); renderFkAccountView(); }
+function jmBack() { if (jmStep > 1) { jmStep--; jmRenderAddr(); } else jmCloseAddr(); }
+function jmRenderAddr() {
+  $("jmAddrTitle").textContent = jmEditIdx >= 0 ? "Change Address" : "Add New Address";
+  const bar = `<div class="checkout-steps">${["Contact","Location","Town"].map((s,i) => `<div class="checkout-step ${jmStep === i + 1 ? "active" : ""}">${i + 1}. ${s}</div>`).join("")}</div>`;
+  let f = "";
+  if (jmStep === 1) f = jmF("name","Full Name","Enter full name") + jmF("phone","Mobile Number","10-digit mobile number",'maxlength="10" inputmode="numeric"');
+  if (jmStep === 2) f = jmF("house","Flat, House no., Building","e.g. 1/40") + jmF("street","Area, Street, Village","e.g. Vontimitta bus stand") + jmF("landmark","Landmark (Optional)","e.g. Near Ramalayam");
+  if (jmStep === 3) f = jmF("city","City / Town","e.g. Kadapa") + jmF("pincode","Pincode","e.g. 516213",'maxlength="6" inputmode="numeric"');
+  $("jmAddrBody").innerHTML = `${bar}<div class="jm-sec">${f}</div><div class="jm-row"><button class="place-order jm-ghost" onclick="jmBack()">← Back</button><button class="place-order" onclick="jmNext()">${jmStep === 3 ? "Save Address" : "Next →"}</button></div>`;
+}
+function jmNext() {
+  const v = k => (jmDraft[k] || "").trim();
+  if (jmStep === 1) {
+    if (!v("name")) return alert("పేరు ఇవ్వండి.");
+    if (!/^[6-9]\d{9}$/.test(v("phone"))) return alert("దయచేసి సరైన 10 అంకెల మొబైల్ నంబర్ ఇవ్వండి.");
+  }
+  if (jmStep === 2 && (!v("house") || !v("street"))) return alert("ఇల్లు మరియు వీధి వివరాలు ఇవ్వండి.");
+  if (jmStep === 3) {
+    if (!v("city") || !/^\d{6}$/.test(v("pincode"))) return alert("నగరం మరియు సరైన 6 అంకెల పిన్‌కోడ్ ఇవ్వండి.");
+    const a = {name:v("name"),phone:v("phone"),house:v("house"),street:v("street"),landmark:v("landmark"),city:v("city"),pincode:v("pincode")};
+    const b = jmLoad();
+    if (jmEditIdx >= 0 && b.list[jmEditIdx]) { b.list[jmEditIdx] = a; b.sel = jmEditIdx; } else { b.list.push(a); b.sel = b.list.length - 1; }
+    jmSave(b); savedAddress = a; persistJmartState();
+    return jmCloseAddr();
+  }
+  jmStep++; jmRenderAddr();
+}
+
+/* Product details */
+const JM_UNITS = {"Beverages":"ml","Personal Care":"ml","Household Care":"ml","Tea & Coffee":"g","Rice & Grains":"g","Pickles & Masala":"g","Noodles":"g","Sugar & Salt":"g","Biscuits & Snacks":"g","Fresh Produce":"g"};
+const JM_STEPS = [[100,.5],[200,1],[300,1.5]];
+let jmP = null, jmV = 0;
+const jmVariants = p => [{label:"Product",price:p.price}];
+const jmKeyName = () => jmP.name;
+const jmCartIdx = () => cart.findIndex(i => i.name === jmKeyName());
+function jmOpenProd(p) {
+  jmP = p; jmV = 0;
+  const gallery = Array.isArray(p.gallery) && p.gallery.length ? p.gallery : [p.file];
+  $("jmPGal").innerHTML = `<div class="jm-gal">${gallery.map((file,i) => `<img src="${imageURL(file)}" alt="${safeText(p.name)} view ${i+1}" loading="lazy" onerror="this.style.display='none'">`).join("")}</div><div style="text-align:center;padding:7px;color:#777;font-size:12px">Swipe left or right to view ${gallery.length} product images</div>`;
+  $("jmProdOverlay").classList.add("show"); jmRenderProd();
+}
+function jmSize(i) { jmV = i; jmRenderProd(); }
+function jmRenderProd() {
+  const p = jmP;
+  $("jmPTop").textContent = p.name;
+  const priceInfo = p.price == null ? `<div class="jm-pprice" style="font-size:16px;color:#777">Price update soon</div>` : `<div class="jm-pprice">₹${p.price}</div>`;
+  $("jmPInfo").innerHTML = `<div class="jm-sec"><div class="jm-ptitle">${safeText(p.name)}</div>${priceInfo}</div>
+    <div class="jm-sec"><h3>Product Details</h3><p class="jm-desc">${safeText(p.name)} — ${safeText(p.category)} product. Images are loaded from the supplied PDF filename list.</p></div>`;
+  jmRenderBar();
+}
+function jmRenderBar() {
+  const q = jmCartIdx() >= 0 ? cart[jmCartIdx()].quantity : 0;
+  $("jmPBar").innerHTML = jmP.price == null ? '<button class="place-order" disabled style="opacity:.6">Price update soon</button>' : q ? `<div class="jm-qty"><button onclick="jmQ(-1)">−</button><span>✓ Added · ${q}</span><button onclick="jmQ(1)">+</button></div>` : '<button class="place-order" onclick="jmQ(1)">Add to Cart</button>';
+  $("jmPCount").textContent = cart.reduce((s,i) => s + i.quantity, 0);
+}
+function jmQ(d) {
+  if (!jmP || jmP.price == null) return;
+  const i = jmCartIdx();
+  if (i < 0) { if (d > 0) cart.push({name: jmKeyName(), file: jmP.file, price: jmP.price, category: jmP.category, quantity: 1}); }
+  else { cart[i].quantity += d; if (cart[i].quantity <= 0) cart.splice(i, 1); }
+  updateCart(); jmRenderBar();
+}
+function jmCloseProd() { $("jmProdOverlay").classList.remove("show"); }
+
+/* Orders */
+let jmOrders = [];
+function openOrders() {
+  if (!loggedInUserEmail) { alert("Your Orders చూడటానికి ముందుగా Login చేయండి."); jmSwitchTab("account"); return; }
+  $("ordersOverlay").classList.add("show"); loadMyOrders();
+}
+function closeOrders() { $("ordersOverlay").classList.remove("show"); jmSwitchTab("home"); }
+async function loadMyOrders() {
+  $("ordersEmail").textContent = loggedInUserEmail || "";
+  $("ordersContent").innerHTML = "<p>Loading orders...</p>";
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/orders`, {headers:{Authorization:"Bearer " + localStorage.getItem("jmart_session_token")}});
+    const data = await res.json();
+    if (!res.ok || !data.success) throw new Error(data.message || "Could not load orders");
+    jmOrders = data.orders || [];
+    if (!jmOrders.length) { $("ordersContent").innerHTML = '<p class="empty-cart">No orders found yet.</p>'; return; }
+    $("ordersContent").innerHTML = jmOrders.map((o, n) => {
+      const items = Array.isArray(o.items) ? o.items : [];
+      return `<div class="jm-ocard" onclick="jmShowOrder(${n})"><div class="jm-thumbs">${items.slice(0,2).map(i => `<img src="${imageURL(i.file || "")}" alt="" onerror="this.style.display='none'">`).join("")}</div>
+        <div class="jm-oinfo"><b>${safeText(items[0]?.name || "Order")}</b><small>${safeText(o.order_status || "Received")} · ₹${o.total_amount}</small></div><span>›</span></div>`;
+    }).join("");
+  } catch (e) { $("ordersContent").innerHTML = `<p style="color:#b22">${safeText(e.message)}</p>`; }
+}
+function jmShowOrder(n) {
+  const o = jmOrders[n]; if (!o) return;
+  const items = Array.isArray(o.items) ? o.items : [];
+  $("jmOrderBody").innerHTML = `<div class="jm-sec"><div class="jm-line"><span>Order ID</span><b>#${safeText(o.order_number || o.id)}</b></div><div class="jm-line"><span>Status</span><b>${safeText(o.order_status || "Received")}</b></div></div>
+    <div class="jm-sec"><h3>Items</h3>${items.map(i => `<div class="jm-item"><img src="${imageURL(i.file || "")}" alt=""><div><b>${safeText(i.name)}</b><small>Qty ${i.quantity} × ₹${i.price}</small></div><b>₹${i.price * i.quantity}</b></div>`).join("")}</div>
+    <div class="jm-sec"><div class="jm-line t"><span>Total</span><span>₹${o.total_amount}</span></div></div>`;
+  $("jmOrderOverlay").classList.add("show");
+}
+function jmCloseOrder() { $("jmOrderOverlay").classList.remove("show"); }
+
+/* Auth */
+let jmA = {view:"login",email:"",name:""};
+function jmAuthClose() { $("jmAuth").classList.remove("show"); }
+function jmAuthGo(v) { jmA.view = v; jmAuthDraw(); }
+const jmI = (id, icon, type, ph, extra = "") => `<div class="jm-field"><span class="ic">${icon}</span><input id="${id}" type="${type}" placeholder="${ph}" ${extra}></div>`;
+const jmPw = (id, ph) => `<div class="jm-field"><span class="ic">🔒</span><input id="${id}" type="password" placeholder="${ph}"><button type="button" class="jm-eye" onclick="jmEye('${id}')" aria-label="Show password">👁</button></div>`;
+function jmEye(id) { const e = $(id); e.type = e.type === "password" ? "text" : "password"; }
+function jmErr(msg) { const e = $("jmAuthErr"); e.textContent = msg; e.classList.add("show"); }
+function jmAuthDraw() {
+  const v = jmA.view, c = $("jmAuthCard");
+  const tabs = `<div class="jm-tabs"><button class="${v === "login" ? "on" : ""}" onclick="jmAuthGo('login')">Login</button><button class="${v.indexOf("signup") === 0 ? "on" : ""}" onclick="jmAuthGo('signup1')">Sign Up</button></div>`;
+  const err = '<div class="jm-err" id="jmAuthErr"></div>';
+  if (v === "login") c.innerHTML = `${tabs}<h2>Welcome back 👋</h2>${jmI("jmEmail","✉️","email","Email")}${jmPw("jmPass","Password")}${err}<button class="jm-go" id="jmGo" onclick="jmLogin()">Login →</button><button class="jm-link" onclick="jmAuthGo('forgot1')">Forgot password?</button>`;
+  if (v === "signup1") c.innerHTML = `${tabs}<h2>Create account ✨</h2>${jmI("jmName","👤","text","Full name")}${jmI("jmEmail","✉️","email","Email")}${err}<button class="jm-go" id="jmGo" onclick="jmSendOtp(true)">Send OTP →</button>`;
+  if (v === "forgot1") c.innerHTML = `<h2>Forgot password 🔑</h2>${jmI("jmEmail","✉️","email","Email")}${err}<button class="jm-go" id="jmGo" onclick="jmSendOtp(false)">Send OTP →</button><button class="jm-link" onclick="jmAuthGo('login')">← Back to Login</button>`;
+  if (v === "signup2" || v === "forgot2") c.innerHTML = `<h2>Verify & set password 🔐</h2>${jmI("jmOtp","🔢","text","6-digit OTP",'maxlength="6" class="jm-otp" inputmode="numeric"')}${jmPw("jmPass","New password")}${jmPw("jmPass2","Confirm password")}${err}<button class="jm-go" id="jmGo" onclick="jmSetPassword()">Save →</button>`;
+}
+async function jmPost(path, body, token) {
+  const h = {"Content-Type":"application/json"};
+  if (token) h.Authorization = "Bearer " + token;
+  const res = await fetch(BACKEND_URL + path, {method:"POST", headers:h, body: JSON.stringify(body)});
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || data.success === false) throw new Error(data.message || "Request failed");
+  return data;
+}
+/* Disable the button while a request runs so OTP / login can't be double-sent */
+async function jmBusy(fn) {
+  const b = $("jmGo"); if (b) b.disabled = true;
+  try { await fn(); } catch (e) { jmErr(e.message); } finally { const b2 = $("jmGo"); if (b2) b2.disabled = false; }
+}
+function jmFinish(email, name, token) {
+  loggedInUserEmail = email; loggedInUserName = name || "";
+  localStorage.setItem("jmart_user_email", email);
+  localStorage.setItem("jmart_user_name", loggedInUserName);
+  localStorage.setItem("jmart_session_token", token);
+  checkLoginState(); renderSavedAddress(); renderFkAccountView(); jmAuthClose();
+}
+function jmLogin() {
+  const email = $("jmEmail").value.trim(), password = $("jmPass").value;
+  if (!email || !password) return jmErr("Enter email & password.");
+  return jmBusy(async () => { const d = await jmPost("/api/login", {email, password}); jmFinish(email, d.name || d.user?.name || "", d.token); });
+}
+function jmSendOtp(signup) {
+  const email = $("jmEmail").value.trim(), name = signup ? $("jmName").value.trim() : "";
+  if (!email) return jmErr("Enter valid email.");
+  return jmBusy(async () => { await jmPost("/api/send-otp", signup ? {email, name} : {email}); jmA.email = email; jmA.name = name; jmAuthGo(signup ? "signup2" : "forgot2"); });
+}
+function jmSetPassword() {
+  const otp = $("jmOtp").value.trim(), p1 = $("jmPass").value, p2 = $("jmPass2").value;
+  if (p1 !== p2 || p1.length < 6) return jmErr("Passwords must match (min 6 chars).");
+  return jmBusy(async () => {
+    const d = await jmPost("/api/verify-otp", {email: jmA.email, otp});
+    await jmPost("/api/set-password", {password: p1}, d.token);
+    jmFinish(jmA.email, jmA.name || d.name || "", d.token);
+  });
+}
+
+/* Banner & language */
+let jmBannerTimer = null;
+function jmBuildBanner() {
+  const BN = [
+    {k:"b1",c:"Tea & Coffee",bg:"linear-gradient(120deg,#c2410c,#ea580c)"},
+    {k:"b2",c:"Rice & Grains",bg:"linear-gradient(120deg,#166534,#15803d)"},
+    {k:"b3",c:"Biscuits & Snacks",bg:"linear-gradient(120deg,#7c2d12,#b45309)"},
+    {k:"b4",c:"Household Care",bg:"linear-gradient(120deg,#1e40af,#6d28d9)"}
+  ];
+  const track = $("jmTrack"), dots = $("jmDots");
+  track.innerHTML = BN.map(b => `<div class="jm-slide" style="background:${b.bg}"><h2>${T(b.k)}</h2><div class="imgs">${products.filter(p => p.category === b.c).slice(0,3).map(p => `<img src="${imageURL(p.file)}" alt="">`).join("")}</div></div>`).join("");
+  dots.innerHTML = BN.map((_,i) => `<i class="${i === 0 ? "on" : ""}"></i>`).join("");
+  track.style.transform = "translateX(0)";
+  let idx = 0;
+  /* Clear the old timer so switching language doesn't stack multiple intervals */
+  if (jmBannerTimer) clearInterval(jmBannerTimer);
+  jmBannerTimer = setInterval(() => {
+    idx = (idx + 1) % BN.length;
+    track.style.transition = "transform .5s ease";
+    track.style.transform = `translateX(-${idx * 100}%)`;
+    dots.querySelectorAll("i").forEach((d, i) => d.className = i === idx ? "on" : "");
+  }, 3500);
+}
+function jmApplyLang() {
+  document.querySelectorAll("[data-i18n]").forEach(e => e.textContent = T(e.getAttribute("data-i18n")));
+  $("searchInput").placeholder = T("ph");
+  $("jmLangBtn").textContent = jmLang === "te" ? "English" : "తెలుగు";
+  const t = T("ticker");
+  $("jmTicker").innerHTML = `<span>${t}</span><span>${t}</span>`;
+  jmBuildBanner(); renderTopCategoryStrip(); updateCart(); checkLoginState();
+  if ($("fkCatOverlay").classList.contains("show")) renderFkSplitCategories();
+  if ($("fkAccOverlay").classList.contains("show")) renderFkAccountView();
+}
+function jmToggleLang() { jmLang = jmLang === "te" ? "en" : "te"; localStorage.setItem("jmart_lang", jmLang); jmApplyLang(); }
+
+/* Init */
+document.addEventListener("DOMContentLoaded", () => {
+  $("year").textContent = new Date().getFullYear();
+  restoreJmartState();
+  jmApplyLang();
+  setTimeout(() => { const s = $("jmSplash"); if (s) { s.classList.add("out"); setTimeout(() => s.remove(), 600); } }, 1800);
+  $("paymentProofInput").addEventListener("change", function () {
+    const file = this.files[0];
+    if (file) { $("jmFname").textContent = "✓ " + file.name; $("jmFprev").src = URL.createObjectURL(file); $("jmFprev").style.display = "block"; }
+  });
+  const KEY = "jmart_design";
+  const savedT = localStorage.getItem(KEY) || "j-mart-1-mango";
+  document.body.setAttribute("data-theme", savedT);
+  document.querySelectorAll("#jmThemes button").forEach(b => {
+    b.setAttribute("aria-pressed", b.dataset.t === savedT ? "true" : "false");
+    b.onclick = () => {
+      document.body.setAttribute("data-theme", b.dataset.t);
+      localStorage.setItem(KEY, b.dataset.t);
+      document.querySelectorAll("#jmThemes button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    };
+  });
+});
+</script>
+</body>
+</html>
