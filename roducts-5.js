@@ -340,6 +340,34 @@ const JMART_PRODUCTS = [
       "White Tone Soft & Smooth Skin TreatmentCream 50 g-4.jpg",
       "White Tone Soft & Smooth Skin TreatmentCream 50 g-5.jpg"
     ]
+  },
+  {
+    id: "fc-13",
+    name: "Glow & Lovely Renew Bright Multivitamin Serum in Cream (25 g)",
+    folder: "facecream",
+    category: "Personal & Home Care",
+    stock: 30,
+    mrp: null,
+    quoteRate: 85,
+    normalRate: 81,
+    highlights: {
+      packOf: "1",
+      brand: "Glow & Lovely",
+      modelName: "Renew Bright Multivitamin Serum in Cream",
+      weight: "25 g"
+    },
+    description: "Lightweight serum-in-cream enriched with multivitamins to boost skin radiance and smoothness.",
+    images: [
+      "glow and lovely Renew Bright Multivitamin Serum in Cream (25 g)-1.jpg",
+      "glow and lovely Renew Bright Multivitamin Serum in Cream (25 g)-2.jpg",
+      "glow and lovely Renew Bright Multivitamin Serum in Cream (25 g)-3.jpg",
+      "glow and lovely Renew Bright Multivitamin Serum in Cream (25 g)-4.jpg",
+      "glow and lovely Renew Bright Multivitamin Serum in Cream (25 g)-5.jpg",
+      "glow and lovely Renew Bright Multivitamin Serum in Cream (25 g)-6.jpg",
+      "glow and lovely Renew Bright Multivitamin Serum in Cream (25 g)-7.jpg",
+      "glow and lovely Renew Bright Multivitamin Serum in Cream (25 g)-8.jpg",
+      "glow and lovely Renew Bright Multivitamin Serum in Cream (25 g)-9.jpg"
+    ]
   }
 ];
 
@@ -446,6 +474,3 @@ function renderSwipeGalleryAndRates(product) {
 }
 
 checkAndNotifyLowStock(products);
-```[cite: 23, 24, 25, 26]
-
-చివరి స్క్రీన్‌షాట్‌లో (`16674.jpg`) `glow and lovely Renew Bright Multivitamin Serum in Cream (25 g)` ఐటెమ్ కూడా ఉంది — దాన్ని కూడా `fc-13` గా చేర్చాలా, లేక తదుపరి ఫోల్డర్/లిస్ట్ పంపిస్తారా[cite: 26]?
