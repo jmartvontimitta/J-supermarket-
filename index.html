@@ -59,7 +59,7 @@ header{position:sticky;top:var(--jm-safe);z-index:20;background:#fff;border-bott
 .amz-sec-header span{font-size:12px;font-weight:bold;color:var(--green);cursor:pointer}
 .amz-hscroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .amz-hcard{flex:none;width:130px;background:#fff;border:1px solid #eaeaea;border-radius:10px;padding:8px;display:flex;flex-direction:column;position:relative;cursor:pointer}
-.amz-hcard img{width:100%;height:85px;object-fit:contain;margin-bottom:6px}
+.amz-hcard img{width:100%;height:85px;object-fit:contain;margin-bottom:6px;background:#fff;border-radius:6px}
 .amz-hcard h4{font-size:12px;line-height:1.25;height:2.5em;overflow:hidden;color:#222;margin-bottom:4px}
 .shade-amber{background:linear-gradient(180deg,#fff8e1,#fff);border:1px solid #ffe082}.shade-amber h3{color:#b26a00}
 .shade-mint{background:linear-gradient(180deg,#ede7f6,#fff);border:1px solid #b39ddb}.shade-mint h3{color:var(--green)}
@@ -68,7 +68,7 @@ header{position:sticky;top:var(--jm-safe);z-index:20;background:#fff;border-bott
 .shade-purple{background:linear-gradient(180deg,#f3e5f5,#fff);border:1px solid #ce93d8}.shade-purple h3{color:#4a148c}
 .amz-round-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 6px;padding-top:4px}
 .amz-round-tile{display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer}
-.amz-round-circle{width:64px;height:64px;border-radius:50%;background:#f3e5f5;border:1.5px solid #ce93d8;padding:10px;display:flex;align-items:center;justify-content:center;margin-bottom:6px;box-shadow:0 2px 5px rgba(0,0,0,.04);font-size:22px}
+.amz-round-circle{width:64px;height:64px;border-radius:50%;background:#f3e5f5;border:1.5px solid #ce93d8;padding:10px;display:flex;align-items:center;justify-content:center;margin-bottom:6px;box-shadow:0 2px 5px rgba(0,0,0,.04);font-size:22px;overflow:hidden}
 .amz-round-circle.beauty-bg{background:#fdf2f6;border-color:#f6dce6}
 .amz-round-circle img{width:100%;height:100%;object-fit:contain}
 .amz-round-tile span{font-size:11px;font-weight:bold;line-height:1.2;color:#222;max-width:76px}
@@ -81,7 +81,7 @@ header{position:sticky;top:var(--jm-safe);z-index:20;background:#fff;border-bott
 @media(min-width:700px){.product-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(min-width:1000px){.product-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
 .product{position:relative;background:#fff;border:1px solid #e7ece9;border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:3px;cursor:pointer}
-.product img{width:100%;height:92px;object-fit:contain;padding:4px}
+.product img{width:100%;height:92px;object-fit:contain;padding:4px;background:#fff;border-radius:6px}
 .product h3{font-size:12px;line-height:1.25;height:2.5em;overflow:hidden}
 .jm-pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px}
 .jm-pr .price{color:var(--green);font-size:14px}
@@ -127,7 +127,7 @@ footer{text-align:center;background:var(--dark);color:#fff;padding:24px;line-hei
 .cart-close{border:0;background:transparent;color:#fff;font-size:26px;line-height:1}
 .cart-list{padding:10px;overflow-y:auto;flex:1}
 .cart-row{display:grid;grid-template-columns:68px minmax(0,1fr) 28px;gap:12px;align-items:center;padding:14px;margin-bottom:8px;background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.cart-row img{width:64px;height:64px;object-fit:contain}
+.cart-row img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:6px}
 .cart-product-name{font-size:14px;font-weight:bold;color:#212121}
 .cart-product-price{font-size:14px;color:var(--green);font-weight:bold;margin-top:4px}
 .quantity-controls{display:flex;align-items:center;gap:10px;margin-top:8px}
@@ -239,19 +239,6 @@ footer{text-align:center;background:var(--dark);color:#fff;padding:24px;line-hei
 .jm-fbtn{display:block;text-align:center;padding:12px;border:2px dashed var(--green);border-radius:8px;color:var(--green);font-weight:bold;cursor:pointer;background:#f9f5ff}
 .jm-fname{font-size:12px;margin-top:6px;color:#555}
 .jm-fprev{display:none;max-width:100%;max-height:180px;margin-top:8px;border-radius:8px}
-#jmThemes{position:fixed;left:10px;bottom:calc(124px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;gap:6px;align-items:center;padding:6px 8px;background:rgba(255,255,255,.94);border-radius:30px;box-shadow:0 2px 12px #0002;font:bold 11px Arial,sans-serif;transform:scale(.85);transform-origin:left bottom}
-#jmThemes button{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0003}
-#jmThemes button[aria-pressed="true"]{box-shadow:0 0 0 2.5px #111}
-body[data-theme="j-mart-1-mango"]{--green:#1d7a3a;--dark:#14532d;background:#fffaf0}
-body[data-theme="j-mart-1-mango"] .jm-cover,body[data-theme="j-mart-1-mango"] .jm-band{background:#ffd24a;color:#14532d}
-body[data-theme="j-mart-2-minimal"]{--green:#d62828;--dark:#111}
-body[data-theme="j-mart-2-minimal"] .jm-cover,body[data-theme="j-mart-2-minimal"] .jm-band{background:#111;color:#fff}
-body[data-theme="j-mart-3-spice"]{--green:#9b1c2e;--dark:#6d0f1e;background:#fbf3e4}
-body[data-theme="j-mart-3-spice"] .jm-cover,body[data-theme="j-mart-3-spice"] .jm-band{background:#6d0f1e;color:#f6d77a}
-body[data-theme="j-mart-4-night"]{background:#12141f;color:#e8eaf2}
-body[data-theme="j-mart-4-night"] header,body[data-theme="j-mart-4-night"] .amz-cat-strip,body[data-theme="j-mart-4-night"] .jm-bn{background:#171a29;border-color:#2a2f45}
-body[data-theme="j-mart-4-night"] .product,body[data-theme="j-mart-4-night"] .amz-hcard,body[data-theme="j-mart-4-night"] .amz-section{background:#1b1e30;border-color:#2a2f45;color:#fff}
-body[data-theme="j-mart-4-night"] .amz-hcard h4,body[data-theme="j-mart-4-night"] .amz-strip-item,body[data-theme="j-mart-4-night"] .amz-round-tile span{color:#eee}
 </style>
 </head>
 <body>
@@ -450,15 +437,6 @@ body[data-theme="j-mart-4-night"] .amz-hcard h4,body[data-theme="j-mart-4-night"
   <div class="jm-card" id="jmAuthCard"></div>
 </div></div>
 
-<div id="jmThemes" role="group" aria-label="Choose design">
-  <span>Design</span>
-  <button type="button" data-t="j-mart-0-royal" title="Royal Purple" style="background:linear-gradient(135deg,#4A148C 50%,#FFC107 50%)"></button>
-  <button type="button" data-t="j-mart-1-mango" title="Mango" style="background:linear-gradient(135deg,#ffd24a 50%,#1d7a3a 50%)"></button>
-  <button type="button" data-t="j-mart-2-minimal" title="Minimal" style="background:linear-gradient(135deg,#fff 33%,#d62828 33% 66%,#111 66%)"></button>
-  <button type="button" data-t="j-mart-3-spice" title="Spice" style="background:linear-gradient(135deg,#6d0f1e 50%,#d9a21b 50%)"></button>
-  <button type="button" data-t="j-mart-4-night" title="Night" style="background:linear-gradient(135deg,#2b2f6b 50%,#ffb020 50%)"></button>
-</div>
-
 <!-- Product Catalog Scripts (products-1.js to products-15.js) -->
 <script src="products-1.js"></script>
 <script src="products-2.js"></script>
@@ -479,17 +457,94 @@ body[data-theme="j-mart-4-night"] .amz-hcard h4,body[data-theme="j-mart-4-night"
 <script>
 const BACKEND_URL = "https://j-mart-mawl.onrender.com";
 const MERCHANT_UPI = "6281167223-k982@axl";
-const REPO = "";
-const imageURL = () => "";
+const JMART_GH_BASE = "https://raw.githubusercontent.com/jmartvontimitta/J-supermarket-/main/";
+
+function encodeGhPath(folder, fileName) {
+  const cleanFolder = String(folder || "").replace(/^\/+|\/+$/g, "");
+  const cleanFile = String(fileName || "").replace(/^\/+/, "");
+  const joined = cleanFolder ? `${cleanFolder}/${cleanFile}` : cleanFile;
+  return JMART_GH_BASE + encodeURIComponent(joined).replace(/%2F/g, "/");
+}
+
+function getProductGalleryUrls(p) {
+  if (!p) return [];
+  const urls = [];
+  const pushUrl = u => {
+    if (!u) return;
+    const s = String(u).trim();
+    if (!s) return;
+    const full = /^https?:\/\//i.test(s) ? s : encodeGhPath(p.folder, s);
+    if (!urls.includes(full)) urls.push(full);
+  };
+  if (Array.isArray(p.gallery)) p.gallery.forEach(pushUrl);
+  if (Array.isArray(p.images)) p.images.forEach(pushUrl);
+  if (p.file) pushUrl(p.file);
+  if (p.image) pushUrl(p.image);
+  return urls;
+}
+
+function getProductImgUrl(p) {
+  const g = getProductGalleryUrls(p);
+  return g[0] || "";
+}
+
+function imgTagHtml(p, cls = "", alt = "") {
+  const g = getProductGalleryUrls(p);
+  const src = g[0] || "";
+  const safeAlt = safeText(alt || (p && p.name) || "J-Mart Product");
+  const fallbackList = JSON.stringify(g.slice(1)).replace(/"/g, "&quot;");
+  if (!src) {
+    return `<div class="${cls}" style="display:flex;align-items:center;justify-content:center;font-size:28px;background:#faf7ff">🛒</div>`;
+  }
+  return `<img class="${cls}" src="${safeText(src)}" alt="${safeAlt}" loading="lazy" data-fallbacks="${fallbackList}" onerror="jmImgFallback(this)">`;
+}
+
+window.jmImgFallback = function (imgEl) {
+  try {
+    const list = JSON.parse(imgEl.getAttribute("data-fallbacks") || "[]");
+    if (Array.isArray(list) && list.length > 0) {
+      const next = list.shift();
+      imgEl.setAttribute("data-fallbacks", JSON.stringify(list));
+      imgEl.src = next;
+      return;
+    }
+  } catch (e) {}
+  imgEl.onerror = null;
+  imgEl.style.display = "none";
+  const box = document.createElement("div");
+  box.textContent = "🛒";
+  box.style.cssText = "display:flex;align-items:center;justify-content:center;width:100%;height:76px;font-size:26px;background:#faf7ff;border-radius:6px;";
+  imgEl.parentNode && imgEl.parentNode.insertBefore(box, imgEl.nextSibling);
+};
 
 function collectExternalProducts() {
   if (Array.isArray(window.ALL_PRODUCTS) && window.ALL_PRODUCTS.length) return window.ALL_PRODUCTS;
-  const out = [];
+  const rawList = [];
   for (let i = 1; i <= 15; i++) {
-    const arr = window[`products${i}`] || window[`PRODUCTS_${i}`] || window[`products_${i}`];
-    if (Array.isArray(arr)) out.push(...arr);
+    const arr =
+      window[`products${i}`] ||
+      window[`PRODUCTS_${i}`] ||
+      window[`products_${i}`] ||
+      window[`JMART_PRODUCTS_${i}`];
+    if (Array.isArray(arr)) rawList.push(...arr);
   }
-  return out;
+  const seenIds = new Set();
+  return rawList.map((item, idx) => {
+    const copy = { ...item };
+    let pid = String(copy.id || `prod-${idx + 1}`);
+    if (seenIds.has(pid)) pid = `${pid}-${idx + 1}`;
+    seenIds.add(pid);
+    copy.id = pid;
+    const basePrice = Number(copy.price || copy.normalRate || copy.quoteRate || 0);
+    copy.price = basePrice;
+    if (!copy.gallery || !copy.gallery.length) {
+      copy.gallery = getProductGalleryUrls(copy);
+    }
+    if (!copy.file && copy.gallery && copy.gallery.length) {
+      copy.file = copy.gallery[0];
+    }
+    return copy;
+  });
 }
 
 const products = collectExternalProducts();
@@ -502,11 +557,11 @@ const categories = [
 const SUB_FILTERS = [
   {id:"All",label:"All Items",img:"",match:()=>true},
   {id:"BudgetBazaar",label:"Budget Bazaar",img:"",match:p=>Number(p.price || 0) <= 99},
-  {id:"Soaps",label:"Soap Bars",img:"",match:p=>/soap|beauty bar/i.test(p.name)},
-  {id:"Hair",label:"Hair Care & Oil",img:"",match:p=>/oil|shampoo|pantene|sunsilk|head &/i.test(p.name)},
+  {id:"Soaps",label:"Soap Bars",img:"",match:p=>/soap|beauty bar|dishwash/i.test(p.name)},
+  {id:"Hair",label:"Hair Care & Oil",img:"",match:p=>/oil|shampoo|pantene|sunsilk|head &|body milk|lotion/i.test(p.name)},
   {id:"Oral",label:"Oral Care",img:"",match:p=>/tooth|colgate|closeup|dabur|sensodyne/i.test(p.name)},
-  {id:"Deo",label:"Deos & Perfumes",img:"",match:p=>/spray|fogg/i.test(p.name)},
-  {id:"Grains",label:"Atta, Rice & Dal",img:"",match:p=>p.category==="Rice & Grains"},
+  {id:"Deo",label:"Deos & Perfumes",img:"",match:p=>/spray|fogg|denver|powder/i.test(p.name)},
+  {id:"Grains",label:"Atta, Rice & Dal",img:"",match:p=>p.category==="Rice & Grains"||/rice|atta|dal|flour|wheat|sugar|jaggery|tamarind/i.test(p.name)},
   {id:"Noodles",label:"Noodles",img:"",match:p=>p.category==="Noodles"},
   {id:"Masala",label:"Masala & Pickles",img:"",match:p=>p.category==="Pickles & Masala"},
   {id:"SugarSalt",label:"Sugar & Salt",img:"",match:p=>p.category==="Sugar & Salt"},
@@ -514,7 +569,7 @@ const SUB_FILTERS = [
   {id:"Drinks",label:"Juices & Drinks",img:"",match:p=>p.category==="Beverages"},
   {id:"Biscuits",label:"Biscuits & Chips",img:"",match:p=>p.category==="Biscuits & Snacks"&&!/dairy milk|kitkat|snickers|bounty|choco/i.test(p.name)},
   {id:"Chocolates",label:"Chocolates",img:"",match:p=>/dairy milk|kitkat|snickers|bounty|choco/i.test(p.name)},
-  {id:"Home",label:"Laundry & Home",img:"",match:p=>p.category==="Household Care"},
+  {id:"Home",label:"Laundry & Home",img:"",match:p=>p.category==="Household Care"||p.category==="Personal & Home Care"},
   {id:"Fresh",label:"Fresh Produce",img:"",match:p=>p.category==="Fresh Produce"}
 ];
 
@@ -590,7 +645,12 @@ function jmSwitchTab(tab) {
 
 function renderTopCategoryStrip() {
   $("amzTopStrip").innerHTML = categories.map(([name, icon]) => {
-    return `<button type="button" class="amz-strip-item ${selectedCategory === name ? "active" : ""}" onclick="selectCategory('${name}')"><div class="ico">${icon}</div><span>${CT(name).split(" ")[0]}</span></button>`;
+    const sampleProd = products.find(p => p.category === name);
+    const sampleUrl = sampleProd ? getProductImgUrl(sampleProd) : "";
+    const icoContent = sampleUrl
+      ? `<img src="${safeText(sampleUrl)}" alt="${safeText(name)}" loading="lazy" onerror="this.style.display='none';this.parentNode.textContent='${icon}'">`
+      : icon;
+    return `<button type="button" class="amz-strip-item ${selectedCategory === name ? "active" : ""}" onclick="selectCategory('${name}')"><div class="ico">${icoContent}</div><span>${CT(name).split(" ")[0]}</span></button>`;
   }).join("");
 }
 
@@ -613,7 +673,6 @@ function renderAmazonShelves() {
   const byCat = cat => products.filter(p => p.category === cat);
   const byNames = names => names.map(n => products.find(p => p.name === n)).filter(Boolean);
 
-  // Mega Offer: High MRP items with 10% discount
   const highMrpList = [...products]
     .sort((a, b) => Number(b.mrp || jmMrp(b.price)) - Number(a.mrp || jmMrp(a.price)))
     .slice(0, 12);
@@ -623,10 +682,9 @@ function renderAmazonShelves() {
     const baseMrp = Number(p.mrp || jmMrp(p.price));
     const megaPrice = Math.round(baseMrp * (1 - JM_MEGA_DISC / 100));
     return `<div class="amz-hcard" onclick="jmOpenProd(products[${idx}], ${megaPrice})"><span class="jm-off">${T("megaOff")}</span>
-      <h4>${safeText(p.name)}</h4>${jmPriceHtml(p, true)}${jmBtnHtml(idx, megaPrice)}</div>`;
+      ${imgTagHtml(p, "", p.name)}<h4>${safeText(p.name)}</h4>${jmPriceHtml(p, true)}${jmBtnHtml(idx, megaPrice)}</div>`;
   };
 
-  // Budget Bazaar: low-price / everyday budget items
   const budgetList = [...products]
     .sort((a, b) => Number(a.price || 0) - Number(b.price || 0))
     .slice(0, 12);
@@ -634,14 +692,24 @@ function renderAmazonShelves() {
   const shelfCard = p => {
     const idx = products.indexOf(p);
     return `<div class="amz-hcard" onclick="jmOpenProd(products[${idx}])"><span class="jm-off">${T("off")}</span>
-      <h4>${safeText(p.name)}</h4>${jmPriceHtml(p)}${jmBtnHtml(idx)}</div>`;
+      ${imgTagHtml(p, "", p.name)}<h4>${safeText(p.name)}</h4>${jmPriceHtml(p)}${jmBtnHtml(idx)}</div>`;
   };
 
   const rec = byNames(["Aashirvaad Iodized Salt","Tata Tea Chakra Gold Gemini","Maggi Masala Noodles Multipack","Bingo Mad Angles","Coca-Cola","Dove Beauty Bar"]);
   const deals = byNames(["Ariel Complete Plus","Brooke Bond Red Label","Parachute Coconut Oil Jar","Cadbury Dairy Milk","Quaker Oats","Unibic Butter Cookies"]);
-  const hair = products.filter(p => /oil|shampoo|pantene|sunsilk|head &/i.test(p.name));
-  const household = byCat("Household Care").concat(byCat("Sugar & Salt"));
-  const round = (list, cls) => list.map(t => `<div class="amz-round-tile" onclick="openSubFilterDrawer('${t.id}')"><div class="amz-round-circle ${cls}">🛍️</div><span>${t.label}</span></div>`).join("");
+  const hair = products.filter(p => /oil|shampoo|pantene|sunsilk|head &|body milk|lotion/i.test(p.name));
+  const household = byCat("Household Care").concat(byCat("Sugar & Salt")).concat(byCat("Personal & Home Care"));
+
+  const round = (list, cls) => list.map(t => {
+    const sub = SUB_FILTERS.find(s => s.id === t.id);
+    const matchProd = sub ? products.find(sub.match) : null;
+    const matchImg = matchProd ? getProductImgUrl(matchProd) : "";
+    const inner = matchImg
+      ? `<img src="${safeText(matchImg)}" alt="${safeText(t.label)}" loading="lazy" onerror="this.style.display='none';this.parentNode.textContent='🛍️'">`
+      : "🛍️";
+    return `<div class="amz-round-tile" onclick="openSubFilterDrawer('${t.id}')"><div class="amz-round-circle ${cls}">${inner}</div><span>${t.label}</span></div>`;
+  }).join("");
+
   const groceries = [
     {id:"BudgetBazaar",label:"Budget Bazaar"},
     {id:"Grains",label:"Atta, rice & dal"},
@@ -664,7 +732,7 @@ function renderAmazonShelves() {
   $("amzShelvesContainer").innerHTML =
     sec("shade-pink","🔥 Mega Offer · High MRP 10% OFF","See all","All",highMrpList.length ? highMrpList : deals, true) +
     sec("shade-amber","💰 Budget Bazaar · Low Price Store","View all","BudgetBazaar",budgetList.length ? budgetList : rec, false) +
-    sec("shade-mint","⭐ Recommended for you","See all","All",rec, false) +
+    sec("shade-mint","⭐ Recommended for you","See all","All",rec.length ? rec : products.slice(0, 10), false) +
     grid("Groceries & food","Grains",round(groceries,"")) +
     grid("Beauty & personal care","Soaps",round(beauty,"beauty-bg")) +
     sec("shade-blue","🧴 Hair oil & Personal care","Explore","Hair",hair, false) +
@@ -674,11 +742,18 @@ function renderAmazonShelves() {
 function renderFkSplitCategories() {
   const active = SUB_FILTERS.find(s => s.id === fkSplitCat) || SUB_FILTERS[0];
   $("fkDrawerHeading").textContent = active.label;
-  $("fkCatLeft").innerHTML = SUB_FILTERS.map(s => `<button type="button" class="fk-left-item ${fkSplitCat === s.id ? "active" : ""}" onclick="fkSelectSplitCat('${s.id}')"><div class="f-ico">🛍️</div><span>${s.label}</span></button>`).join("");
+  $("fkCatLeft").innerHTML = SUB_FILTERS.map(s => {
+    const firstMatch = products.find(s.match);
+    const icoSrc = firstMatch ? getProductImgUrl(firstMatch) : "";
+    const icoHtml = icoSrc
+      ? `<img src="${safeText(icoSrc)}" alt="${safeText(s.label)}" loading="lazy" onerror="this.style.display='none';this.parentNode.textContent='🛍️'">`
+      : "🛍️";
+    return `<button type="button" class="fk-left-item ${fkSplitCat === s.id ? "active" : ""}" onclick="fkSelectSplitCat('${s.id}')"><div class="f-ico">${icoHtml}</div><span>${s.label}</span></button>`;
+  }).join("");
   const items = products.filter(active.match);
   $("fkCatRight").innerHTML = `<div class="fk-right-title">${active.label} (${items.length})</div><div class="fk-right-grid">${items.map(p => {
     const idx = products.indexOf(p);
-    return `<div class="product" onclick="jmOpenProd(products[${idx}])"><span class="jm-off">${T("off")}</span><h3>${safeText(p.name)}</h3>${jmPriceHtml(p)}${jmBtnHtml(idx)}</div>`;
+    return `<div class="product" onclick="jmOpenProd(products[${idx}])"><span class="jm-off">${T("off")}</span>${imgTagHtml(p, "", p.name)}<h3>${safeText(p.name)}</h3>${jmPriceHtml(p)}${jmBtnHtml(idx)}</div>`;
   }).join("")}</div>`;
 }
 function fkSelectSplitCat(id) { fkSplitCat = id; renderFkSplitCategories(); }
@@ -742,7 +817,7 @@ function renderProducts() {
   $("productGrid").innerHTML = list.map(p => {
     const i = products.indexOf(p);
     return `<article class="product" onclick="jmOpenProd(products[${i}])"><span class="jm-off">${T("off")}</span>
-      <h3>${safeText(p.name)}</h3>${jmPriceHtml(p)}${jmBtnHtml(i)}</article>`;
+      ${imgTagHtml(p, "", p.name)}<h3>${safeText(p.name)}</h3>${jmPriceHtml(p)}${jmBtnHtml(i)}</article>`;
   }).join("");
 }
 function addToCart(index, customPrice = null) {
@@ -756,7 +831,7 @@ function updateCart() {
   const count = cart.reduce((s,i) => s + i.quantity, 0);
   $("cartCount").textContent = count;
   $("cartItems").innerHTML = cart.length
-    ? cart.map((item,index) => `<div class="cart-row"><div></div><div>
+    ? cart.map((item,index) => `<div class="cart-row">${imgTagHtml(item, "", item.name)}<div>
         <div class="cart-product-name">${safeText(item.name)}</div>
         <div class="cart-product-price">₹${item.price} × ${item.quantity} = ₹${item.price * item.quantity}</div>
         <div class="quantity-controls"><button onclick="changeQuantity(${index},-1)">−</button><span>${item.quantity}</span><button onclick="changeQuantity(${index},1)">+</button></div></div>
@@ -876,7 +951,7 @@ async function submitOrderToBackend(proofFile, paymentMethod) {
     const result = await response.json();
     if (!response.ok || !result.success) throw new Error(result.message || "Order failed");
     $("receiptDetails").innerHTML = `<p><b>Order ID:</b> ${safeText(result.order?.order_number || result.order?.id || "Created")}</p><p><b>Email:</b> ${safeText(loggedInUserEmail)}</p><p><b>Delivery:</b> ${safeText(jmFmt(savedAddress))}</p><p><b>Total:</b> ₹${total}</p>`;
-    $("receiptItemsList").innerHTML = cart.map(item => `<div style="display:flex;gap:10px;align-items:center;padding:7px;border-bottom:1px solid #eee"><span>${safeText(item.name)} × ${item.quantity} — ₹${item.price * item.quantity}</span></div>`).join("");
+    $("receiptItemsList").innerHTML = cart.map(item => `<div style="display:flex;gap:10px;align-items:center;padding:7px;border-bottom:1px solid #eee">${imgTagHtml(item, "", item.name)}<span>${safeText(item.name)} × ${item.quantity} — ₹${item.price * item.quantity}</span></div>`).join("");
     $("upiScannerSection").dataset.active = "no";
     goCheckoutStep(3);
     cart = []; updateCart();
@@ -936,7 +1011,7 @@ function jmNext() {
   jmStep++; jmRenderAddr();
 }
 
-const JM_UNITS = {"Beverages":"ml","Personal Care":"ml","Household Care":"ml","Tea & Coffee":"g","Rice & Grains":"g","Pickles & Masala":"g","Noodles":"g","Sugar & Salt":"g","Biscuits & Snacks":"g","Fresh Produce":"g"};
+const JM_UNITS = {"Beverages":"ml","Personal Care":"ml","Household Care":"ml","Personal & Home Care":"ml","Tea & Coffee":"g","Rice & Grains":"g","Pickles & Masala":"g","Noodles":"g","Sugar & Salt":"g","Biscuits & Snacks":"g","Fresh Produce":"g"};
 const JM_STEPS = [[100,.5],[200,1],[300,1.5]];
 let jmP = null, jmV = 1, jmBasePrice = null;
 const jmVariants = p => {
@@ -948,7 +1023,10 @@ const jmKeyName = () => `${jmP.name} (${jmVariants(jmP)[jmV].label})`;
 const jmCartIdx = () => cart.findIndex(i => i.name === jmKeyName());
 function jmOpenProd(p, overridePrice = null) {
   jmP = p; jmV = 1; jmBasePrice = overridePrice;
-  $("jmPGal").innerHTML = "";
+  const g = getProductGalleryUrls(p);
+  $("jmPGal").innerHTML = g.length
+    ? `<div class="jm-gal">${g.map((url, idx) => `<img src="${safeText(url)}" alt="${safeText(p.name)} - ${idx + 1}" loading="lazy" onerror="this.style.display='none'">`).join("")}</div>`
+    : `<div style="padding:32px;text-align:center;font-size:48px;background:#fff">🛒</div>`;
   $("jmProdOverlay").classList.add("show"); jmRenderProd();
 }
 function jmSize(i) { jmV = i; jmRenderProd(); }
@@ -957,7 +1035,7 @@ function jmRenderProd() {
   $("jmPTop").textContent = p.name;
   $("jmPInfo").innerHTML = `<div class="jm-sec"><div class="jm-ptitle">${safeText(p.name)} – ${safeText(v.label)}</div><div class="jm-pprice">₹${v.price}</div></div>
     <div class="jm-sec"><h3>Select Size</h3><div class="jm-chips">${vs.map((x,i) => `<button type="button" class="jm-chip ${i === jmV ? "on" : ""}" onclick="jmSize(${i})">${safeText(x.label)}<small>₹${x.price}</small></button>`).join("")}</div></div>
-    <div class="jm-sec"><h3>Product Details</h3><p class="jm-desc">${safeText(p.name)} (${safeText(v.label)}) — Fresh & genuine ${safeText(p.category)} product delivered by J-Mart.</p></div>`;
+    <div class="jm-sec"><h3>Product Details</h3><p class="jm-desc">${safeText(p.description || `${p.name} (${v.label}) — Fresh & genuine ${p.category} product delivered by J-Mart.`)}</p></div>`;
   jmRenderBar();
 }
 function jmRenderBar() {
@@ -967,7 +1045,7 @@ function jmRenderBar() {
 }
 function jmQ(d) {
   const i = jmCartIdx(), v = jmVariants(jmP)[jmV];
-  if (i < 0) { if (d > 0) cart.push({name: jmKeyName(), price: v.price, category: jmP.category, quantity: 1}); }
+  if (i < 0) { if (d > 0) cart.push({...jmP, name: jmKeyName(), price: v.price, category: jmP.category, quantity: 1}); }
   else { cart[i].quantity += d; if (cart[i].quantity <= 0) cart.splice(i, 1); }
   updateCart(); jmRenderBar();
 }
@@ -1062,13 +1140,18 @@ function jmSetPassword() {
 let jmBannerTimer = null;
 function jmBuildBanner() {
   const BN = [
-    {k:"b1",c:"Tea & Coffee",bg:"linear-gradient(120deg,#c62828,#ef5350)"},
-    {k:"b2",c:"Budget Bazaar",bg:"linear-gradient(120deg,#4A148C,#7B1FA2)"},
-    {k:"b3",c:"Rice & Grains",bg:"linear-gradient(120deg,#311B92,#512DA8)"},
-    {k:"b4",c:"Household Care",bg:"linear-gradient(120deg,#1e40af,#6d28d9)"}
+    {k:"b1",c:"Tea & Coffee",bg:"linear-gradient(120deg,#4A148C,#7B1FA2)"},
+    {k:"b2",c:"Budget Bazaar",bg:"linear-gradient(120deg,#311B92,#512DA8)"},
+    {k:"b3",c:"Rice & Grains",bg:"linear-gradient(120deg,#4A148C,#6A1B9A)"},
+    {k:"b4",c:"Household Care",bg:"linear-gradient(120deg,#311B92,#7B1FA2)"}
   ];
+  const sampleImgs = products.map(getProductImgUrl).filter(Boolean).slice(0, 12);
   const track = $("jmTrack"), dots = $("jmDots");
-  track.innerHTML = BN.map(b => `<div class="jm-slide" style="background:${b.bg}"><h2>${T(b.k)}</h2><div class="imgs"></div></div>`).join("");
+  track.innerHTML = BN.map((b, sIdx) => {
+    const pick = sampleImgs.slice(sIdx * 3, sIdx * 3 + 3);
+    const imgsHtml = pick.map(u => `<img src="${safeText(u)}" alt="" loading="lazy" onerror="this.style.display='none'">`).join("");
+    return `<div class="jm-slide" style="background:${b.bg}"><h2>${T(b.k)}</h2><div class="imgs">${imgsHtml}</div></div>`;
+  }).join("");
   dots.innerHTML = BN.map((_,i) => `<i class="${i === 0 ? "on" : ""}"></i>`).join("");
   track.style.transform = "translateX(0)";
   let idx = 0;
@@ -1101,21 +1184,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const file = this.files[0];
     if (file) { $("jmFname").textContent = "✓ " + file.name; $("jmFprev").src = URL.createObjectURL(file); $("jmFprev").style.display = "block"; }
   });
-  const KEY = "jmart_design";
-  const savedT = localStorage.getItem(KEY) || "j-mart-0-royal";
-  document.body.setAttribute("data-theme", savedT);
-  document.querySelectorAll("#jmThemes button").forEach(b => {
-    b.setAttribute("aria-pressed", b.dataset.t === savedT ? "true" : "false");
-    b.onclick = () => {
-      document.body.setAttribute("data-theme", b.dataset.t);
-      localStorage.setItem(KEY, b.dataset.t);
-      document.querySelectorAll("#jmThemes button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
-    };
-  });
 });
 </script>
 </body>
 </html>
 ```[cite: 1]
 
-మీ `products-1.js` నుండి `products-15.js` ఫైళ్లలోని డేటా నిర్మాణానికి (ఉదాహరణకు `mrp` లేదా `price` ఫీల్డ్‌లు) ఇంకా ఏదైనా మార్పు చేయాలంటే చెప్పండి, వెంటనే సరిచేద్దాం.
+మీ `index.html` మరియు `products-1.js` … `products-15.js` ఫైళ్లను GitHub రిపోజిటరీ రూట్‌లో ఉంచి GitHub Pages లో ఓపెన్ చేస్తే Royal Purple థీమ్‌తో పాటు ప్రోడక్ట్‌లు, ఫోటోలు కనిపిస్తాయి[cite: 1]. ఏదైనా ఫోటో లింక్ రిపోజిటరీలోని ఫోల్డర్/ఫైల్ పేరుతో తేడా ఉంటే, ఆ నిర్దిష్ట ప్రోడక్ట్ ఫోల్డర్/ఫైల్ పేరు చెబితే వెంటనే అప్‌డేట్ చేద్దాం.
