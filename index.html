@@ -936,11 +936,13 @@ function jmNext() {
   jmStep++; jmRenderAddr();
 }
 
+const JM_UNITS = {"Beverages":"ml","Personal Care":"ml","Household Care":"ml","Tea & Coffee":"g","Rice & Grains":"g","Pickles & Masala":"g","Noodles":"g","Sugar & Salt":"g","Biscuits & Snacks":"g","Fresh Produce":"g"};
 const JM_STEPS = [[100,.5],[200,1],[300,1.5]];
 let jmP = null, jmV = 1, jmBasePrice = null;
 const jmVariants = p => {
+  const u = JM_UNITS[p.category] || "g";
   const base = jmBasePrice !== null ? jmBasePrice : p.price;
-  return JM_STEPS.map(([s,m]) => ({label: String(s), price: Math.round(base * m)}));
+  return JM_STEPS.map(([s,m]) => ({label: s + " " + u, price: Math.round(base * m)}));
 };
 const jmKeyName = () => `${jmP.name} (${jmVariants(jmP)[jmV].label})`;
 const jmCartIdx = () => cart.findIndex(i => i.name === jmKeyName());
@@ -1114,6 +1116,6 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 </body>
 </html>
-```[cite: 6]
+```[cite: 1]
 
-గమనిక: `products-1.js` నుండి `products-15.js` లోని ప్రాడక్ట్ పేర్లలోనే (`name` లో) ముందుగా `ml` లేదా `g`/`grams` టెక్స్ట్ ఉంటే, అవి ఆ ఫైళ్లలోనే ఉంటాయి — కావాలంటే వాటిని కూడా తీసేయడానికి సహాయం చేస్తాను.
+మీ `products-1.js` నుండి `products-15.js` ఫైళ్లలోని డేటా నిర్మాణానికి (ఉదాహరణకు `mrp` లేదా `price` ఫీల్డ్‌లు) ఇంకా ఏదైనా మార్పు చేయాలంటే చెప్పండి, వెంటనే సరిచేద్దాం.
