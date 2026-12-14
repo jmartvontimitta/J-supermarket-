@@ -31,7 +31,6 @@ header{position:sticky;top:var(--jm-safe);z-index:20;background:#fff;border-bott
 .jm-ticker-in span{display:inline-block;min-width:100vw;padding-right:60px}
 @keyframes jmMarq{to{transform:translateX(-50%)}}
 
-/* First Order ₹199 Off Banner */
 .jm-first-order-banner{margin:10px;border-radius:14px;padding:14px;background:linear-gradient(120deg,#311B92,#6A1B9A);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(49,27,146,.22)}
 .jm-fo-badge{display:inline-block;background:var(--accent);color:#111;font-size:10px;font-weight:bold;padding:3px 9px;border-radius:999px;margin-bottom:5px}
 .jm-first-order-banner h2{font-size:16px;line-height:1.25}
@@ -94,7 +93,6 @@ header{position:sticky;top:var(--jm-safe);z-index:20;background:#fff;border-bott
 .empty{padding:30px 0;text-align:center;grid-column:1/-1}
 footer{text-align:center;background:var(--dark);color:#fff;padding:24px;line-height:1.8;margin-top:16px}
 
-/* Stylized Floating Cart Bar above Bottom Nav */
 .jm-float-cart{position:fixed;left:10px;right:10px;bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:54;background:linear-gradient(135deg,#2a0845,var(--green));color:#fff;border:1.5px solid var(--accent);border-radius:14px;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 22px rgba(42,8,69,.32)}
 .jm-float-cart strong{display:block;font-size:13px;color:var(--accent)}
 .jm-float-cart span{font-size:11px;color:#f3e5f5}
@@ -268,7 +266,6 @@ body[data-theme="j-mart-4-night"] .amz-hcard h4,body[data-theme="j-mart-4-night"
 </header>
 <div class="jm-ticker" aria-live="off"><div class="jm-ticker-in" id="jmTicker"></div></div>
 
-<!-- First Order ₹199 Off Banner (₹1000+ orders) -->
 <section class="jm-first-order-banner" aria-label="First Order Offer">
   <div>
     <span class="jm-fo-badge">FIRST ORDER OFFER</span>
@@ -303,11 +300,10 @@ body[data-theme="j-mart-4-night"] .amz-hcard h4,body[data-theme="j-mart-4-night"
   <p>© <span id="year"></span> J-Mart. All rights reserved.</p>
 </footer>
 
-<!-- Floating Cart Card -->
 <div class="jm-float-cart" id="jmFloatCart">
   <div>
     <strong id="jmFloatTitle">Cart · 0 Items</strong>
-    <span id="jmFloatSub">₹1000+ పై ₹199 First Order ఆఫర్</span>
+    <span id="jmFloatSub">J-Mart Cart</span>
   </div>
   <button type="button" onclick="jmSwitchTab('cart')">View Cart →</button>
 </div>
@@ -459,22 +455,21 @@ body[data-theme="j-mart-4-night"] .amz-hcard h4,body[data-theme="j-mart-4-night"
   <button type="button" data-t="j-mart-4-night" title="Night" style="background:linear-gradient(135deg,#2b2f6b 50%,#ffb020 50%)"></button>
 </div>
 
-<!-- Product Catalog Scripts (products-1.js to products-15.js) -->
-<script src="products-1.js"></script>
-<script src="products-2.js"></script>
-<script src="products-3.js"></script>
-<script src="products-4.js"></script>
-<script src="products-5.js"></script>
-<script src="products-6.js"></script>
-<script src="products-7.js"></script>
-<script src="products-8.js"></script>
-<script src="products-9.js"></script>
-<script src="products-10.js"></script>
-<script src="products-11.js"></script>
-<script src="products-12.js"></script>
-<script src="products-13.js"></script>
-<script src="products-14.js"></script>
-<script src="products-15.js"></script>
+<script src="products-1.js" defer></script>
+<script src="products-2.js" defer></script>
+<script src="products-3.js" defer></script>
+<script src="products-4.js" defer></script>
+<script src="products-5.js" defer></script>
+<script src="products-6.js" defer></script>
+<script src="products-7.js" defer></script>
+<script src="products-8.js" defer></script>
+<script src="products-9.js" defer></script>
+<script src="products-10.js" defer></script>
+<script src="products-11.js" defer></script>
+<script src="products-12.js" defer></script>
+<script src="products-13.js" defer></script>
+<script src="products-14.js" defer></script>
+<script src="products-15.js" defer></script>
 
 <script>
 const BACKEND_URL = "https://j-mart-mawl.onrender.com";
@@ -532,16 +527,16 @@ const safeText = v => String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<
 
 const JM_FREE_AT = 149, JM_FEE = 20, JM_DISC = 5, JM_MEGA_DISC = 10, JM_FIRST_MIN = 1000, JM_FIRST_OFF = 199;
 const JM_I18N = {
- en:{ph:"Search J-Mart.in products...",ticker:"🚚 Orders below ₹{free}: delivery charge ₹{fee}  ·  ₹{free} and above: FREE delivery  ·  🔥 Mega Offer 10% OFF on High MRP  ·  🎁 ₹199 OFF above ₹1000",
+ en:{ph:"Search J-Mart.in products...",ticker:"🛒 J-Mart · Fresh Needs, Happy Homes · Quality groceries & daily essentials",
   home:"Home",cats:"Categories",orders:"Orders",account:"Account",cart:"Cart",add:"Add",off:"5% OFF",megaOff:"10% OFF",itemsw:"items",items:"Items",subtotal:"Subtotal",delivery:"Delivery",free:"FREE",total:"Total",addmore:"Add ₹{n} more for free delivery",
   s_pop:"Sort: Popularity",s_low:"Price: Low to High",s_high:"Price: High to Low",s_az:"Name: A to Z",
   upi:"UPI / Online Payment (QR Scanner)",payh:"Pay with UPI",proceed:"Proceed to Pay (UPI)",upl:"Upload Payment Proof (Screenshot):",choose:"📷 Choose screenshot",confirm:"Payment Completed / Confirm Order",
-  b1:"🔥 Mega Offer: 10% OFF on High MRP",b2:"💰 Budget Bazaar — Low Price Store",b3:"🎁 ₹199 OFF on ₹1000+ Orders",b4:"Daily essentials, delivered fast"},
- te:{ph:"వస్తువులు లేదా కేటగిరీలు వెతకండి...",ticker:"🚚 ₹{free} లోపు ఆర్డర్లకు డెలివరీ ఛార్జ్ ₹{fee}  ·  ₹{free} పైన ఉచిత డెలివరీ  ·  🔥 Mega Offer: ఎక్కువ MRP వస్తువులపై 10% తగ్గింపు  ·  🎁 ₹1000+ పై ₹199 తగ్గింపు",
+  b1:"🔥 Mega Offers",b2:"💰 Budget Bazaar — Low Price Store",b3:"🎁 ₹199 OFF on ₹1000+ Orders",b4:"Daily essentials, delivered fast"},
+ te:{ph:"వస్తువులు లేదా కేటగిరీలు వెతకండి...",ticker:"🛒 J-Mart · Fresh Needs, Happy Homes · రోజువారీ నిత్యావసరాలు & కిరాణా",
   home:"హోమ్",cats:"కేటగిరీలు",orders:"ఆర్డర్లు",account:"అకౌంట్",cart:"కార్ట్",add:"యాడ్",off:"5% తగ్గింపు",megaOff:"10% తగ్గింపు",itemsw:"వస్తువులు",items:"వస్తువులు",subtotal:"సబ్‌టోటల్",delivery:"డెలివరీ",free:"ఉచితం",total:"మొత్తం",addmore:"ఉచిత డెలివరీకి ఇంకా ₹{n} యాడ్ చేయండి",
   s_pop:"క్రమం: ప్రజాదరణ",s_low:"ధర: తక్కువ నుండి ఎక్కువ",s_high:"ధర: ఎక్కువ నుండి తక్కువ",s_az:"పేరు: A నుండి Z",
   upi:"UPI / ఆన్‌లైన్ పేమెంట్ (QR స్కానర్)",payh:"UPI తో చెల్లించండి",proceed:"చెల్లింపుకు కొనసాగండి (UPI)",upl:"పేమెంట్ ప్రూఫ్ (స్క్రీన్‌షాట్) అప్‌లోడ్ చేయండి:",choose:"📷 స్క్రీన్‌షాట్ ఎంచుకోండి",confirm:"పేమెంట్ పూర్తయింది / ఆర్డర్ కన్ఫర్మ్",
-  b1:"🔥 Mega Offer: ఎక్కువ MRP ఐటమ్స్‌పై 10% తగ్గింపు",b2:"💰 Budget Bazaar — తక్కువ ధరల స్టోర్",b3:"🎁 ₹1000 పైన ఆర్డర్‌పై ₹199 తగ్గింపు",b4:"రోజువారీ అవసరాలు, వేగంగా మీ ఇంటికి"}
+  b1:"🔥 Mega Offers",b2:"💰 Budget Bazaar — తక్కువ ధరల స్టోర్",b3:"🎁 ₹1000 పైన ఆర్డర్‌పై ₹199 తగ్గింపు",b4:"రోజువారీ అవసరాలు, వేగంగా మీ ఇంటికి"}
 };
 const JM_CAT_TE = {"All Products":"అన్ని వస్తువులు","Budget Bazaar":"బడ్జెట్ బజార్","Biscuits & Snacks":"బిస్కెట్లు & స్నాక్స్","Rice & Grains":"బియ్యం & ధాన్యాలు","Pickles & Masala":"ఊరగాయలు & మసాలాలు","Noodles":"నూడుల్స్","Sugar & Salt":"చక్కెర & ఉప్పు","Beverages":"పానీయాలు","Tea & Coffee":"టీ & కాఫీ","Household Care":"గృహ సంరక్షణ","Personal Care":"వ్యక్తిగత సంరక్షణ","Fresh Produce":"తాజా కూరగాయలు"};
 let jmLang = localStorage.getItem("jmart_lang") || "en";
@@ -557,22 +552,15 @@ function jmCartLine(count){
   let t = T("items") + ": " + count + " · " + T("subtotal") + ": ₹" + sub;
   if (off > 0) t += " · First Order Offer: -₹" + off;
   t += " · " + T("delivery") + ": " + (sub === 0 ? "—" : fee ? "₹" + fee : T("free")) + " · " + T("total") + ": ₹" + tot;
-  if (sub > 0 && off === 0) t += " — ₹" + (JM_FIRST_MIN - sub) + " కలిపితే ₹199 తగ్గింపు";
-  else if (sub > 0 && fee) t += " — " + T("addmore").replace("{n}", JM_FREE_AT - sub);
+  if (sub > 0 && fee) t += " — " + T("addmore").replace("{n}", JM_FREE_AT - sub);
   return t;
 }
 
 function updateFloatingCart() {
   const count = cart.reduce((s,i) => s + i.quantity, 0);
-  const sub = jmSub(), off = jmFirstOrderOff(sub), tot = jmPayable();
+  const tot = jmPayable();
   if ($("jmFloatTitle")) $("jmFloatTitle").textContent = `Cart · ${count} ${count === 1 ? "Item" : "Items"} · ₹${tot}`;
-  if ($("jmFloatSub")) {
-    $("jmFloatSub").textContent = off > 0
-      ? `₹199 First Order తగ్గింపు వర్తించింది (MRP మొత్తం: ₹${sub})`
-      : sub > 0
-      ? `₹${Math.max(0, JM_FIRST_MIN - sub)} కలిపితే ₹199 తగ్గింపు పొందండి`
-      : "₹1000+ పై ₹199 First Order ఆఫర్";
-  }
+  if ($("jmFloatSub")) $("jmFloatSub").textContent = count > 0 ? "J-Mart Cart" : "Empty Cart";
 }
 
 function jmSwitchTab(tab) {
@@ -613,7 +601,6 @@ function renderAmazonShelves() {
   const byCat = cat => products.filter(p => p.category === cat);
   const byNames = names => names.map(n => products.find(p => p.name === n)).filter(Boolean);
 
-  // Mega Offer: High MRP items with 10% discount
   const highMrpList = [...products]
     .sort((a, b) => Number(b.mrp || jmMrp(b.price)) - Number(a.mrp || jmMrp(a.price)))
     .slice(0, 12);
@@ -626,7 +613,6 @@ function renderAmazonShelves() {
       <h4>${safeText(p.name)}</h4>${jmPriceHtml(p, true)}${jmBtnHtml(idx, megaPrice)}</div>`;
   };
 
-  // Budget Bazaar: low-price / everyday budget items
   const budgetList = [...products]
     .sort((a, b) => Number(a.price || 0) - Number(b.price || 0))
     .slice(0, 12);
@@ -662,7 +648,7 @@ function renderAmazonShelves() {
   const grid = (title, subId, html) => `<section class="amz-section"><div class="amz-sec-header"><h3>${title}</h3><span onclick="openSubFilterDrawer('${subId}')">See all ›</span></div><div class="amz-round-grid">${html}</div></section>`;
 
   $("amzShelvesContainer").innerHTML =
-    sec("shade-pink","🔥 Mega Offer · High MRP 10% OFF","See all","All",highMrpList.length ? highMrpList : deals, true) +
+    sec("shade-pink","🔥 Mega Offers","See all","All",highMrpList.length ? highMrpList : deals, true) +
     sec("shade-amber","💰 Budget Bazaar · Low Price Store","View all","BudgetBazaar",budgetList.length ? budgetList : rec, false) +
     sec("shade-mint","⭐ Recommended for you","See all","All",rec, false) +
     grid("Groceries & food","Grains",round(groceries,"")) +
@@ -1116,6 +1102,3 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 </body>
 </html>
-```[cite: 1]
-
-మీ `products-1.js` నుండి `products-15.js` ఫైళ్లలోని డేటా నిర్మాణానికి (ఉదాహరణకు `mrp` లేదా `price` ఫీల్డ్‌లు) ఇంకా ఏదైనా మార్పు చేయాలంటే చెప్పండి, వెంటనే సరిచేద్దాం.
