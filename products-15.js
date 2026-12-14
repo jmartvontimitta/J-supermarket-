@@ -1,13 +1,15 @@
 // products-15.js
-const JMART_MEDIA_BASE = "https://raw.githubusercontent.com/jmartvontimitta/J-supermarket-/main/";
-const LOW_STOCK_THRESHOLD = 8;
+const JMART_MEDIA_BASE_15 = "https://raw.githubusercontent.com/jmartvontimitta/J-supermarket-/main/";
+const LOW_STOCK_THRESHOLD_15 = 8;
 
-function getFolderImageUrl(folder, fileName) {
-  const fullPath = `${folder}/${fileName}`;
-  return JMART_MEDIA_BASE + encodeURIComponent(fullPath).replace(/%2F/g, "/");
+function getFolderImageUrl15(folder, fileName) {
+  const cleanFolder = String(folder || "").replace(/^\/+|\/+$/g, "");
+  const cleanFile = String(fileName || "").replace(/^\/+/, "");
+  const fullPath = `${cleanFolder}/${cleanFile}`;
+  return JMART_MEDIA_BASE_15 + encodeURIComponent(fullPath).replace(/%2F/g, "/");
 }
 
-function formatProductPricing(item) {
+function formatProductPricing15(item) {
   const quoteRate = Number(item.quoteRate) || 0;
   const normalRate = Number(item.normalRate) || 0;
   const mrp = item.mrp ? Number(item.mrp) : null;
@@ -21,7 +23,7 @@ function formatProductPricing(item) {
   };
 }
 
-function buildWeightVariants(base250Price, include250 = true) {
+function buildWeightVariants15(base250Price, include250 = true) {
   const rate250 = Number(base250Price) || 25;
   const rate500 = rate250 * 2;
   const rate1kg = (rate250 * 4) - 2; // 1 kg కొంటే ₹2 తగ్గింపు
@@ -39,7 +41,7 @@ function buildWeightVariants(base250Price, include250 = true) {
   return variants;
 }
 
-const JMART_PRODUCTS = [
+const JMART_PRODUCTS_15 = [
   // ================= GROCERIES FOLDER =================
   {
     id: "gr-1",
@@ -50,7 +52,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 30,
     normalRate: 30,
-    weightOptions: buildWeightVariants(30, true),
+    weightOptions: buildWeightVariants15(30, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -72,7 +74,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 26,
     normalRate: 26,
-    weightOptions: buildWeightVariants(26, true),
+    weightOptions: buildWeightVariants15(26, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -94,7 +96,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 35,
     normalRate: 35,
-    weightOptions: buildWeightVariants(35, true),
+    weightOptions: buildWeightVariants15(35, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -116,7 +118,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 32,
     normalRate: 32,
-    weightOptions: buildWeightVariants(32, true),
+    weightOptions: buildWeightVariants15(32, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -138,7 +140,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 55,
     normalRate: 55,
-    weightOptions: buildWeightVariants(55, true),
+    weightOptions: buildWeightVariants15(55, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -160,7 +162,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 60,
     normalRate: 60,
-    weightOptions: buildWeightVariants(60, true),
+    weightOptions: buildWeightVariants15(60, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -182,7 +184,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 45,
     normalRate: 45,
-    weightOptions: buildWeightVariants(45, true),
+    weightOptions: buildWeightVariants15(45, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -204,7 +206,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 34,
     normalRate: 34,
-    weightOptions: buildWeightVariants(34, true),
+    weightOptions: buildWeightVariants15(34, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -226,7 +228,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 28,
     normalRate: 28,
-    weightOptions: buildWeightVariants(28, true),
+    weightOptions: buildWeightVariants15(28, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -248,7 +250,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 20,
     normalRate: 20,
-    weightOptions: buildWeightVariants(20, true),
+    weightOptions: buildWeightVariants15(20, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -270,7 +272,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 35,
     normalRate: 35,
-    weightOptions: buildWeightVariants(35, true),
+    weightOptions: buildWeightVariants15(35, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -292,7 +294,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 34,
     normalRate: 34,
-    weightOptions: buildWeightVariants(34, true),
+    weightOptions: buildWeightVariants15(34, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -314,7 +316,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 35,
     normalRate: 35,
-    weightOptions: buildWeightVariants(35, true),
+    weightOptions: buildWeightVariants15(35, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -336,7 +338,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 32,
     normalRate: 32,
-    weightOptions: buildWeightVariants(32, true),
+    weightOptions: buildWeightVariants15(32, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -358,7 +360,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 28,
     normalRate: 28,
-    weightOptions: buildWeightVariants(28, true),
+    weightOptions: buildWeightVariants15(28, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -380,7 +382,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 42,
     normalRate: 42,
-    weightOptions: buildWeightVariants(42, true),
+    weightOptions: buildWeightVariants15(42, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -402,7 +404,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 32,
     normalRate: 32,
-    weightOptions: buildWeightVariants(32, true),
+    weightOptions: buildWeightVariants15(32, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -424,7 +426,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 25,
     normalRate: 25,
-    weightOptions: buildWeightVariants(25, true),
+    weightOptions: buildWeightVariants15(25, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -446,7 +448,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 35,
     normalRate: 35,
-    weightOptions: buildWeightVariants(35, true),
+    weightOptions: buildWeightVariants15(35, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -468,7 +470,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 40,
     normalRate: 40,
-    weightOptions: buildWeightVariants(40, true),
+    weightOptions: buildWeightVariants15(40, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -490,7 +492,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 42,
     normalRate: 42,
-    weightOptions: buildWeightVariants(42, true),
+    weightOptions: buildWeightVariants15(42, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -512,7 +514,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 38,
     normalRate: 38,
-    weightOptions: buildWeightVariants(38, true),
+    weightOptions: buildWeightVariants15(38, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -535,7 +537,7 @@ const JMART_PRODUCTS = [
     quoteRate: 28,
     normalRate: 28,
     // గోధుమపిండికి 250g తీసేసి 500g, 1kg, 2kg మాత్రమే ఇచ్చాను
-    weightOptions: buildWeightVariants(14, false),
+    weightOptions: buildWeightVariants15(14, false),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -557,7 +559,7 @@ const JMART_PRODUCTS = [
     mrp: null,
     quoteRate: 26,
     normalRate: 26,
-    weightOptions: buildWeightVariants(26, true),
+    weightOptions: buildWeightVariants15(26, true),
     highlights: {
       packOf: "Multiple Packs",
       brand: "J-Mart Fresh",
@@ -572,8 +574,8 @@ const JMART_PRODUCTS = [
   }
 ];
 
-const products = JMART_PRODUCTS.map(item => {
-  const p = formatProductPricing(item);
+const products15 = JMART_PRODUCTS_15.map(item => {
+  const p = formatProductPricing15(item);
   const stock = Number(item.stock) || 0;
   const defaultOption = item.weightOptions && item.weightOptions[0] ? item.weightOptions[0] : null;
   return {
@@ -582,7 +584,7 @@ const products = JMART_PRODUCTS.map(item => {
     category: item.category,
     folder: item.folder,
     file: item.images[0],
-    gallery: item.images.map(img => getFolderImageUrl(item.folder, img)),
+    gallery: item.images.map(img => getFolderImageUrl15(item.folder, img)),
     stock,
     mrp: item.mrp,
     quoteRate: defaultOption ? defaultOption.quoteRate : p.quoteRate,
@@ -594,10 +596,15 @@ const products = JMART_PRODUCTS.map(item => {
   };
 });
 
-// Admin / Backend low-stock alert helper (stock < 8)
-const notifiedLowStockIds = new Set();
+window.products15 = products15;
+if (!window.products) {
+  window.products = products15;
+}
 
-async function sendLowStockAlertToBackend(product) {
+// Admin / Backend low-stock alert helper (stock < 8)
+const notifiedLowStockIds15 = new Set();
+
+async function sendLowStockAlertToBackend15(product) {
   const BACKEND_ALERT_URL = "/api/low-stock-alert";
   const payload = {
     id: product.id,
@@ -620,17 +627,17 @@ async function sendLowStockAlertToBackend(product) {
   }
 }
 
-function checkAndNotifyLowStock(productList = products) {
+function checkAndNotifyLowStock15(productList = products15) {
   productList.forEach(product => {
-    if (product.stock < LOW_STOCK_THRESHOLD && !notifiedLowStockIds.has(product.id)) {
-      notifiedLowStockIds.add(product.id);
-      sendLowStockAlertToBackend(product);
+    if (product.stock < LOW_STOCK_THRESHOLD_15 && !notifiedLowStockIds15.has(product.id)) {
+      notifiedLowStockIds15.add(product.id);
+      sendLowStockAlertToBackend15(product);
     }
   });
 }
 
-function selectProductWeightVariant(productId, idx) {
-  const prod = products.find(p => p.id === productId);
+function selectProductWeightVariant15(productId, idx) {
+  const prod = products15.find(p => p.id === productId);
   if (!prod || !prod.weightOptions || !prod.weightOptions[idx]) return;
 
   const opt = prod.weightOptions[idx];
@@ -640,11 +647,11 @@ function selectProductWeightVariant(productId, idx) {
 
   const container = document.getElementById(`jmWeightBox-${productId}`);
   if (container) {
-    container.outerHTML = renderWeightSelectorHtml(prod, idx);
+    container.outerHTML = renderWeightSelectorHtml15(prod, idx);
   }
 }
 
-function renderWeightSelectorHtml(product, selectedIdx = 0) {
+function renderWeightSelectorHtml15(product, selectedIdx = 0) {
   if (!product.weightOptions || product.weightOptions.length === 0) return "";
 
   const activeOpt = product.weightOptions[selectedIdx] || product.weightOptions[0];
@@ -656,7 +663,7 @@ function renderWeightSelectorHtml(product, selectedIdx = 0) {
         : "border:1px solid #ccc;background:#fff;color:#333;font-weight:500;";
       return `
         <button type="button"
-          onclick="selectProductWeightVariant('${product.id}', ${i})"
+          onclick="selectProductWeightVariant15('${product.id}', ${i})"
           style="${btnStyle}padding:6px 10px;border-radius:6px;font-size:12px;cursor:pointer;">
           ${opt.label} — ₹${opt.normalRate}
         </button>
@@ -683,7 +690,7 @@ function renderWeightSelectorHtml(product, selectedIdx = 0) {
   `;
 }
 
-function renderSwipeGalleryAndRates(product) {
+function renderSwipeGalleryAndRates15(product) {
   const gal = document.getElementById("jmPGal");
   if (gal && product.gallery) {
     gal.innerHTML = `<div class="jm-gal">${product.gallery
@@ -693,7 +700,7 @@ function renderSwipeGalleryAndRates(product) {
 
   const mrpTag = product.mrp ? `<s>₹${product.mrp}</s> ` : "";
 
-  const customerStockNotice = product.stock < LOW_STOCK_THRESHOLD
+  const customerStockNotice = product.stock < LOW_STOCK_THRESHOLD_15
     ? `<div style="color:#d9381e;font-weight:600;font-size:12px;margin-top:6px;">
         Only ${product.stock} left! Hurry up
       </div>`
@@ -716,7 +723,7 @@ function renderSwipeGalleryAndRates(product) {
   ` : "";
 
   const weightUi = product.weightOptions && product.weightOptions.length > 0
-    ? renderWeightSelectorHtml(product, 0)
+    ? renderWeightSelectorHtml15(product, 0)
     : `
       <div class="jm-pr">
         <b class="price">₹${product.price}</b> ${mrpTag}
@@ -735,7 +742,4 @@ function renderSwipeGalleryAndRates(product) {
   `;
 }
 
-checkAndNotifyLowStock(products);
-```[cite: 35, 36]
-
-ఇప్పుడు మీ HTMLలో `products-14.js` (`spray` ఫోల్డర్) మరియు `products-15.js` (`groceries` ఫోల్డర్) రెండూ విడివిడిగా సరిగ్గా కలిసిపోతాయి[cite: 33, 34, 35, 36]. ఇంకా ఏదైనా ఫోల్డర్ లేదా మార్పు ఉంటే చెప్పండి.
+checkAndNotifyLowStock15(products15);
