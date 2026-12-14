@@ -1,13 +1,15 @@
 // products-1.js
-const JMART_MEDIA_BASE = "https://raw.githubusercontent.com/jmartvontimitta/J-supermarket-/main/";
-const LOW_STOCK_THRESHOLD = 8;
+const JMART_MEDIA_BASE_1 = "https://raw.githubusercontent.com/jmartvontimitta/J-supermarket-/main/";
+const LOW_STOCK_THRESHOLD_1 = 8;
 
-function getFolderImageUrl(folder, fileName) {
-  const fullPath = `${folder}/${fileName}`;
-  return JMART_MEDIA_BASE + encodeURIComponent(fullPath).replace(/%2F/g, "/");
+function getFolderImageUrl1(folder, fileName) {
+  const cleanFolder = String(folder || "").replace(/^\/+|\/+$/g, "");
+  const cleanFile = String(fileName || "").replace(/^\/+/, "");
+  const fullPath = `${cleanFolder}/${cleanFile}`;
+  return JMART_MEDIA_BASE_1 + encodeURIComponent(fullPath).replace(/%2F/g, "/");
 }
 
-function formatProductPricing(item) {
+function formatProductPricing1(item) {
   const quoteRate = Number(item.quoteRate) || 0;
   const normalRate = Number(item.normalRate) || 0;
   const mrp = item.mrp ? Number(item.mrp) : null;
@@ -21,8 +23,8 @@ function formatProductPricing(item) {
   };
 }
 
-const JMART_PRODUCTS = [
-  // ================= AGARBATTI FOLDER =================
+const JMART_PRODUCTS_1 = [
+  // ================= AGARBATTI FOLDER (agarbatti/) =================
   {
     id: "ag-1",
     name: "Cycle Pure Agarbathies Three in One 50g",
@@ -178,7 +180,7 @@ const JMART_PRODUCTS = [
     ]
   },
 
-  // ================= BISCUIT FOLDER =================
+  // ================= BISCUIT FOLDER (biscuit/) =================
   {
     id: "bs-1",
     name: "BRITANNIA Milk Bikis Plain Biscuit (190.5 g)",
@@ -676,8 +678,8 @@ const JMART_PRODUCTS = [
   }
 ];
 
-const products = JMART_PRODUCTS.map(item => {
-  const p = formatProductPricing(item);
+const products1 = JMART_PRODUCTS_1.map(item => {
+  const p = formatProductPricing1(item);
   const stock = Number(item.stock) || 0;
   return {
     id: item.id,
@@ -685,7 +687,7 @@ const products = JMART_PRODUCTS.map(item => {
     category: item.category,
     folder: item.folder,
     file: item.images[0],
-    gallery: item.images.map(img => getFolderImageUrl(item.folder, img)),
+    gallery: item.images.map(img => getFolderImageUrl1(item.folder, img)),
     stock,
     mrp: item.mrp,
     quoteRate: p.quoteRate,
@@ -696,10 +698,13 @@ const products = JMART_PRODUCTS.map(item => {
   };
 });
 
-// Admin / Backend low-stock alert helper (stock < 8)
-const notifiedLowStockIds = new Set();
+window.products1 = products1;
+window.products = products1;
 
-async function sendLowStockAlertToBackend(product) {
+// Admin / Backend low-stock alert helper (stock < 8)
+const notifiedLowStockIds1 = new Set();
+
+async function sendLowStockAlertToBackend1(product) {
   const BACKEND_ALERT_URL = "/api/low-stock-alert";
   const payload = {
     id: product.id,
@@ -722,16 +727,16 @@ async function sendLowStockAlertToBackend(product) {
   }
 }
 
-function checkAndNotifyLowStock(productList = products) {
+function checkAndNotifyLowStock1(productList = products1) {
   productList.forEach(product => {
-    if (product.stock < LOW_STOCK_THRESHOLD && !notifiedLowStockIds.has(product.id)) {
-      notifiedLowStockIds.add(product.id);
-      sendLowStockAlertToBackend(product);
+    if (product.stock < LOW_STOCK_THRESHOLD_1 && !notifiedLowStockIds1.has(product.id)) {
+      notifiedLowStockIds1.add(product.id);
+      sendLowStockAlertToBackend1(product);
     }
   });
 }
 
-function renderSwipeGalleryAndRates(product) {
+function renderSwipeGalleryAndRates1(product) {
   const gal = document.getElementById("jmPGal");
   if (gal && product.gallery) {
     gal.innerHTML = `<div class="jm-gal">${product.gallery
@@ -741,8 +746,7 @@ function renderSwipeGalleryAndRates(product) {
 
   const mrpTag = product.mrp ? `<s>₹${product.mrp}</s> ` : "";
 
-  // స్టాక్ 8 కంటే తక్కువ ఉన్నప్పుడు మాత్రమే కస్టమర్‌కు కనిపిస్తుంది
-  const customerStockNotice = product.stock < LOW_STOCK_THRESHOLD
+  const customerStockNotice = product.stock < LOW_STOCK_THRESHOLD_1
     ? `<div style="color:#d9381e;font-weight:600;font-size:12px;margin-top:6px;">
         Only ${product.stock} left! Hurry up
       </div>`
@@ -778,4 +782,4 @@ function renderSwipeGalleryAndRates(product) {
   `;
 }
 
-checkAndNotifyLowStock(products);
+checkAndNotifyLowStock1(products1);
