@@ -1,13 +1,15 @@
 // products-5.js
-const JMART_MEDIA_BASE = "https://raw.githubusercontent.com/jmartvontimitta/J-supermarket-/main/";
-const LOW_STOCK_THRESHOLD = 8;
+const JMART_MEDIA_BASE_5 = "https://raw.githubusercontent.com/jmartvontimitta/J-supermarket-/main/";
+const LOW_STOCK_THRESHOLD_5 = 8;
 
-function getFolderImageUrl(folder, fileName) {
-  const fullPath = `${folder}/${fileName}`;
-  return JMART_MEDIA_BASE + encodeURIComponent(fullPath).replace(/%2F/g, "/");
+function getFolderImageUrl5(folder, fileName) {
+  const cleanFolder = String(folder || "").replace(/^\/+|\/+$/g, "");
+  const cleanFile = String(fileName || "").replace(/^\/+/, "");
+  const fullPath = `${cleanFolder}/${cleanFile}`;
+  return JMART_MEDIA_BASE_5 + encodeURIComponent(fullPath).replace(/%2F/g, "/");
 }
 
-function formatProductPricing(item) {
+function formatProductPricing5(item) {
   const quoteRate = Number(item.quoteRate) || 0;
   const normalRate = Number(item.normalRate) || 0;
   const mrp = item.mrp ? Number(item.mrp) : null;
@@ -21,7 +23,7 @@ function formatProductPricing(item) {
   };
 }
 
-const JMART_PRODUCTS = [
+const JMART_PRODUCTS_5 = [
   // ================= FACECREAM FOLDER =================
   {
     id: "fc-1",
@@ -371,8 +373,8 @@ const JMART_PRODUCTS = [
   }
 ];
 
-const products = JMART_PRODUCTS.map(item => {
-  const p = formatProductPricing(item);
+const products5 = JMART_PRODUCTS_5.map(item => {
+  const p = formatProductPricing5(item);
   const stock = Number(item.stock) || 0;
   return {
     id: item.id,
@@ -380,7 +382,7 @@ const products = JMART_PRODUCTS.map(item => {
     category: item.category,
     folder: item.folder,
     file: item.images[0],
-    gallery: item.images.map(img => getFolderImageUrl(item.folder, img)),
+    gallery: item.images.map(img => getFolderImageUrl5(item.folder, img)),
     stock,
     mrp: item.mrp,
     quoteRate: p.quoteRate,
@@ -391,10 +393,15 @@ const products = JMART_PRODUCTS.map(item => {
   };
 });
 
-// Admin / Backend low-stock alert helper (stock < 8)
-const notifiedLowStockIds = new Set();
+window.products5 = products5;
+if (!window.products) {
+  window.products = products5;
+}
 
-async function sendLowStockAlertToBackend(product) {
+// Admin / Backend low-stock alert helper (stock < 8)
+const notifiedLowStockIds5 = new Set();
+
+async function sendLowStockAlertToBackend5(product) {
   const BACKEND_ALERT_URL = "/api/low-stock-alert";
   const payload = {
     id: product.id,
@@ -417,16 +424,16 @@ async function sendLowStockAlertToBackend(product) {
   }
 }
 
-function checkAndNotifyLowStock(productList = products) {
+function checkAndNotifyLowStock5(productList = products5) {
   productList.forEach(product => {
-    if (product.stock < LOW_STOCK_THRESHOLD && !notifiedLowStockIds.has(product.id)) {
-      notifiedLowStockIds.add(product.id);
-      sendLowStockAlertToBackend(product);
+    if (product.stock < LOW_STOCK_THRESHOLD_5 && !notifiedLowStockIds5.has(product.id)) {
+      notifiedLowStockIds5.add(product.id);
+      sendLowStockAlertToBackend5(product);
     }
   });
 }
 
-function renderSwipeGalleryAndRates(product) {
+function renderSwipeGalleryAndRates5(product) {
   const gal = document.getElementById("jmPGal");
   if (gal && product.gallery) {
     gal.innerHTML = `<div class="jm-gal">${product.gallery
@@ -437,7 +444,7 @@ function renderSwipeGalleryAndRates(product) {
   const mrpTag = product.mrp ? `<s>₹${product.mrp}</s> ` : "";
 
   // స్టాక్ 8 కంటే తక్కువ ఉన్నప్పుడు మాత్రమే కస్టమర్‌కు కనిపిస్తుంది
-  const customerStockNotice = product.stock < LOW_STOCK_THRESHOLD
+  const customerStockNotice = product.stock < LOW_STOCK_THRESHOLD_5
     ? `<div style="color:#d9381e;font-weight:600;font-size:12px;margin-top:6px;">
         Only ${product.stock} left! Hurry up
       </div>`
@@ -473,4 +480,4 @@ function renderSwipeGalleryAndRates(product) {
   `;
 }
 
-checkAndNotifyLowStock(products);
+checkAndNotifyLowStock5(products5);
