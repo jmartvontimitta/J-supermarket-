@@ -4,7 +4,8 @@
   "description": "J-Mart E-commerce Backend",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build": "node -c server.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
