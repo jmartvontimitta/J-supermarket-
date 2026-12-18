@@ -3291,7 +3291,7 @@ const FACECREAM_ITEMS = [
   }
 ];
 
-const PRODUCTS_DATA = [
+const PRODUCTS_DATA_1 = [
   ...AGARBATTI_ITEMS,
   ...BISCUIT_ITEMS,
   ...COOLDRINKS_ITEMS,
@@ -3299,5 +3299,5 @@ const PRODUCTS_DATA = [
   ...FACECREAM_ITEMS,
 ];
 
-window.product = PRODUCTS_DATA;
+const PRODUCTS_DATA = PRODUCTS_DATA_1;
 window.product1 = PRODUCTS_DATA_1;
