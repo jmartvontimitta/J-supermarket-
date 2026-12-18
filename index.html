@@ -437,22 +437,9 @@ footer{text-align:center;background:var(--dark);color:#fff;padding:24px;line-hei
   <div class="jm-card" id="jmAuthCard"></div>
 </div></div>
 
-<!-- Product Catalog Scripts (products-1.js to products-15.js) -->
-<script src="products-1.js"></script>
-<script src="products-2.js"></script>
-<script src="products-3.js"></script>
-<script src="products-4.js"></script>
-<script src="products-5.js"></script>
-<script src="products-6.js"></script>
-<script src="products-7.js"></script>
-<script src="products-8.js"></script>
-<script src="products-9.js"></script>
-<script src="products-10.js"></script>
-<script src="products-11.js"></script>
-<script src="products-12.js"></script>
-<script src="products-13.js"></script>
-<script src="products-14.js"></script>
-<script src="products-15.js"></script>
+<!-- Product Catalog Scripts -->
+<script src="product-1.js"></script>
+<script src="product-2.js"></script>
 
 <script>
 const BACKEND_URL = "https://j-mart-mawl.onrender.com";
@@ -517,17 +504,7 @@ window.jmImgFallback = function (imgEl) {
   imgEl.parentNode && imgEl.parentNode.insertBefore(box, imgEl.nextSibling);
 };
 
-function collectExternalProducts() {
-  if (Array.isArray(window.ALL_PRODUCTS) && window.ALL_PRODUCTS.length) return window.ALL_PRODUCTS;
-  const rawList = [];
-  for (let i = 1; i <= 15; i++) {
-    const arr =
-      window[`products${i}`] ||
-      window[`PRODUCTS_${i}`] ||
-      window[`products_${i}`] ||
-      window[`JMART_PRODUCTS_${i}`];
-    if (Array.isArray(arr)) rawList.push(...arr);
-  }
+function normalizeProducts(rawList) {
   const seenIds = new Set();
   return rawList.map((item, idx) => {
     const copy = { ...item };
@@ -535,9 +512,11 @@ function collectExternalProducts() {
     if (seenIds.has(pid)) pid = `${pid}-${idx + 1}`;
     seenIds.add(pid);
     copy.id = pid;
-    const basePrice = Number(copy.price || copy.normalRate || copy.quoteRate || 0);
-    copy.price = basePrice;
-    if (!copy.gallery || !copy.gallery.length) {
+
+    const basePrice = Number(copy.price ?? copy.normalRate ?? copy.quoteRate ?? 0);
+    copy.price = Number.isFinite(basePrice) ? basePrice : 0;
+
+    if (!Array.isArray(copy.gallery) || !copy.gallery.length) {
       copy.gallery = getProductGalleryUrls(copy);
     }
     if (!copy.file && copy.gallery && copy.gallery.length) {
@@ -547,7 +526,41 @@ function collectExternalProducts() {
   });
 }
 
+function collectExternalProducts() {
+  if (Array.isArray(window.ALL_PRODUCTS) && window.ALL_PRODUCTS.length) {
+    return normalizeProducts(window.ALL_PRODUCTS);
+  }
+
+  const rawList = [];
+  const seenArrays = new Set();
+
+  const pushArray = arr => {
+    if (!Array.isArray(arr) || seenArrays.has(arr)) return;
+    seenArrays.add(arr);
+    rawList.push(...arr);
+  };
+
+  for (let i = 1; i <= 2; i++) {
+    const candidates = [
+      window[`products${i}`],
+      window[`product${i}`],
+      window[`PRODUCTS_${i}`],
+      window[`PRODUCTS_DATA_${i}`],
+      window[`products_${i}`],
+      window[`product_data${i}`],
+      window[`JMART_PRODUCTS_${i}`]
+    ];
+    candidates.forEach(pushArray);
+  }
+
+  pushArray(window.PRODUCTS_DATA);
+  pushArray(window.product);
+
+  return normalizeProducts(rawList);
+}
+
 const products = collectExternalProducts();
+window.ALL_PRODUCTS = products;
 
 const categories = [
   ["All Products","☷"],["Budget Bazaar","💰"],["Biscuits & Snacks","🍟"],["Rice & Grains","🌾"],["Pickles & Masala","🥭"],["Noodles","🍜"],
@@ -1188,6 +1201,3 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 </body>
 </html>
-```[cite: 1]
-
-మీ `index.html` మరియు `products-1.js` … `products-15.js` ఫైళ్లను GitHub రిపోజిటరీ రూట్‌లో ఉంచి GitHub Pages లో ఓపెన్ చేస్తే Royal Purple థీమ్‌తో పాటు ప్రోడక్ట్‌లు, ఫోటోలు కనిపిస్తాయి[cite: 1]. ఏదైనా ఫోటో లింక్ రిపోజిటరీలోని ఫోల్డర్/ఫైల్ పేరుతో తేడా ఉంటే, ఆ నిర్దిష్ట ప్రోడక్ట్ ఫోల్డర్/ఫైల్ పేరు చెబితే వెంటనే అప్‌డేట్ చేద్దాం.
