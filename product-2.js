@@ -2995,3 +2995,5 @@ const PRODUCTS_DATA_2 = [
 ];
 
 window.product2 = PRODUCTS_DATA_2;
+window.product_data2 = PRODUCTS_DATA_2;
+window.PRODUCTS_DATA_2 = PRODUCTS_DATA_2;
