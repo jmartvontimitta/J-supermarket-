@@ -3299,5 +3299,6 @@ const PRODUCTS_DATA_1 = [
   ...FACECREAM_ITEMS,
 ];
 
-const PRODUCTS_DATA = PRODUCTS_DATA_1;
 window.product1 = PRODUCTS_DATA_1;
+window.product_data1 = PRODUCTS_DATA_1;
+window.PRODUCTS_DATA_1 = PRODUCTS_DATA_1;
