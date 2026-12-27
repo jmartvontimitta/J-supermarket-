@@ -1,351 +1,93 @@
 <!DOCTYPE html>
 <html lang="te">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>J-Mart | Fresh Needs, Happy Homes</title>
 <style>
-:root{--green:#0c831f;--green-dark:#096317;--saffron:#e67e22;--cream:#fff8e7;--tile:#f3f6f6;--border:#e6ebea;--text:#1f2d36;--muted:#6b7a83;--danger:#d93025}
+:root{--green:#0c831f;--line:#e6ebea;--text:#1f2d36;--muted:#6b7a83}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Telugu",Arial,sans-serif;color:var(--text);background:#fff;line-height:1.4;padding-bottom:100px}
-button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
-.wrap{max-width:1100px;margin:0 auto;padding:0 14px}
-.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#fff0c2,#fff8e7);padding:10px 0 0;border-bottom:1px solid #f1e2b4}
-.brand-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.brand{display:flex;align-items:center;gap:10px}
-.brand-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--green),#2eb872);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800}
-.brand h1{font-size:22px;color:var(--green-dark);line-height:1}
-.brand p{font-size:11px;color:var(--muted)}
-.cart-top{border:1px solid var(--border);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;display:flex;gap:6px;align-items:center}
-.badge{background:var(--danger);color:#fff;border-radius:999px;min-width:20px;height:20px;display:inline-grid;place-items:center;font-size:11px;padding:0 5px}
-.search{position:relative;margin-bottom:8px}
-.search input{width:100%;padding:13px 44px 13px 18px;border:1px solid var(--border);border-radius:14px;background:#fff;font-size:14px;outline:none;box-shadow:0 1px 4px rgba(0,0,0,.05)}
-.search input:focus{border-color:var(--green)}
-.search span{position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none}
-.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;padding:8px 14px 10px;font-size:13px;font-weight:700;color:var(--muted);border:0;border-bottom:3px solid transparent;background:none;white-space:nowrap}
-.tab.active{color:var(--text);border-bottom-color:var(--text)}
-.festival{position:relative;overflow:hidden;margin:14px 0 6px;border-radius:22px;padding:26px 22px 22px;color:#fff3d1;background:radial-gradient(circle at 20% 20%,#9b2c2c 0%,#6b1d1d 45%,#3d0f14 100%);border:2px solid #d4a017;box-shadow:0 8px 24px rgba(61,15,20,.35)}
-.festival::before{content:"";position:absolute;inset:6px;border:1px dashed rgba(245,176,65,.7);border-radius:17px;pointer-events:none}
-.rangoli{position:absolute;right:-30px;top:-30px;width:190px;height:190px;opacity:.22;animation:spin 40s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.f-eyebrow{display:inline-block;background:linear-gradient(90deg,#d4a017,#f5b041);color:#3d0f14;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:10px}
-.festival h2{font-family:Georgia,"Noto Serif Telugu",serif;font-size:clamp(26px,5.5vw,42px);line-height:1.15;color:#ffd77a;animation:glow 2.4s ease-in-out infinite alternate}
-@keyframes glow{from{text-shadow:0 2px 0 #3d0f14,0 0 6px rgba(255,215,122,.2)}to{text-shadow:0 2px 0 #3d0f14,0 0 22px rgba(255,215,122,.85)}}
-.festival .dates{margin:8px 0 14px;font-size:15px;font-weight:700;color:#fff}
-.festival .dates b{color:#ffd77a}
-.f-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:relative;z-index:2}
-.f-btn{background:linear-gradient(90deg,#f5b041,#ffd77a);color:#3d0f14;font-weight:800;border:0;border-radius:12px;padding:11px 18px;font-size:14px;animation:pulse 1.8s ease-in-out infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.f-code{border:1px dashed #ffd77a;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;color:#ffd77a}
-.kite{position:absolute;font-size:30px;animation:float 6s ease-in-out infinite;z-index:1;pointer-events:none}
-.kite.k1{right:18%;top:14%}.kite.k2{right:6%;bottom:12%;animation-delay:-2s}.kite.k3{right:34%;bottom:6%;animation-delay:-4s;font-size:24px}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-16px) rotate(8deg)}}
-.diya{position:absolute;left:14px;bottom:10px;font-size:26px;animation:flick 1.2s ease-in-out infinite alternate;pointer-events:none}
-@keyframes flick{from{opacity:.7;transform:scale(.95)}to{opacity:1;transform:scale(1.1)}}
-.section{margin-top:22px}
-.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.sec-head h2{font-size:20px}
-.see-all{font-size:13px;font-weight:700;color:var(--green-dark);background:none;border:0}
-.tile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.tile{background:var(--tile);border-radius:16px;padding:10px 10px 12px;text-align:center;border:0}
-.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;position:relative}
-.mosaic .m{background:#fff;border-radius:10px;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
-.mosaic img{width:100%;height:100%;object-fit:contain}
-.more-chip{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:#fff;border:1px solid var(--border);border-radius:999px;font-size:11px;font-weight:700;color:#555;padding:2px 9px;box-shadow:0 1px 3px rgba(0,0,0,.08);white-space:nowrap}
-.t-name{font-size:13px;font-weight:700;margin-top:10px;line-height:1.25}
-.cat-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.cat-tile{text-align:center;background:none;border:0}
-.cat-tile .box{background:#e8f4f1;border-radius:14px;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;margin-bottom:6px;padding:6px}
-.cat-tile img{max-width:100%;max-height:100%;object-fit:contain}
-.cat-tile span{font-size:12px;font-weight:600;line-height:1.2;display:block}
-.p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.pcard{position:relative;display:flex;flex-direction:column;border:1px solid var(--border);border-radius:14px;padding:8px;background:#fff}
-.p-img{background:#fafbfb;border-radius:10px;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
-.p-img img{width:100%;height:100%;object-fit:contain}
-.p-bottom{display:flex;align-items:center;justify-content:space-between;margin:6px 0 4px;gap:4px}
-.qty-label{font-size:11px;font-weight:700;background:#f1f3f3;border-radius:6px;padding:3px 7px;color:#444}
-.add{border:1px solid var(--green);background:#f7fff8;color:var(--green);font-weight:800;font-size:13px;border-radius:9px;padding:6px 16px}
-.add:hover{background:var(--green);color:#fff}
-.stepper{display:inline-flex;align-items:center;background:var(--green);color:#fff;border-radius:9px;overflow:hidden}
-.stepper button{background:none;border:0;color:#fff;font-weight:800;font-size:16px;width:28px;height:30px}
-.stepper span{min-width:18px;text-align:center;font-weight:800;font-size:13px}
-.price-row{display:flex;align-items:baseline;gap:6px;margin-top:2px}
-.price{font-weight:800;font-size:15px}
-.price.none{font-size:12px;color:var(--muted)}
-.mrp{font-size:12px;color:var(--muted);text-decoration:line-through}
-.off{font-size:11px;font-weight:800;color:#1a56db;margin-top:1px}
-.p-name{font-size:13px;font-weight:600;margin-top:3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:50px}
-.soon{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;z-index:2}
-.sec-seeall{display:flex;align-items:center;gap:10px;background:#f3f6fb;border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin-top:12px;width:100%;font-weight:800;color:#2a3a8c;font-size:14px;justify-content:center}
-.group-title{font-size:22px;font-weight:800;margin-bottom:12px}
-.sentinel{height:60px;display:grid;place-items:center;color:var(--muted);font-size:13px}
-.fcart{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--green);color:#fff;border:0;border-radius:14px;padding:12px 20px;font-weight:800;display:none;align-items:center;gap:14px;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:60;white-space:nowrap}
-.fcart.show{display:flex}
-.bottom-nav{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);background:#fff;border:1px solid var(--border);border-radius:999px;display:flex;gap:4px;padding:6px;z-index:55;box-shadow:0 4px 16px rgba(0,0,0,.12)}
-.bn{border:0;background:none;padding:6px 16px;border-radius:999px;font-size:11px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
-.bn.active{background:#eceeee;color:var(--text)}
-.bn i{font-style:normal;font-size:18px}
-.totop{position:fixed;left:50%;top:160px;transform:translateX(-50%);background:#222;color:#fff;border:0;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;z-index:58;display:none}
-.totop.show{display:block}
-.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90;display:none}.backdrop.open{display:block}
-.drawer{position:fixed;top:0;right:-440px;width:100%;max-width:400px;height:100dvh;background:#fff;z-index:95;display:flex;flex-direction:column;transition:right .25s}
-.drawer.open{right:0}
-.d-head{background:var(--green);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center}
-.d-head button{background:none;border:0;color:#fff;font-size:26px}
-.d-body{flex:1;overflow:auto;padding:12px 16px}
-.d-foot{border-top:1px solid var(--border);padding:14px 16px}
-.line{display:flex;justify-content:space-between;font-size:14px;padding:5px 0}
-.line.total{border-top:1px solid var(--border);margin-top:6px;padding-top:10px;font-weight:800;font-size:17px}
-.coupon{display:flex;gap:6px;margin:8px 0}
-.coupon input{flex:1;padding:9px 10px;border:1px solid var(--border);border-radius:9px;text-transform:uppercase}
-.coupon button{border:1px solid var(--green);background:#fff;color:var(--green);font-weight:800;border-radius:9px;padding:0 12px}
-.c-msg{font-size:12px;margin-bottom:4px}
-.checkout{width:100%;background:var(--green);color:#fff;border:0;border-radius:11px;padding:13px;font-weight:800;font-size:15px;margin-top:8px}
-.checkout:disabled{background:#b9c4bd}
-.ci{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
-.ci .th{width:54px;height:54px;background:#f6f8f7;border-radius:8px;display:grid;place-items:center;overflow:hidden}
-.ci .th img{max-width:100%;max-height:100%;object-fit:contain}
-.ci .nm{font-size:13px;font-weight:700}
-.empty{text-align:center;color:var(--muted);padding:40px 10px}
-.toast{position:fixed;left:50%;bottom:130px;transform:translateX(-50%) translateY(20px);background:#1f2d36;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:120}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-@media(min-width:760px){.p-grid{grid-template-columns:repeat(5,1fr)}.tile-grid{grid-template-columns:repeat(6,1fr)}.cat-tiles{grid-template-columns:repeat(7,1fr)}}
+body{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans Telugu",Arial,sans-serif;color:var(--text);background:#f7f8f8;padding-bottom:150px}
+button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5}
+header{position:sticky;top:0;z-index:20;background:#fff8e7;padding:10px 12px;border-bottom:1px solid #f1e2b4}
+.brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.brand h1{font-size:22px;color:#096317}.brand p{font-size:11px;color:var(--muted)}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px}
+#searchInput,#sortSelect,.form-group input,.jm-field input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:15px}
+.ticker{overflow:hidden;white-space:nowrap;background:#096317;color:#fff;font-size:12px;padding:6px 0}#jmTicker{display:inline-flex;gap:60px;animation:tick 18s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}
+main{max-width:1000px;margin:0 auto;padding:12px}
+.banner{overflow:hidden;border-radius:18px}#jmTrack{display:flex}.jm-slide{flex:0 0 100%;color:#fff;padding:18px;min-height:150px}.jm-slide h2{font-size:18px}.jm-slide .imgs{display:flex;gap:8px;margin-top:12px}.jm-slide img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:10px}
+#jmDots{display:flex;gap:6px;justify-content:center;margin:8px}#jmDots i{width:6px;height:6px;border-radius:9px;background:#ccc}#jmDots i.on{background:var(--green);width:16px}
+#amzTopStrip,.amz-hscroll,.jm-gal{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.amz-strip-item{flex:0 0 72px;border:0;background:none;font-size:11px;font-weight:700}.ico{width:60px;height:60px;margin:0 auto 4px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:26px;overflow:hidden;border:2px solid var(--line)}.ico img{width:80%;height:80%;object-fit:contain}.amz-strip-item.active .ico{border-color:var(--green)}
+.amz-section{margin-top:18px}.amz-sec-header{display:flex;justify-content:space-between;margin-bottom:8px}.amz-sec-header span{color:var(--green);font-weight:700;font-size:13px}
+.amz-hcard{flex:0 0 140px}.amz-hcard,.product{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.amz-hcard img,.product>img,.product>div:first-of-type:not(.jm-pr){width:100%;height:110px;object-fit:contain}
+h3{font-size:16px}.amz-hcard h4,.product h3{font-size:12px;font-weight:600;min-height:32px}
+.grid,.fk-right-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:700px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.jm-pr b{margin-right:6px}.jm-pr s{color:var(--muted);font-size:12px}
+.add-button{border:1px solid var(--green);background:#f7fff8;color:var(--green);font-weight:800;border-radius:9px;padding:7px;margin-top:auto}
+.jm-cq,.jm-qty,.quantity-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--green);color:#fff;border-radius:9px;margin-top:auto}.jm-cq button,.jm-qty button,.quantity-controls button{background:none;border:0;color:#fff;font-size:18px;padding:4px 14px}.quantity-controls{display:inline-flex;margin-top:6px}
+.empty,.empty-cart{text-align:center;color:var(--muted);padding:30px;grid-column:1/-1}
+#jmFloat{position:fixed;left:12px;right:12px;bottom:68px;z-index:25;background:var(--green);color:#fff;border:0;border-radius:14px;padding:10px 16px;text-align:left}#jmFloat span{display:block}#jmFloatSub{font-size:11px}
+.jm-bn{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:#fff;border-top:1px solid var(--line)}.jm-bn button{flex:1;border:0;background:none;padding:8px 2px;font-size:11px;font-weight:700;color:var(--muted)}.jm-bn button.active{color:var(--green)}.jm-bn i{display:block;font-style:normal;font-size:19px}
+.page{position:fixed;inset:0;z-index:40;background:#f7f8f8;overflow:auto;display:none;padding-bottom:90px}.page.show,.page.open{display:block}
+#cartPanel{z-index:45}#cartPanel,#fkCatOverlay,#fkAccOverlay,#ordersOverlay{bottom:56px}#fullCheckoutOverlay{z-index:50}#jmAddrOverlay{z-index:60}#jmProdOverlay{z-index:42}#jmOrderOverlay{z-index:46}#jmAuth{z-index:70}
+.checkout-header-bar{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;background:#fff;padding:12px;border-bottom:1px solid var(--line)}.checkout-header-bar>button{border:0;background:none;font-size:22px}
+.pad,.jm-sec{padding:12px}.jm-sec{background:#fff;margin-bottom:8px}
+.place-order{width:100%;background:var(--green);color:#fff;border:0;border-radius:12px;padding:13px;font-weight:800;margin-top:8px}.jm-ghost{background:#fff;color:var(--green);border:1px solid var(--green)}.jm-blue{background:#1a56db}.jm-row{display:flex;gap:8px;padding:0 0 4px}
+.checkout-steps{display:flex;gap:6px;padding:10px}.checkout-step{flex:1;text-align:center;font-size:12px;padding:6px;border-radius:8px;background:#eceeee}.checkout-step.active{background:var(--green);color:#fff}
+.form-group{margin-bottom:10px}.form-group label{display:block;font-size:12px;font-weight:700;margin-bottom:4px}
+.jm-acard,.jm-ocard{display:flex;gap:10px;justify-content:space-between;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}.jm-acard{justify-content:flex-start}.jm-acard.sel{border-color:var(--green)}.jm-oinfo small,.jm-item small{display:block;color:var(--muted)}
+.jm-line,.jm-item{display:flex;justify-content:space-between;padding:6px 0}.jm-ptitle{font-size:18px;font-weight:700}
+#jmPBar{position:fixed;left:0;right:0;bottom:0;padding:8px 12px;background:#fff}#jmPBar .place-order{margin:0}#jmProdOverlay{padding-bottom:100px}
+.qr{text-align:center}#upiQrImg{width:220px;height:220px}#jmFprev{max-width:160px;margin-top:8px;display:none}#paymentSectionView,#upiScannerSection,#receiptSection{display:none;padding:12px}
+.cart-product-name{font-size:13px;font-weight:700}.cart-product-price{font-size:13px}.remove-item{border:0;background:none;font-size:18px}
+.fk-split{display:flex}#fkCatLeft{flex:0 0 86px;background:#fff}.fk-left-item{width:100%;border:0;background:none;padding:10px 4px;font-size:11px}.fk-left-item.active{background:#e8f4f1;font-weight:800}.f-ico{font-size:22px}.f-ico img{width:44px;height:44px;object-fit:contain}#fkCatRight{flex:1;padding:8px;min-width:0}.fk-right-title{font-weight:800;margin-bottom:8px}
+.acc{background:#096317;color:#fff;padding:18px}
+#jmAuth{padding-top:40px}#jmAuthCard{max-width:380px;margin:0 auto;padding:18px;background:#fff;border-radius:18px}.jm-tabs{display:flex;gap:8px;margin-bottom:12px}.jm-tabs button{flex:1;padding:9px;border:0;border-radius:9px}.jm-tabs button.on{background:var(--green);color:#fff}.jm-field{display:flex;gap:8px;align-items:center;margin:10px 0}.jm-eye,.jm-link{border:0;background:none}.jm-link{display:block;margin:10px auto;color:#1a56db}.jm-go{width:100%;background:var(--green);color:#fff;border:0;border-radius:12px;padding:12px;font-weight:800}.jm-err{color:#b22;font-size:13px;margin:6px 0}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="wrap">
- <div class="brand-row">
-  <a href="#" class="brand"><div class="brand-icon">J</div><div><h1>J-Mart</h1><p>Fresh Needs, Happy Homes</p></div></a>
-  <button class="cart-top" id="openCart">🛒 Cart <span class="badge" id="cartCount">0</span></button>
- </div>
- <div class="search"><input id="q" type="search" placeholder='Search "biscuit", "soap", "shampoo"...' /><span>🔍</span></div>
- <div class="tabs" id="tabs"></div>
+<header><div class="brand"><div><h1>J-Mart</h1><p>Fresh Needs, Happy Homes</p></div><div><button class="pill" id="jmLangBtn" onclick="jmToggleLang()">తెలుగు</button> <button class="pill" onclick="jmSwitchTab('cart')">🛒 <span id="cartCount">0</span></button></div></div>
+<input id="searchInput" type="search" oninput="renderProducts();if(this.value)$('productsSection').scrollIntoView()"></header>
+<div class="ticker"><div id="jmTicker"></div></div>
+<main>
+<div class="banner"><div id="jmTrack"></div></div><div id="jmDots"></div>
+<div id="amzTopStrip"></div>
+<div id="amzShelvesContainer"></div>
+<section class="amz-section" id="productsSection" style="scroll-margin-top:130px"><div class="amz-sec-header"><h3 id="sectionTitle"></h3><small id="itemCount"></small></div>
+<select id="sortSelect" onchange="renderProducts()"><option value="pop" data-i18n="s_pop"></option><option value="low" data-i18n="s_low"></option><option value="high" data-i18n="s_high"></option><option value="az" data-i18n="s_az"></option></select>
+<div class="grid" id="productGrid" style="margin-top:10px"></div></section>
+<p style="text-align:center;font-size:12px;color:#888;margin-top:24px">© <span id="year"></span> J-Mart</p>
+</main>
+<button id="jmFloat" onclick="jmSwitchTab('cart')"><span id="jmFloatTitle"></span><span id="jmFloatSub"></span></button>
+
+<div class="page" id="fkCatOverlay"><div class="checkout-header-bar"><button onclick="jmSwitchTab('home')">←</button><h3><span id="fkDrawerHeading"></span></h3></div><div class="fk-split"><div id="fkCatLeft"></div><div id="fkCatRight"></div></div></div>
+<div class="page" id="fkAccOverlay"><div class="checkout-header-bar"><button onclick="jmSwitchTab('home')">←</button><h3>Account</h3></div><div class="acc"><h3 id="fkAccGreeting"></h3><small id="fkAccSub"></small></div><div class="jm-sec" id="fkAccDetailsBody"></div><div class="jm-sec"><h3>Delivery Address</h3><div id="fkAccAddrBody"></div></div><div class="pad"><button class="place-order" id="fkAccAuthBtn" onclick="jmHandleAccAuth()"></button></div></div>
+<div class="page" id="ordersOverlay"><div class="checkout-header-bar"><button onclick="closeOrders()">←</button><h3>My Orders</h3></div><div class="pad"><small id="ordersEmail"></small><div id="ordersContent"></div></div></div>
+<div class="page" id="jmOrderOverlay"><div class="checkout-header-bar"><button onclick="jmCloseOrder()">←</button><h3>Order Details</h3></div><div id="jmOrderBody"></div></div>
+<div class="page" id="cartPanel"><div class="checkout-header-bar"><button onclick="jmSwitchTab('home')">←</button><h3><span data-i18n="cart"></span></h3></div><div class="pad"><div id="cartItems"></div><p id="cartTotal" style="font-weight:700;margin:10px 0"></p><button class="place-order" onclick="handlePlaceOrderClick()">Place Order</button></div></div>
+<div class="page" id="jmProdOverlay"><div class="checkout-header-bar"><button onclick="jmCloseProd()">←</button><h3><span id="jmPTop"></span> 🛒 <span id="jmPCount">0</span></h3></div><div id="jmPGal"></div><div id="jmPInfo"></div><div id="jmPBar"></div></div>
+
+<div class="page" id="fullCheckoutOverlay"><div id="checkoutMainContainer"><div class="checkout-header-bar"><button onclick="closeFullCheckout()">←</button><h3>Checkout</h3></div>
+<div id="addressSectionView" class="pad"><div id="jmAddrList"></div></div>
+<div id="paymentSectionView"><div class="jm-sec" id="checkoutItemsList"></div><h3 data-i18n="upi"></h3><button class="place-order" onclick="proceedToPaymentOrOrder()" data-i18n="proceed"></button><button class="place-order jm-ghost" onclick="backToAddress()">← Address</button></div>
+<div id="upiScannerSection" class="qr"><h3 data-i18n="payh"></h3><img id="upiQrImg" alt="UPI QR"><p><b id="upiAmtText"></b></p><p id="upiIdText"></p><p>⏱ <span id="timerDisplay"></span></p><p data-i18n="upl" style="margin-top:12px"></p><input type="file" id="paymentProofInput" accept="image/*"><p id="jmFname"></p><img id="jmFprev" alt=""><button class="place-order" id="confirmBtn" onclick="finalizeVerifiedOrder()" data-i18n="confirm"></button><button class="place-order jm-ghost" onclick="backToAddress()">← Address</button></div>
+<div id="receiptSection"><h2>✅ Order Placed</h2><div class="jm-sec" id="receiptDetails"></div><div class="jm-sec" id="receiptItemsList"></div><button class="place-order" onclick="closeFullCheckout()">Continue Shopping</button></div>
 </div></div>
-<button class="totop" id="toTop">↑ Back to top</button>
-<main class="wrap" id="app"></main>
-<button class="fcart" id="fcart"><span id="fcItems">0 items</span><span id="fcTotal"></span><span>View cart ›</span></button>
-<nav class="bottom-nav">
- <button class="bn active" data-nav="home"><i>🏠</i>Home</button>
- <button class="bn" data-nav="cats"><i>▦</i>Categories</button>
- <button class="bn" data-nav="cart"><i>🛍️</i>Cart</button>
+
+<div class="page" id="jmAddrOverlay"><div class="checkout-header-bar"><button onclick="jmCloseAddr()">←</button><h3><span id="jmAddrTitle"></span></h3></div><div id="jmAddrBody" class="pad"></div></div>
+<div class="page" id="jmAuth"><div class="checkout-header-bar"><button onclick="jmAuthClose()">←</button><h3>J-Mart</h3></div><div id="jmAuthCard"></div></div>
+
+<nav class="jm-bn">
+<button class="active" id="navHomeBtn" onclick="jmSwitchTab('home')"><i>🏠</i><span data-i18n="home"></span></button>
+<button id="navCatBtn" onclick="jmSwitchTab('categories')"><i>▦</i><span data-i18n="cats"></span></button>
+<button id="navOrdBtn" onclick="jmSwitchTab('orders')"><i>📦</i><span data-i18n="orders"></span></button>
+<button id="loginNavBtn" onclick="jmSwitchTab('account')"><i>👤</i><span id="loginNavText"></span></button>
+<button id="navCartBtn" onclick="jmSwitchTab('cart')"><i>🛒</i><span data-i18n="cart"></span></button>
 </nav>
-<div class="backdrop" id="backdrop"></div>
-<aside class="drawer" id="drawer">
- <div class="d-head"><h2>Your Cart</h2><button id="closeCart">&times;</button></div>
- <div class="d-body" id="dBody"></div>
- <div class="d-foot" id="dFoot"></div>
-</aside>
-<div class="toast" id="toast"></div>
 <script src="product-1.js"></script>
 <script src="product-2.js"></script>
-<script>
-(function(){
-"use strict";
-/* ===== SETTINGS: ఇక్కడ మార్చుకోవచ్చు ===== */
-var FESTIVAL={title:"సంక్రాంతి ఆఫర్స్",sub:"Sankranti Offers",from:"జనవరి 5",to:"జనవరి 17",code:"SANKRANTI20",pct:20};
-var FREE_DELIVERY_ABOVE=499, DELIVERY_FEE=40;
-var IMAGE_BASE="";  /* ఫోటోలు వేరే ఫోల్డర్‌లో ఉంటే ఇక్కడ రాయండి, ఉదా: "images/" */
-var CAT_LABEL={biscuit:"Bakery & Biscuits",cooldrinks:"Cold Drinks & Juices",fastfooditems:"Sauces & Fast Food",masala:"Masala & Spices",oils:"Oils & Body Care",paste:"Toothpaste & Oral Care",shampoo:"Shampoo & Hair Care",soap:"Soaps & Wash",detergent:"Detergent & Laundry",householditems:"Household Essentials",facecream:"Face Cream & Skin",spray:"Deo & Body Spray",powder:"Powders & Milk Mix",agarbatti:"Agarbatti & Pooja"};
-var GROUPS=[
- {title:"Snacks & Drinks",cats:["biscuit","cooldrinks","fastfooditems"]},
- {title:"Grocery & Kitchen",cats:["masala","oils","powder"]},
- {title:"Beauty & Personal Care",cats:["paste","shampoo","soap","facecream","spray"]},
- {title:"Home & Cleaning",cats:["detergent","householditems"]},
- {title:"Pooja Essentials",cats:["agarbatti"]}
-];
-var BEST=["biscuit","cooldrinks","paste","shampoo","soap","detergent"];
-var TOP_PICK_CATS=["biscuit","cooldrinks","oils","masala","soap","paste"];
-
-/* ===== DATA ===== */
-var raw=[].concat(window.PRODUCTS_DATA_1||window.product1||[],window.PRODUCTS_DATA_2||window.product2||[]);
-function toTitle(s){return String(s).replace(/_page$/i,"").replace(/_/g," ").replace(/\s+/g," ").trim()}
-function qtyFrom(n){var m=n.match(/(\d+(?:\.\d+)?\s?(?:kg|g|gm|ml|ltr|l|pcs?|pack)\b)/i);return m?m[1].replace(/\s+/g," "):""}
-var P=raw.map(function(p,i){
- var name=toTitle(p.name||"Product"),price=Number(p.normalRate||p.price||0),mrp=Number(p.mrp||0);
- return {id:String(p.id||("p"+i)),name:name,cat:String(p.category||"other").toLowerCase(),brand:p.brand||"",price:price,mrp:mrp>price?mrp:0,img:(p.images&&p.images[0])||p.image||"",qty:qtyFrom(name),off:(mrp>price&&price>0)?Math.round((mrp-price)/mrp*100):0};
-});
-var byId={};P.forEach(function(p){byId[p.id]=p});
-var cats=[];P.forEach(function(p){if(cats.indexOf(p.cat)<0)cats.push(p.cat)});
-function label(c){return CAT_LABEL[c]||(c.charAt(0).toUpperCase()+c.slice(1))}
-function inCat(c){return P.filter(function(p){return p.cat===c})}
-function imgSrc(p){return p.img?encodeURI(IMAGE_BASE+p.img):""}
-function inr(n){return "₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2})}
-function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
-function imgTag(p){var s=imgSrc(p);return s?'<img loading="lazy" src="'+s+'" alt="'+esc(p.name)+'" onerror="this.outerHTML=\'<span style=&quot;font-size:34px&quot;>🛒</span>\'">':'<span style="font-size:34px">🛒</span>'}
-
-/* ===== CART ===== */
-var KEY="jmart_cart_v2",cart=load(),coupon=false;
-function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}}
-function qtyOf(id){var c=cart.find(function(x){return x.id===id});return c?c.qty:0}
-function totals(){
- var items=cart.reduce(function(s,c){return s+c.qty},0),sub=cart.reduce(function(s,c){return s+c.price*c.qty},0);
- var disc=coupon?Math.round(sub*FESTIVAL.pct/100):0,after=sub-disc,del=(after===0||after>=FREE_DELIVERY_ABOVE)?0:DELIVERY_FEE;
- return {items:items,sub:sub,disc:disc,del:del,total:after+del};
-}
-function change(id,d){
- var p=byId[id];if(!p)return;
- var c=cart.find(function(x){return x.id===id});
- if(!c){if(d>0)cart.push({id:id,name:p.name,price:p.price,img:p.img,qty:1})}
- else{c.qty+=d;if(c.qty<=0)cart=cart.filter(function(x){return x.id!==id})}
- save();refreshCart();syncButtons(id);
-}
-function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("show")},1800)}
-
-/* ===== CARDS ===== */
-function btnHtml(p){
- var q=qtyOf(p.id);
- if(q>0)return '<div class="stepper"><button data-d="-1" data-id="'+p.id+'">−</button><span>'+q+'</span><button data-d="1" data-id="'+p.id+'">+</button></div>';
- return '<button class="add" data-add="'+p.id+'">ADD</button>';
-}
-function card(p){
- var priceHtml=p.price>0?'<span class="price">'+inr(p.price)+'</span>'+(p.mrp?'<span class="mrp">'+inr(p.mrp)+'</span>':''):'<span class="price none">ధర త్వరలో</span>';
- return '<div class="pcard" data-card="'+p.id+'">'+(p.price>0?'':'<span class="soon">Price soon</span>')+
- '<div class="p-img">'+imgTag(p)+'</div>'+
- '<div class="p-bottom"><span class="qty-label">'+esc(p.qty||p.brand||"1 pc")+'</span><span class="btn-slot">'+btnHtml(p)+'</span></div>'+
- '<div class="price-row">'+priceHtml+'</div>'+(p.off?'<div class="off">'+p.off+'% OFF on MRP</div>':'')+
- '<div class="p-name">'+esc(p.name)+'</div></div>';
-}
-function syncButtons(id){document.querySelectorAll('[data-card="'+CSS.escape(id)+'"] .btn-slot').forEach(function(s){s.innerHTML=btnHtml(byId[id])})}
-
-/* ===== HOME ===== */
-var app=document.getElementById("app"),state={view:"home",cat:"all",query:""},io=null,queue=[],loop=0;
-function festivalHtml(){
- return '<section class="festival"><svg class="rangoli" viewBox="0 0 100 100" fill="none" stroke="#ffd77a" stroke-width="1.2"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="22"/><circle cx="50" cy="50" r="8"/><path d="M50 4v92M4 50h92M17 17l66 66M83 17L17 83"/></svg>'+
- '<span class="kite k1">🪁</span><span class="kite k2">🪁</span><span class="kite k3">🌾</span><span class="diya">🪔</span>'+
- '<span class="f-eyebrow">'+FESTIVAL.sub+'</span><h2>'+FESTIVAL.title+'</h2>'+
- '<div class="dates"><b>'+FESTIVAL.from+'</b> నుండి <b>'+FESTIVAL.to+'</b> వరకు • బెస్ట్ ఆఫర్స్</div>'+
- '<div class="f-actions"><button class="f-btn" data-go="top">Shop Top Picks</button><span class="f-code">Code: '+FESTIVAL.code+' • '+FESTIVAL.pct+'% OFF</span></div></section>';
-}
-function bestHtml(){
- return '<section class="section"><div class="sec-head"><h2>Bestsellers</h2></div><div class="tile-grid">'+
- BEST.filter(function(c){return cats.indexOf(c)>=0}).map(function(c){
-  var list=inCat(c),n=list.length;
-  return '<button class="tile" data-cat="'+c+'"><div class="mosaic">'+list.slice(0,4).map(function(p){return '<div class="m">'+imgTag(p)+'</div>'}).join("")+(n>4?'<span class="more-chip">+'+(n-4)+' more</span>':'')+'</div><div class="t-name">'+label(c)+'</div></button>';
- }).join("")+'</div></section>';
-}
-function topPicksHtml(){
- var list=[];
- TOP_PICK_CATS.forEach(function(c){inCat(c).filter(function(p){return p.price>0}).slice(0,1).forEach(function(p){list.push(p)})});
- if(list.length<6)P.filter(function(p){return p.price>0&&list.indexOf(p)<0}).slice(0,6-list.length).forEach(function(p){list.push(p)});
- return '<section class="section" id="topPicks"><div class="sec-head"><h2>🪔 సంక్రాంతి Top Picks</h2></div><div class="p-grid">'+list.slice(0,6).map(card).join("")+'</div><button class="sec-seeall" data-go="all">See all products ›</button></section>';
-}
-function groupsHtml(){
- return GROUPS.map(function(g){
-  return '<section class="section"><h2 class="group-title">'+g.title+'</h2><div class="cat-tiles">'+
-  g.cats.filter(function(c){return cats.indexOf(c)>=0}).map(function(c){return '<button class="cat-tile" data-cat="'+c+'"><div class="box">'+imgTag(inCat(c)[0])+'</div><span>'+label(c)+'</span></button>'}).join("")+'</div></section>';
- }).join("");
-}
-function rowHtml(c){
- var list=inCat(c);
- return '<section class="section"><div class="sec-head"><h2>'+label(c)+'</h2><button class="see-all" data-cat="'+c+'">See all ›</button></div><div class="p-grid">'+list.slice(0,6).map(card).join("")+'</div>'+
- (list.length>6?'<button class="sec-seeall" data-cat="'+c+'">See all '+list.length+' products ›</button>':'')+'</section>';
-}
-function feedMore(){
- var feed=document.getElementById("feed");if(!feed||!queue.length)return;
- var html="";for(var i=0;i<2;i++){html+=rowHtml(queue[loop%queue.length]);loop++}
- feed.insertAdjacentHTML("beforeend",html);
-}
-function renderHome(){
- app.innerHTML=festivalHtml()+bestHtml()+topPicksHtml()+groupsHtml()+'<div id="feed"></div><div class="sentinel" id="sentinel">⏳</div>';
- queue=cats.slice().sort(function(a,b){var x=BEST.indexOf(a),y=BEST.indexOf(b);return (x<0?99:x)-(y<0?99:y)});loop=0;
- if(io)io.disconnect();
- feedMore();
- io=new IntersectionObserver(function(es){if(es[0].isIntersecting)feedMore()},{rootMargin:"600px"});
- io.observe(document.getElementById("sentinel"));
-}
-
-/* ===== LIST / SEARCH ===== */
-function renderList(){
- if(io){io.disconnect();io=null}
- var list=P.slice();
- if(state.cat!=="all")list=list.filter(function(p){return p.cat===state.cat});
- if(state.query){var q=state.query.toLowerCase();list=list.filter(function(p){return p.name.toLowerCase().indexOf(q)>=0||p.brand.toLowerCase().indexOf(q)>=0||label(p.cat).toLowerCase().indexOf(q)>=0})}
- var title=state.query?('Results for "'+esc(state.query)+'"'):(state.cat==="all"?"All Products":label(state.cat));
- app.innerHTML='<section class="section"><div class="sec-head"><h2>'+title+'</h2><span style="font-size:13px;color:var(--muted)">'+list.length+' items</span></div>'+
- (list.length?'<div class="p-grid" id="listGrid"></div><div class="sentinel" id="sentinel"></div>':'<div class="empty">ఏమీ దొరకలేదు. వేరే పేరుతో వెతకండి.</div>')+'</section>';
- var grid=document.getElementById("listGrid");if(!grid)return;
- var idx=0,STEP=30;
- function more(){grid.insertAdjacentHTML("beforeend",list.slice(idx,idx+STEP).map(card).join(""));idx+=STEP}
- more();
- io=new IntersectionObserver(function(es){if(es[0].isIntersecting&&idx<list.length)more()},{rootMargin:"500px"});
- io.observe(document.getElementById("sentinel"));
-}
-function renderTabs(){
- var items=[{k:"all",n:"All"}].concat(cats.map(function(c){return {k:c,n:label(c).split(" & ")[0]}}));
- document.getElementById("tabs").innerHTML=items.map(function(i){
-  var on=(state.view==="home"&&i.k==="all")||(state.view==="list"&&state.cat===i.k&&!state.query);
-  return '<button class="tab'+(on?" active":"")+'" data-tab="'+i.k+'">'+i.n+'</button>';
- }).join("");
-}
-function go(view,cat){
- state.view=view;state.cat=cat||"all";
- if(view==="home"){state.query="";document.getElementById("q").value="";renderHome()}else renderList();
- renderTabs();window.scrollTo({top:0});
-}
-
-/* ===== CART UI ===== */
-function refreshCart(){
- var t=totals();
- document.getElementById("cartCount").textContent=t.items;
- document.getElementById("fcart").classList.toggle("show",t.items>0);
- document.getElementById("fcItems").textContent=t.items+(t.items===1?" item":" items");
- document.getElementById("fcTotal").textContent=inr(t.total);
- document.getElementById("dBody").innerHTML=cart.length?cart.map(function(c){
-  var p=byId[c.id]||c;
-  return '<div class="ci"><div class="th">'+imgTag(p)+'</div><div><div class="nm">'+esc(c.name)+'</div><div style="font-size:13px;color:var(--green-dark);font-weight:700">'+(c.price>0?inr(c.price):'ధర త్వరలో')+'</div><div class="stepper" style="margin-top:6px"><button data-d="-1" data-id="'+c.id+'">−</button><span>'+c.qty+'</span><button data-d="1" data-id="'+c.id+'">+</button></div></div><div style="font-weight:800">'+inr(c.price*c.qty)+'</div></div>';
- }).join(""):'<div class="empty">మీ కార్ట్ ఖాళీగా ఉంది.<br>ఏదైనా ADD చేయండి!</div>';
- var cm=coupon?'<div class="c-msg" style="color:var(--green-dark)">✔ '+FESTIVAL.code+' వర్తించింది ('+FESTIVAL.pct+'% OFF)</div>':'<div class="c-msg" style="color:var(--muted)">కూపన్ కోడ్ ఉంటే ఇక్కడ వేయండి</div>';
- document.getElementById("dFoot").innerHTML=
- '<div class="coupon"><input id="couponIn" placeholder="Coupon code" value="'+(coupon?FESTIVAL.code:"")+'"><button id="applyC">Apply</button></div>'+cm+
- '<div class="line"><span>Subtotal</span><span>'+inr(t.sub)+'</span></div>'+
- (t.disc?'<div class="line" style="color:var(--green-dark)"><span>Discount</span><span>−'+inr(t.disc)+'</span></div>':'')+
- '<div class="line"><span>Delivery</span><span>'+(t.del?inr(t.del):"FREE")+'</span></div>'+
- '<div class="line total"><span>Total</span><span>'+inr(t.total)+'</span></div>'+
- '<button class="checkout" id="placeOrder"'+(cart.length?"":" disabled")+'>Place Order</button>';
-}
-function openCart(){document.getElementById("backdrop").classList.add("open");document.getElementById("drawer").classList.add("open")}
-function closeCart(){document.getElementById("backdrop").classList.remove("open");document.getElementById("drawer").classList.remove("open")}
-
-/* ===== EVENTS ===== */
-document.addEventListener("click",function(e){
- var t;
- if((t=e.target.closest("[data-add]"))){change(t.dataset.add,1);return}
- if((t=e.target.closest("[data-d]"))){change(t.dataset.id,Number(t.dataset.d));return}
- if((t=e.target.closest("[data-cat]"))){go("list",t.dataset.cat);return}
- if((t=e.target.closest("[data-tab]"))){t.dataset.tab==="all"?go("home"):go("list",t.dataset.tab);return}
- if((t=e.target.closest("[data-go]"))){
-  if(t.dataset.go==="all")go("list","all");
-  else{var el=document.getElementById("topPicks");if(el){var y=el.getBoundingClientRect().top+window.scrollY-170;window.scrollTo({top:y,behavior:"smooth"})}}
-  return}
- if((t=e.target.closest("[data-nav]"))){
-  document.querySelectorAll(".bn").forEach(function(b){b.classList.toggle("active",b===t)});
-  var n=t.dataset.nav;if(n==="home")go("home");else if(n==="cats")go("list","all");else openCart();
-  return}
- if(e.target.id==="applyC"){
-  var v=document.getElementById("couponIn").value.trim().toUpperCase();
-  if(v===FESTIVAL.code){coupon=true;toast("కూపన్ వర్తించింది 🎉")}else{coupon=false;toast("తప్పు కోడ్")}
-  refreshCart();return}
- if(e.target.id==="placeOrder"){
-  if(!cart.length)return;
-  var tt=totals();toast("ఆర్డర్ ప్లేస్ అయింది! Total: "+inr(tt.total));
-  var ids=cart.map(function(c){return c.id});cart=[];coupon=false;save();refreshCart();closeCart();ids.forEach(syncButtons);
- }
-});
-document.getElementById("openCart").onclick=openCart;
-document.getElementById("fcart").onclick=openCart;
-document.getElementById("closeCart").onclick=closeCart;
-document.getElementById("backdrop").onclick=closeCart;
-document.getElementById("toTop").onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};
-window.addEventListener("scroll",function(){document.getElementById("toTop").classList.toggle("show",window.scrollY>900)},{passive:true});
-var qt;document.getElementById("q").addEventListener("input",function(e){
- clearTimeout(qt);var v=e.target.value.trim();
- qt=setTimeout(function(){if(!v){go("home");return}state.view="list";state.cat="all";state.query=v;renderList();renderTabs()},200);
-});
-renderTabs();renderHome();refreshCart();
-})();
-</script>
+<script src="server-payment.js"></script>
 </body>
 </html>
