@@ -2,6 +2,39 @@
 // Generated from Book1.xlsx (Left Side Items)
 // Each category starts S.No (sno) independently from 1.
 
+function cleanCatalogText(value, category) {
+  const cleaned = String(value || "")
+    .replace(/_page\b/gi, "")
+    .replace(/_/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (!cleaned) return "";
+  if (category === "cooldrinks" && cleaned.toLowerCase().startsWith("campa ")) {
+    return cleaned.replace(/^campa\b/i, "Campa");
+  }
+  return cleaned;
+}
+
+function normalizeProductItem(item) {
+  const category = item.category;
+  const brand = cleanCatalogText(item.brand, category);
+  const name = cleanCatalogText(item.name, category);
+  const imageCount = Array.isArray(item.images) ? item.images.length : 0;
+
+  return {
+    ...item,
+    brand,
+    name,
+    highlights: [
+      `Brand: ${brand}`,
+      `Category: ${category}`,
+      `Available Images: ${imageCount}`
+    ],
+    description: `${name} — Quality product available in ${category} category.`
+  };
+}
+
 // ==========================================
 // CATEGORY: agarbatti (Total Products: 6, S.No starts from 1)
 // ==========================================
@@ -160,7 +193,7 @@ const AGARBATTI_ITEMS = [
     ],
     "description": "Cycle Three in One 250g — Quality product available in agarbatti category."
   }
-];
+].map(normalizeProductItem);
 
 // ==========================================
 // CATEGORY: biscuit (Total Products: 55, S.No starts from 1)
@@ -1537,7 +1570,7 @@ const BISCUIT_ITEMS = [
     ],
     "description": "Lay_s_West_Indies_Hot_n_Sweet_Chilli_Flavour_Potato_Chips_80g_page — Quality product available in biscuit category."
   }
-];
+].map(normalizeProductItem);
 
 // ==========================================
 // CATEGORY: cooldrinks (Total Products: 34, S.No starts from 1)
@@ -2371,7 +2404,7 @@ const COOLDRINKS_ITEMS = [
     ],
     "description": "Thums_Up_Cola_Soft_Drink_750ml_page — Quality product available in cooldrinks category."
   }
-];
+].map(normalizeProductItem);
 
 // ==========================================
 // CATEGORY: detergent (Total Products: 22, S.No starts from 1)
@@ -2937,7 +2970,7 @@ const DETERGENT_ITEMS = [
     ],
     "description": "Wheel Active 2 in 1 Detergent Powder 1 kg — Quality product available in detergent category."
   }
-];
+].map(normalizeProductItem);
 
 // ==========================================
 // CATEGORY: facecream (Total Products: 13, S.No starts from 1)
@@ -3289,7 +3322,7 @@ const FACECREAM_ITEMS = [
     ],
     "description": "White Tone Soft & Smooth Skin TreatmentCream 50 g — Quality product available in facecream category."
   }
-];
+].map(normalizeProductItem);
 
 const PRODUCTS_DATA_1 = [
   ...AGARBATTI_ITEMS,
