@@ -1,3 +1,8 @@
+
+
+
+JS icon
+product-1-priced
 // product-1.js
 // Generated from Book1.xlsx (Left Side Items)
 // Each category starts S.No (sno) independently from 1.
@@ -12,10 +17,10 @@ const AGARBATTI_ITEMS = [
     "category": "agarbatti",
     "brand": "Cycle",
     "name": "Cycle Pure Agarbathies Three in One 102g",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 85,
+    "wholesaleRate": 70,
+    "normalRate": 81,
     "images": [
       "agarbatti/Cycle Pure Agarbathies Three in One 102g-1.jpg",
       "agarbatti/Cycle Pure Agarbathies Three in One 102g-2.jpg",
@@ -37,10 +42,10 @@ const AGARBATTI_ITEMS = [
     "category": "agarbatti",
     "brand": "Cycle",
     "name": "Cycle Pure Agarbathies Three in One 110g",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 90,
+    "wholesaleRate": 74,
+    "normalRate": 86,
     "images": [
       "agarbatti/Cycle Pure Agarbathies Three in One 110g-1.jpg",
       "agarbatti/Cycle Pure Agarbathies Three in One 110g-2.jpg",
@@ -62,10 +67,10 @@ const AGARBATTI_ITEMS = [
     "category": "agarbatti",
     "brand": "Cycle",
     "name": "Cycle Pure Agarbathies Three in One 50g",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 45,
+    "wholesaleRate": 37,
+    "normalRate": 43,
     "images": [
       "agarbatti/Cycle Pure Agarbathies Three in One 50g-1.jpg",
       "agarbatti/Cycle Pure Agarbathies Three in One 50g-2.jpg",
@@ -88,10 +93,10 @@ const AGARBATTI_ITEMS = [
     "category": "agarbatti",
     "brand": "Cycle",
     "name": "Cycle Pure Agarbathies Three in One 88g",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 75,
+    "wholesaleRate": 61,
+    "normalRate": 71,
     "images": [
       "agarbatti/Cycle Pure Agarbathies Three in One 88g-1.jpg",
       "agarbatti/Cycle Pure Agarbathies Three in One 88g-2.jpg",
@@ -113,10 +118,10 @@ const AGARBATTI_ITEMS = [
     "category": "agarbatti",
     "brand": "Cycle",
     "name": "Cycle Pure Agarbathies Three in One 95g",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 80,
+    "wholesaleRate": 66,
+    "normalRate": 76,
     "images": [
       "agarbatti/Cycle Pure Agarbathies Three in One 95g-1.jpg",
       "agarbatti/Cycle Pure Agarbathies Three in One 95g-2.jpg",
@@ -138,10 +143,10 @@ const AGARBATTI_ITEMS = [
     "category": "agarbatti",
     "brand": "Cycle",
     "name": "Cycle Three in One 250g",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 150,
+    "wholesaleRate": 123,
+    "normalRate": 142,
     "images": [
       "agarbatti/Cycle Three in One 250g-1.jpg",
       "agarbatti/Cycle Three in One 250g-2.jpg",
@@ -172,10 +177,10 @@ const BISCUIT_ITEMS = [
     "category": "biscuit",
     "brand": "Britannia",
     "name": "Britannia Bourbon The Original Biscuit 90g",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 30,
+    "wholesaleRate": 25,
+    "normalRate": 28,
     "images": [
       "biscuit/Britannia Bourbon The Original Biscuit 90g-1.jpg",
       "biscuit/Britannia Bourbon The Original Biscuit 90g-2.jpg",
@@ -192,10 +197,10 @@ const BISCUIT_ITEMS = [
     "category": "biscuit",
     "brand": "Britannia",
     "name": "Britannia Bourbon The Original Biscuit90g",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 30,
+    "wholesaleRate": 25,
+    "normalRate": 28,
     "images": [
       "biscuit/Britannia Bourbon The Original Biscuit90g-1.jpg",
       "biscuit/Britannia Bourbon The Original Biscuit90g-2.jpg",
@@ -212,10 +217,10 @@ const BISCUIT_ITEMS = [
     "category": "biscuit",
     "brand": "Britannia",
     "name": "Britannia Good Day Butter Cookies 34.5g",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 10,
+    "wholesaleRate": 8,
+    "normalRate": 10,
     "images": [
       "biscuit/Britannia Good Day Butter Cookies 34.5g-1.jpg",
       "biscuit/Britannia Good Day Butter Cookies 34.5g-2.jpg",
@@ -231,10 +236,10 @@ const BISCUIT_ITEMS = [
     "category": "biscuit",
     "brand": "Britannia",
     "name": "Britannia Good Day Butter Cookies 60.1g",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 20,
+    "wholesaleRate": 16,
+    "normalRate": 19,
     "images": [
       "biscuit/Britannia Good Day Butter Cookies 60.1g-1.jpg",
       "biscuit/Britannia Good Day Butter Cookies 60.1g-2.jpg",
@@ -250,10 +255,10 @@ const BISCUIT_ITEMS = [
     "category": "biscuit",
     "brand": "Britannia",
     "name": "Britannia Good Day Cashew Biscuit 34.5g",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 10,
+    "wholesaleRate": 8,
+    "normalRate": 10,
     "images": [
       "biscuit/Britannia Good Day Cashew Biscuit 34.5g-1.jpg",
       "biscuit/Britannia Good Day Cashew Biscuit 34.5g-2.jpg",
@@ -269,10 +274,10 @@ const BISCUIT_ITEMS = [
     "category": "biscuit",
     "brand": "Britannia",
     "name": "Britannia Good Day Cashew Biscuit 60.1g",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 20,
+    "wholesaleRate": 16,
+    "normalRate": 19,
     "images": [
       "biscuit/Britannia Good Day Cashew Biscuit 60.1g-1.jpg",
       "biscuit/Britannia Good Day Cashew Biscuit 60.1g-2.jpg",
@@ -288,10 +293,10 @@ const BISCUIT_ITEMS = [
     "category": "biscuit",
     "brand": "Britannia",
     "name": "Britannia Marie Gold Biscuits (32.9 g)",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 10,
+    "wholesaleRate": 8,
+    "normalRate": 10,
     "images": [
       "biscuit/Britannia Marie Gold Biscuits (32.9 g)-1.jpg",
       "biscuit/Britannia Marie Gold Biscuits (32.9 g)-3.jpg",
@@ -306,10 +311,10 @@ const BISCUIT_ITEMS = [
     "category": "biscuit",
     "brand": "Britannia",
     "name": "Britannia Marie Gold Marie Biscuits 68.9g",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 25,
+    "wholesaleRate": 20,
+    "normalRate": 24,
     "images": [
       "biscuit/Britannia Marie Gold Marie Biscuits 68.9g-1.jpg",
       "biscuit/Britannia Marie Gold Marie Biscuits 68.9g-2.jpg",
@@ -326,10 +331,10 @@ const BISCUIT_ITEMS = [
     "category": "biscuit",
     "brand": "BRITANNIA",
     "name": "BRITANNIA Milk Bikis Plain Biscuit (190.5 g)",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 40,
+    "wholesaleRate": 33,
+    "normalRate": 38,
     "images": [
       "biscuit/BRITANNIA Milk Bikis Plain Biscuit (190.5 g)-1.jpg",
       "biscuit/BRITANNIA Milk Bikis Plain Biscuit (190.5 g)-2.jpg",
@@ -345,10 +350,10 @@ const BISCUIT_ITEMS = [
     "category": "biscuit",
     "brand": "BRITANNIA",
     "name": "BRITANNIA Potazos Spicy Biscuit (71.5 g)",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 20,
+    "wholesaleRate": 16,
+    "normalRate": 19,
     "images": [
       "biscuit/BRITANNIA Potazos Spicy Biscuit (71.5 g)-1.jpg",
       "biscuit/BRITANNIA Potazos Spicy Biscuit (71.5 g)-2.jpg",
@@ -364,10 +369,10 @@ const BISCUIT_ITEMS = [
     "category": "biscuit",
     "brand": "Britannia",
     "name": "Britannia Treat Jim Jam Sandwich CrèmeBiscuits 138 g",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 30,
+    "wholesaleRate": 25,
+    "normalRate": 28,
     "images": [
       "biscuit/Britannia Treat Jim Jam Sandwich CrèmeBiscuits 138 g-1.jpg",
       "biscuit/Britannia Treat Jim Jam Sandwich CrèmeBiscuits 138 g-2.jpg",
@@ -383,10 +388,10 @@ const BISCUIT_ITEMS = [
     "category": "biscuit",
     "brand": "Britannia",
     "name": "Britannia Treat Jim Jam Sandwich CrèmeBiscuits 57g",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 15,
+    "wholesaleRate": 12,
+    "normalRate": 14,
     "images": [
       "biscuit/Britannia Treat Jim Jam Sandwich CrèmeBiscuits 57g-1.jpg",
       "biscuit/Britannia Treat Jim Jam Sandwich CrèmeBiscuits 57g-2.jpg",
@@ -402,10 +407,10 @@ const BISCUIT_ITEMS = [
     "category": "biscuit",
     "brand": "Cadbury",
     "name": "Cadbury Dairy Milk Crispello 13g",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 15,
+    "wholesaleRate": 12,
+    "normalRate": 14,
     "images": [
       "biscuit/Cadbury Dairy Milk Crispello 13g-1.jpg",
       "biscuit/Cadbury Dairy Milk Crispello 13g-2.jpg",
@@ -422,10 +427,10 @@ const BISCUIT_ITEMS = [
     "category": "biscuit",
     "brand": "Cadbury",
     "name": "Cadbury Dairy Milk Crispello Milk Chocolate Bar 35g",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 45,
+    "wholesaleRate": 37,
+    "normalRate": 43,
     "images": [
       "biscuit/Cadbury Dairy Milk Crispello Milk Chocolate Bar 35g-1.jpg",
       "biscuit/Cadbury Dairy Milk Crispello Milk Chocolate Bar 35g-2.jpg",
@@ -443,10 +448,10 @@ const BISCUIT_ITEMS = [
     "category": "biscuit",
     "brand": "Cadbury",
     "name": "Cadbury Dairy Milk Fruit & Nut Chocolate Bar 36 g",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 50,
+    "wholesaleRate": 41,
+    "normalRate": 48,
     "images": [
       "biscuit/Cadbury Dairy Milk Fruit & Nut Chocolate Bar 36 g-1.jpg",
       "biscuit/Cadbury Dairy Milk Fruit & Nut Chocolate Bar 36 g-2.jpg",
@@ -463,10 +468,10 @@ const BISCUIT_ITEMS = [
     "category": "biscuit",
     "brand": "Cadbury",
     "name": "Cadbury Dairy Milk Silk Fruit & Nut Small Milk Chocolate Bar 51g",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 50,
+    "wholesaleRate": 41,
+    "normalRate": 48,
     "images": [
       "biscuit/Cadbury Dairy Milk Silk Fruit & Nut Small Milk Chocolate Bar 51g-1.jpg",
       "biscuit/Cadbury Dairy Milk Silk Fruit & Nut Small Milk Chocolate Bar 51g-2.jpg",
@@ -483,10 +488,10 @@ const BISCUIT_ITEMS = [
     "category": "biscuit",
     "brand": "Cadbury",
     "name": "Cadbury Oreo Chocolatey Cream Sandwich Biscuit (41.75 g)",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 20,
+    "wholesaleRate": 16,
+    "normalRate": 19,
     "images": [
       "biscuit/Cadbury Oreo Chocolatey Cream Sandwich Biscuit (41.75 g)-1.jpg",
       "biscuit/Cadbury Oreo Chocolatey Cream Sandwich Biscuit (41.75 g)-2.jpg",
@@ -504,10 +509,10 @@ const BISCUIT_ITEMS = [
     "category": "biscuit",
     "brand": "KitKat",
     "name": "KitKat 4 Finger 38.5g",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 40,
+    "wholesaleRate": 33,
+    "normalRate": 38,
     "images": [
       "biscuit/KitKat 4 Finger 38.5g-1.jpg",
       "biscuit/KitKat 4 Finger 38.5g-2.jpg",
@@ -523,10 +528,10 @@ const BISCUIT_ITEMS = [
     "category": "biscuit",
     "brand": "KitKat",
     "name": "KitKat Chocolate 2 Finger  12.1g",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 15,
+    "wholesaleRate": 12,
+    "normalRate": 14,
     "images": [
       "biscuit/KitKat Chocolate 2 Finger  12.1g-1.jpg",
       "biscuit/KitKat Chocolate 2 Finger  12.1g-2.jpg",
@@ -542,10 +547,10 @@ const BISCUIT_ITEMS = [
     "category": "biscuit",
     "brand": "Sunfeast",
     "name": "Sunfeast Mom's Magic Shines, Crunchy Butter Cookies with Sugar Glaze, 126 g",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 30,
+    "wholesaleRate": 25,
+    "normalRate": 28,
     "images": [
       "biscuit/Sunfeast Mom's Magic Shines, Crunchy Butter Cookies with Sugar Glaze, 126 g-1.jpg",
       "biscuit/Sunfeast Mom's Magic Shines, Crunchy Butter Cookies with Sugar Glaze, 126 g-2.jpg",
@@ -564,10 +569,10 @@ const BISCUIT_ITEMS = [
     "category": "biscuit",
     "brand": "Sunfeast",
     "name": "Sunfeast Nice Biscuit, (Weight May Vary), Wheat, Coconut, 142 Gm",
-    "stock": 0,
-    "mrp": 0,
-    "wholesaleRate": 0,
-    "normalRate": 0,
+    "stock": 10,
+    "mrp": 30,
+    "wholesaleRate": 25,
+    "normalRate": 28,
     "images": [
       "biscuit/Sunfeast Nice Biscuit, (Weight May Vary), Wheat, Coconut, 142 Gm-1.jpg",
       "biscuit/Sunfeast Nice Biscuit, (Weight May Vary), Wheat, Coconut, 142 Gm-2.jpg",
@@ -589,7 +594,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Bingo_Cheese_Nachos_with_Free_Dip_68g_page",
     "name": "Bingo_Cheese_Nachos_with_Free_Dip_68g_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 50, "wholesaleRate": 41, "normalRate": 48,
     "images": [
       "chips/Bingo_Cheese_Nachos_with_Free_Dip_68g_page-1.jpg",
       "chips/Bingo_Cheese_Nachos_with_Free_Dip_68g_page-2.jpg",
@@ -609,7 +614,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Bingo_Mad_Angles_Masala_Madness_Crisps_10_rupees_page",
     "name": "Bingo_Mad_Angles_Masala_Madness_Crisps_10_rupees_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [
       "chips/Bingo_Mad_Angles_Masala_Madness_Crisps_10_rupees_page-1.jpg",
       "chips/Bingo_Mad_Angles_Masala_Madness_Crisps_10_rupees_page-2.jpg",
@@ -627,7 +632,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Bingo_Mad_Angles_Masala_Madness_Crisps_5_rupees_page",
     "name": "Bingo_Mad_Angles_Masala_Madness_Crisps_5_rupees_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [
       "chips/Bingo_Mad_Angles_Masala_Madness_Crisps_5_rupees_page-1.jpg",
       "chips/Bingo_Mad_Angles_Masala_Madness_Crisps_5_rupees_page-2.jpg",
@@ -645,7 +650,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Bingo_Mad_Angles_Tomato_Madness_Crisps_10_rupees_page",
     "name": "Bingo_Mad_Angles_Tomato_Madness_Crisps_10_rupees_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [
       "chips/Bingo_Mad_Angles_Tomato_Madness_Crisps_10_rupees_page-1.jpg",
       "chips/Bingo_Mad_Angles_Tomato_Madness_Crisps_10_rupees_page-2.jpg",
@@ -663,7 +668,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Bingo_Mad_Angles_Tomato_Madness_Crisps_5_rupees_page",
     "name": "Bingo_Mad_Angles_Tomato_Madness_Crisps_5_rupees_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [
       "chips/Bingo_Mad_Angles_Tomato_Madness_Crisps_5_rupees_page-1.jpg",
       "chips/Bingo_Mad_Angles_Tomato_Madness_Crisps_5_rupees_page-2.jpg",
@@ -681,7 +686,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Bingo_Original_Style_Chilli_Potato_Chips_21g_page",
     "name": "Bingo_Original_Style_Chilli_Potato_Chips_21g_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 10, "wholesaleRate": 8, "normalRate": 10,
     "images": [
       "chips/Bingo_Original_Style_Chilli_Potato_Chips_21g_page-1.jpg",
       "chips/Bingo_Original_Style_Chilli_Potato_Chips_21g_page-2.jpg",
@@ -700,7 +705,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Bingo_Original_Style_Chilli_Potato_Chips_43g_page",
     "name": "Bingo_Original_Style_Chilli_Potato_Chips_43g_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [
       "chips/Bingo_Original_Style_Chilli_Potato_Chips_43g_page-1.jpg",
       "chips/Bingo_Original_Style_Chilli_Potato_Chips_43g_page-2.jpg",
@@ -719,7 +724,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Bingo_Original_Style_Chilli_Potato_Chips_75g_page",
     "name": "Bingo_Original_Style_Chilli_Potato_Chips_75g_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 35, "wholesaleRate": 29, "normalRate": 33,
     "images": [
       "chips/Bingo_Original_Style_Chilli_Potato_Chips_75g_page-1.jpg",
       "chips/Bingo_Original_Style_Chilli_Potato_Chips_75g_page-2.jpg",
@@ -738,7 +743,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Bingo_Tedhe_Medhe_Masala_Tadka_Crisps_70g_page",
     "name": "Bingo_Tedhe_Medhe_Masala_Tadka_Crisps_70g_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 30, "wholesaleRate": 25, "normalRate": 28,
     "images": [
       "chips/Bingo_Tedhe_Medhe_Masala_Tadka_Crisps_70g_page-1.jpg",
       "chips/Bingo_Tedhe_Medhe_Masala_Tadka_Crisps_70g_page-2.jpg",
@@ -756,7 +761,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Kurkure_Chilli_Chatka_Crisps_20_rupees_page",
     "name": "Kurkure_Chilli_Chatka_Crisps_20_rupees_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [
       "chips/Kurkure_Chilli_Chatka_Crisps_20_rupees_page-1.jpg",
       "chips/Kurkure_Chilli_Chatka_Crisps_20_rupees_page-2.jpg",
@@ -776,7 +781,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Kurkure_Green_Chutney_Crisps_20_rupees_page",
     "name": "Kurkure_Green_Chutney_Crisps_20_rupees_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [
       "chips/Kurkure_Green_Chutney_Crisps_20_rupees_page-1.jpg",
       "chips/Kurkure_Green_Chutney_Crisps_20_rupees_page-2.jpg",
@@ -796,7 +801,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Kurkure_Masala_Munch_Crisps_58g_page",
     "name": "Kurkure_Masala_Munch_Crisps_58g_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 30, "wholesaleRate": 25, "normalRate": 28,
     "images": [
       "chips/Kurkure_Masala_Munch_Crisps_58g_page-1.jpg",
       "chips/Kurkure_Masala_Munch_Crisps_58g_page-2.jpg",
@@ -816,7 +821,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Kurkure_Masala_Munch_Crisps_75g_page",
     "name": "Kurkure_Masala_Munch_Crisps_75g_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 35, "wholesaleRate": 29, "normalRate": 33,
     "images": [
       "chips/Kurkure_Masala_Munch_Crisps_75g_page-1.jpg",
       "chips/Kurkure_Masala_Munch_Crisps_75g_page-2.jpg",
@@ -836,7 +841,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Kurkure_Masala_Munch_Crisps_84g_page",
     "name": "Kurkure_Masala_Munch_Crisps_84g_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 35, "wholesaleRate": 29, "normalRate": 33,
     "images": [
       "chips/Kurkure_Masala_Munch_Crisps_84g_page-1.jpg",
       "chips/Kurkure_Masala_Munch_Crisps_84g_page-2.jpg",
@@ -856,7 +861,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Lay_s_American_Style_Cream_Onion_Potato_Chips_10_rupees_page",
     "name": "Lay_s_American_Style_Cream_Onion_Potato_Chips_10_rupees_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_10_rupees_page-1.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_10_rupees_page-2.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_10_rupees_page-3.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_10_rupees_page-4.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_10_rupees_page-5.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_10_rupees_page-6.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_10_rupees_page-7.jpg" ],
     "highlights": [ "Brand: Lay_s_American_Style_Cream_Onion_Potato_Chips_10_rupees_page", "Category: chips", "Available Images: 7" ],
     "description": "Lay_s_American_Style_Cream_Onion_Potato_Chips_10_rupees_page — Quality product available in chips category."
@@ -867,7 +872,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Lay_s_American_Style_Cream_Onion_Potato_Chips_20_rupees_page",
     "name": "Lay_s_American_Style_Cream_Onion_Potato_Chips_20_rupees_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_20_rupees_page-1.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_20_rupees_page-2.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_20_rupees_page-3.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_20_rupees_page-4.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_20_rupees_page-5.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_20_rupees_page-6.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_20_rupees_page-7.jpg" ],
     "highlights": [ "Brand: Lay_s_American_Style_Cream_Onion_Potato_Chips_20_rupees_page", "Category: chips", "Available Images: 7" ],
     "description": "Lay_s_American_Style_Cream_Onion_Potato_Chips_20_rupees_page — Quality product available in chips category."
@@ -878,7 +883,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Lay_s_American_Style_Cream_Onion_Potato_Chips_5_rupees_page",
     "name": "Lay_s_American_Style_Cream_Onion_Potato_Chips_5_rupees_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_5_rupees_page-1.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_5_rupees_page-2.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_5_rupees_page-3.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_5_rupees_page-4.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_5_rupees_page-5.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_5_rupees_page-6.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_5_rupees_page-7.jpg" ],
     "highlights": [ "Brand: Lay_s_American_Style_Cream_Onion_Potato_Chips_5_rupees_page", "Category: chips", "Available Images: 7" ],
     "description": "Lay_s_American_Style_Cream_Onion_Potato_Chips_5_rupees_page — Quality product available in chips category."
@@ -889,7 +894,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Lay_s_American_Style_Cream_Onion_Potato_Chips_80g_page",
     "name": "Lay_s_American_Style_Cream_Onion_Potato_Chips_80g_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 35, "wholesaleRate": 29, "normalRate": 33,
     "images": [ "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_80g_page-1.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_80g_page-2.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_80g_page-3.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_80g_page-4.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_80g_page-5.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_80g_page-6.jpg", "chips/Lay_s_American_Style_Cream_Onion_Potato_Chips_80g_page-7.jpg" ],
     "highlights": [ "Brand: Lay_s_American_Style_Cream_Onion_Potato_Chips_80g_page", "Category: chips", "Available Images: 7" ],
     "description": "Lay_s_American_Style_Cream_Onion_Potato_Chips_80g_page — Quality product available in chips category."
@@ -900,7 +905,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Lay_s_Chile_Limon_Flavour_Potato_Chips_10_rupees_page",
     "name": "Lay_s_Chile_Limon_Flavour_Potato_Chips_10_rupees_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_10_rupees_page-1.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_10_rupees_page-2.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_10_rupees_page-3.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_10_rupees_page-4.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_10_rupees_page-5.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_10_rupees_page-6.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_10_rupees_page-7.jpg" ],
     "highlights": [ "Brand: Lay_s_Chile_Limon_Flavour_Potato_Chips_10_rupees_page", "Category: chips", "Available Images: 7" ],
     "description": "Lay_s_Chile_Limon_Flavour_Potato_Chips_10_rupees_page — Quality product available in chips category."
@@ -911,7 +916,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Lay_s_Chile_Limon_Flavour_Potato_Chips_20_rupees_page",
     "name": "Lay_s_Chile_Limon_Flavour_Potato_Chips_20_rupees_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_20_rupees_page-1.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_20_rupees_page-2.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_20_rupees_page-3.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_20_rupees_page-4.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_20_rupees_page-5.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_20_rupees_page-6.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_20_rupees_page-7.jpg" ],
     "highlights": [ "Brand: Lay_s_Chile_Limon_Flavour_Potato_Chips_20_rupees_page", "Category: chips", "Available Images: 7" ],
     "description": "Lay_s_Chile_Limon_Flavour_Potato_Chips_20_rupees_page — Quality product available in chips category."
@@ -922,7 +927,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Lay_s_Chile_Limon_Flavour_Potato_Chips_5_rupees_page",
     "name": "Lay_s_Chile_Limon_Flavour_Potato_Chips_5_rupees_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_5_rupees_page-1.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_5_rupees_page-2.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_5_rupees_page-3.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_5_rupees_page-4.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_5_rupees_page-5.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_5_rupees_page-6.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_5_rupees_page-7.jpg" ],
     "highlights": [ "Brand: Lay_s_Chile_Limon_Flavour_Potato_Chips_5_rupees_page", "Category: chips", "Available Images: 7" ],
     "description": "Lay_s_Chile_Limon_Flavour_Potato_Chips_5_rupees_page — Quality product available in chips category."
@@ -933,7 +938,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Lay_s_Chile_Limon_Flavour_Potato_Chips_80g_page",
     "name": "Lay_s_Chile_Limon_Flavour_Potato_Chips_80g_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 35, "wholesaleRate": 29, "normalRate": 33,
     "images": [ "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_80g_page-1.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_80g_page-2.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_80g_page-3.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_80g_page-4.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_80g_page-5.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_80g_page-6.jpg", "chips/Lay_s_Chile_Limon_Flavour_Potato_Chips_80g_page-7.jpg" ],
     "highlights": [ "Brand: Lay_s_Chile_Limon_Flavour_Potato_Chips_80g_page", "Category: chips", "Available Images: 7" ],
     "description": "Lay_s_Chile_Limon_Flavour_Potato_Chips_80g_page — Quality product available in chips category."
@@ -944,7 +949,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Lay_s_Classic_Salted_Potato_Chips_10_rupees_page",
     "name": "Lay_s_Classic_Salted_Potato_Chips_10_rupees_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "chips/Lay_s_Classic_Salted_Potato_Chips_10_rupees_page-1.jpg", "chips/Lay_s_Classic_Salted_Potato_Chips_10_rupees_page-2.jpg", "chips/Lay_s_Classic_Salted_Potato_Chips_10_rupees_page-3.jpg", "chips/Lay_s_Classic_Salted_Potato_Chips_10_rupees_page-4.jpg", "chips/Lay_s_Classic_Salted_Potato_Chips_10_rupees_page-5.jpg", "chips/Lay_s_Classic_Salted_Potato_Chips_10_rupees_page-6.jpg" ],
     "highlights": [ "Brand: Lay_s_Classic_Salted_Potato_Chips_10_rupees_page", "Category: chips", "Available Images: 6" ],
     "description": "Lay_s_Classic_Salted_Potato_Chips_10_rupees_page — Quality product available in chips category."
@@ -955,7 +960,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Lay_s_Classic_Salted_Potato_Chips_20_rupees_page",
     "name": "Lay_s_Classic_Salted_Potato_Chips_20_rupees_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "chips/Lay_s_Classic_Salted_Potato_Chips_20_rupees_page-1.jpg", "chips/Lay_s_Classic_Salted_Potato_Chips_20_rupees_page-2.jpg", "chips/Lay_s_Classic_Salted_Potato_Chips_20_rupees_page-3.jpg", "chips/Lay_s_Classic_Salted_Potato_Chips_20_rupees_page-4.jpg", "chips/Lay_s_Classic_Salted_Potato_Chips_20_rupees_page-5.jpg", "chips/Lay_s_Classic_Salted_Potato_Chips_20_rupees_page-6.jpg" ],
     "highlights": [ "Brand: Lay_s_Classic_Salted_Potato_Chips_20_rupees_page", "Category: chips", "Available Images: 6" ],
     "description": "Lay_s_Classic_Salted_Potato_Chips_20_rupees_page — Quality product available in chips category."
@@ -966,7 +971,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Lay_s_Classic_Salted_Potato_Chips_5_rupees_page",
     "name": "Lay_s_Classic_Salted_Potato_Chips_5_rupees_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "chips/Lay_s_Classic_Salted_Potato_Chips_5_rupees_page-1.jpg", "chips/Lay_s_Classic_Salted_Potato_Chips_5_rupees_page-2.jpg", "chips/Lay_s_Classic_Salted_Potato_Chips_5_rupees_page-3.jpg", "chips/Lay_s_Classic_Salted_Potato_Chips_5_rupees_page-4.jpg", "chips/Lay_s_Classic_Salted_Potato_Chips_5_rupees_page-5.jpg", "chips/Lay_s_Classic_Salted_Potato_Chips_5_rupees_page-6.jpg" ],
     "highlights": [ "Brand: Lay_s_Classic_Salted_Potato_Chips_5_rupees_page", "Category: chips", "Available Images: 6" ],
     "description": "Lay_s_Classic_Salted_Potato_Chips_5_rupees_page — Quality product available in chips category."
@@ -977,7 +982,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Lay_s_Classic_Salted_Potato_Chips_80g_page",
     "name": "Lay_s_Classic_Salted_Potato_Chips_80g_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 35, "wholesaleRate": 29, "normalRate": 33,
     "images": [ "chips/Lay_s_Classic_Salted_Potato_Chips_80g_page-1.jpg", "chips/Lay_s_Classic_Salted_Potato_Chips_80g_page-2.jpg", "chips/Lay_s_Classic_Salted_Potato_Chips_80g_page-3.jpg", "chips/Lay_s_Classic_Salted_Potato_Chips_80g_page-4.jpg", "chips/Lay_s_Classic_Salted_Potato_Chips_80g_page-5.jpg", "chips/Lay_s_Classic_Salted_Potato_Chips_80g_page-6.jpg" ],
     "highlights": [ "Brand: Lay_s_Classic_Salted_Potato_Chips_80g_page", "Category: chips", "Available Images: 6" ],
     "description": "Lay_s_Classic_Salted_Potato_Chips_80g_page — Quality product available in chips category."
@@ -988,7 +993,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Lay_s_India_s_Magic_Masala_Potato_Chips_10_rupees_page",
     "name": "Lay_s_India_s_Magic_Masala_Potato_Chips_10_rupees_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_10_rupees_page-1.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_10_rupees_page-2.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_10_rupees_page-3.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_10_rupees_page-4.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_10_rupees_page-5.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_10_rupees_page-6.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_10_rupees_page-7.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_10_rupees_page-8.jpg" ],
     "highlights": [ "Brand: Lay_s_India_s_Magic_Masala_Potato_Chips_10_rupees_page", "Category: chips", "Available Images: 8" ],
     "description": "Lay_s_India_s_Magic_Masala_Potato_Chips_10_rupees_page — Quality product available in chips category."
@@ -999,7 +1004,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Lay_s_India_s_Magic_Masala_Potato_Chips_20_rupees_page",
     "name": "Lay_s_India_s_Magic_Masala_Potato_Chips_20_rupees_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_20_rupees_page-1.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_20_rupees_page-2.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_20_rupees_page-3.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_20_rupees_page-4.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_20_rupees_page-5.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_20_rupees_page-6.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_20_rupees_page-7.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_20_rupees_page-8.jpg" ],
     "highlights": [ "Brand: Lay_s_India_s_Magic_Masala_Potato_Chips_20_rupees_page", "Category: chips", "Available Images: 8" ],
     "description": "Lay_s_India_s_Magic_Masala_Potato_Chips_20_rupees_page — Quality product available in chips category."
@@ -1010,7 +1015,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Lay_s_India_s_Magic_Masala_Potato_Chips_5_rupees_page",
     "name": "Lay_s_India_s_Magic_Masala_Potato_Chips_5_rupees_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_5_rupees_page-1.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_5_rupees_page-2.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_5_rupees_page-3.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_5_rupees_page-4.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_5_rupees_page-5.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_5_rupees_page-6.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_5_rupees_page-7.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_5_rupees_page-8.jpg" ],
     "highlights": [ "Brand: Lay_s_India_s_Magic_Masala_Potato_Chips_5_rupees_page", "Category: chips", "Available Images: 8" ],
     "description": "Lay_s_India_s_Magic_Masala_Potato_Chips_5_rupees_page — Quality product available in chips category."
@@ -1021,7 +1026,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Lay_s_India_s_Magic_Masala_Potato_Chips_80g_page",
     "name": "Lay_s_India_s_Magic_Masala_Potato_Chips_80g_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 35, "wholesaleRate": 29, "normalRate": 33,
     "images": [ "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_80g_page-1.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_80g_page-2.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_80g_page-3.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_80g_page-4.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_80g_page-5.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_80g_page-6.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_80g_page-7.jpg", "chips/Lay_s_India_s_Magic_Masala_Potato_Chips_80g_page-8.jpg" ],
     "highlights": [ "Brand: Lay_s_India_s_Magic_Masala_Potato_Chips_80g_page", "Category: chips", "Available Images: 8" ],
     "description": "Lay_s_India_s_Magic_Masala_Potato_Chips_80g_page — Quality product available in chips category."
@@ -1032,7 +1037,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Lay_s_West_Indies_Hot_n_Sweet_Chilli_FlavourPotato_Chips_58_g_page",
     "name": "Lay_s_West_Indies_Hot_n_Sweet_Chilli_FlavourPotato_Chips_58_g_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "chips/Lay_s_West_Indies_Hot_n_Sweet_Chilli_FlavourPotato_Chips_58_g_page-1.jpg", "chips/Lay_s_West_Indies_Hot_n_Sweet_Chilli_FlavourPotato_Chips_58_g_page-2.jpg", "chips/Lay_s_West_Indies_Hot_n_Sweet_Chilli_FlavourPotato_Chips_58_g_page-3.jpg", "chips/Lay_s_West_Indies_Hot_n_Sweet_Chilli_FlavourPotato_Chips_58_g_page-4.jpg", "chips/Lay_s_West_Indies_Hot_n_Sweet_Chilli_FlavourPotato_Chips_58_g_page-5.jpg", "chips/Lay_s_West_Indies_Hot_n_Sweet_Chilli_FlavourPotato_Chips_58_g_page-6.jpg" ],
     "highlights": [ "Brand: Lay_s_West_Indies_Hot_n_Sweet_Chilli_FlavourPotato_Chips_58_g_page", "Category: chips", "Available Images: 6" ],
     "description": "Lay_s_West_Indies_Hot_n_Sweet_Chilli_FlavourPotato_Chips_58_g_page — Quality product available in chips category."
@@ -1043,7 +1048,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Lay_s_West_Indies_Hot_n_Sweet_Chilli_Flavour_Potato_Chips_10_rupees_page",
     "name": "Lay_s_West_Indies_Hot_n_Sweet_Chilli_Flavour_Potato_Chips_10_rupees_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "chips/Lay_s_West_Indies_Hot_n_Sweet_Chilli_Flavour_Potato_Chips_10_rupees_page-1.jpg", "chips/Lay_s_West_Indies_Hot_n_Sweet_Chilli_Flavour_Potato_Chips_10_rupees_page-2.jpg", "chips/Lay_s_West_Indies_Hot_n_Sweet_Chilli_Flavour_Potato_Chips_10_rupees_page-3.jpg", "chips/Lay_s_West_Indies_Hot_n_Sweet_Chilli_Flavour_Potato_Chips_10_rupees_page-4.jpg", "chips/Lay_s_West_Indies_Hot_n_Sweet_Chilli_Flavour_Potato_Chips_10_rupees_page-5.jpg", "chips/Lay_s_West_Indies_Hot_n_Sweet_Chilli_Flavour_Potato_Chips_10_rupees_page-6.jpg" ],
     "highlights": [ "Brand: Lay_s_West_Indies_Hot_n_Sweet_Chilli_Flavour_Potato_Chips_10_rupees_page", "Category: chips", "Available Images: 6" ],
     "description": "Lay_s_West_Indies_Hot_n_Sweet_Chilli_Flavour_Potato_Chips_10_rupees_page — Quality product available in chips category."
@@ -1054,7 +1059,7 @@ const CHIPS_ITEMS = [
     "category": "chips",
     "brand": "Lay_s_West_Indies_Hot_n_Sweet_Chilli_Flavour_Potato_Chips_80g_page",
     "name": "Lay_s_West_Indies_Hot_n_Sweet_Chilli_Flavour_Potato_Chips_80g_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 35, "wholesaleRate": 29, "normalRate": 33,
     "images": [ "chips/Lay_s_West_Indies_Hot_n_Sweet_Chilli_Flavour_Potato_Chips_80g_page-1.jpg", "chips/Lay_s_West_Indies_Hot_n_Sweet_Chilli_Flavour_Potato_Chips_80g_page-2.jpg", "chips/Lay_s_West_Indies_Hot_n_Sweet_Chilli_Flavour_Potato_Chips_80g_page-3.jpg", "chips/Lay_s_West_Indies_Hot_n_Sweet_Chilli_Flavour_Potato_Chips_80g_page-4.jpg", "chips/Lay_s_West_Indies_Hot_n_Sweet_Chilli_Flavour_Potato_Chips_80g_page-5.jpg", "chips/Lay_s_West_Indies_Hot_n_Sweet_Chilli_Flavour_Potato_Chips_80g_page-6.jpg" ],
     "highlights": [ "Brand: Lay_s_West_Indies_Hot_n_Sweet_Chilli_Flavour_Potato_Chips_80g_page", "Category: chips", "Available Images: 6" ],
     "description": "Lay_s_West_Indies_Hot_n_Sweet_Chilli_Flavour_Potato_Chips_80g_page — Quality product available in chips category."
@@ -1071,7 +1076,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Appy_Fizz_Sparkling_Drink_Apple_Flavoured_175ml_page",
     "name": "Appy_Fizz_Sparkling_Drink_Apple_Flavoured_175ml_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "cooldrinks/Appy_Fizz_Sparkling_Drink_Apple_Flavoured_175ml_page-1.jpg", "cooldrinks/Appy_Fizz_Sparkling_Drink_Apple_Flavoured_175ml_page-2.jpg", "cooldrinks/Appy_Fizz_Sparkling_Drink_Apple_Flavoured_175ml_page-3.jpg", "cooldrinks/Appy_Fizz_Sparkling_Drink_Apple_Flavoured_175ml_page-4.jpg" ],
     "highlights": [ "Brand: Appy_Fizz_Sparkling_Drink_Apple_Flavoured_175ml_page", "Category: cooldrinks", "Available Images: 4" ],
     "description": "Appy_Fizz_Sparkling_Drink_Apple_Flavoured_175ml_page — Quality product available in cooldrinks category."
@@ -1082,7 +1087,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Appy_Fizz_Sparkling_Drink_Apple_Flavoured_250ml_page",
     "name": "Appy_Fizz_Sparkling_Drink_Apple_Flavoured_250ml_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "cooldrinks/Appy_Fizz_Sparkling_Drink_Apple_Flavoured_250ml_page-1.jpg", "cooldrinks/Appy_Fizz_Sparkling_Drink_Apple_Flavoured_250ml_page-2.jpg", "cooldrinks/Appy_Fizz_Sparkling_Drink_Apple_Flavoured_250ml_page-3.jpg", "cooldrinks/Appy_Fizz_Sparkling_Drink_Apple_Flavoured_250ml_page-4.jpg", "cooldrinks/Appy_Fizz_Sparkling_Drink_Apple_Flavoured_250ml_page-5.jpg" ],
     "highlights": [ "Brand: Appy_Fizz_Sparkling_Drink_Apple_Flavoured_250ml_page", "Category: cooldrinks", "Available Images: 5" ],
     "description": "Appy_Fizz_Sparkling_Drink_Apple_Flavoured_250ml_page — Quality product available in cooldrinks category."
@@ -1093,7 +1098,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Bindu_Fizz_Jeera_Carbonated_Masala_Soda_300ml_page",
     "name": "Bindu_Fizz_Jeera_Carbonated_Masala_Soda_300ml_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 30, "wholesaleRate": 25, "normalRate": 28,
     "images": [ "cooldrinks/Bindu_Fizz_Jeera_Carbonated_Masala_Soda_300ml_page-1.jpg", "cooldrinks/Bindu_Fizz_Jeera_Carbonated_Masala_Soda_300ml_page-2.jpg", "cooldrinks/Bindu_Fizz_Jeera_Carbonated_Masala_Soda_300ml_page-3.jpg", "cooldrinks/Bindu_Fizz_Jeera_Carbonated_Masala_Soda_300ml_page-4.jpg", "cooldrinks/Bindu_Fizz_Jeera_Carbonated_Masala_Soda_300ml_page-5.jpg", "cooldrinks/Bindu_Fizz_Jeera_Carbonated_Masala_Soda_300ml_page-6.jpg", "cooldrinks/Bindu_Fizz_Jeera_Carbonated_Masala_Soda_300ml_page-7.jpg" ],
     "highlights": [ "Brand: Bindu_Fizz_Jeera_Carbonated_Masala_Soda_300ml_page", "Category: cooldrinks", "Available Images: 7" ],
     "description": "Bindu_Fizz_Jeera_Carbonated_Masala_Soda_300ml_page — Quality product available in cooldrinks category."
@@ -1104,7 +1109,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "campa_cola_soft_drink_250ml_page",
     "name": "campa_cola_soft_drink_250ml_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "cooldrinks/campa_cola_soft_drink_250ml_page-1.jpg", "cooldrinks/campa_cola_soft_drink_250ml_page-2.jpg", "cooldrinks/campa_cola_soft_drink_250ml_page-3.jpg" ],
     "highlights": [ "Brand: campa_cola_soft_drink_250ml_page", "Category: cooldrinks", "Available Images: 3" ],
     "description": "campa_cola_soft_drink_250ml_page — Quality product available in cooldrinks category."
@@ -1115,7 +1120,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "campa_lime_soft_drink_250ml_page",
     "name": "campa_lime_soft_drink_250ml_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "cooldrinks/campa_lime_soft_drink_250ml_page-1.jpg", "cooldrinks/campa_lime_soft_drink_250ml_page-2.jpg", "cooldrinks/campa_lime_soft_drink_250ml_page-3.jpg" ],
     "highlights": [ "Brand: campa_lime_soft_drink_250ml_page", "Category: cooldrinks", "Available Images: 3" ],
     "description": "campa_lime_soft_drink_250ml_page — Quality product available in cooldrinks category."
@@ -1126,7 +1131,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "campa_orange_soft_drink_250ml_page",
     "name": "campa_orange_soft_drink_250ml_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "cooldrinks/campa_orange_soft_drink_250ml_page-1.jpg", "cooldrinks/campa_orange_soft_drink_250ml_page-2.jpg", "cooldrinks/campa_orange_soft_drink_250ml_page-3.jpg" ],
     "highlights": [ "Brand: campa_orange_soft_drink_250ml_page", "Category: cooldrinks", "Available Images: 3" ],
     "description": "campa_orange_soft_drink_250ml_page — Quality product available in cooldrinks category."
@@ -1137,7 +1142,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Coca_Cola_Soft_Drink_250ml_page",
     "name": "Coca_Cola_Soft_Drink_250ml_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "cooldrinks/Coca_Cola_Soft_Drink_250ml_page-1.jpg", "cooldrinks/Coca_Cola_Soft_Drink_250ml_page-2.jpg", "cooldrinks/Coca_Cola_Soft_Drink_250ml_page-3.jpg", "cooldrinks/Coca_Cola_Soft_Drink_250ml_page-4.jpg", "cooldrinks/Coca_Cola_Soft_Drink_250ml_page-5.jpg", "cooldrinks/Coca_Cola_Soft_Drink_250ml_page-6.jpg" ],
     "highlights": [ "Brand: Coca_Cola_Soft_Drink_250ml_page", "Category: cooldrinks", "Available Images: 6" ],
     "description": "Coca_Cola_Soft_Drink_250ml_page — Quality product available in cooldrinks category."
@@ -1148,7 +1153,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Fanta_Orange_Soft_Drink_250ml_page",
     "name": "Fanta_Orange_Soft_Drink_250ml_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "cooldrinks/Fanta_Orange_Soft_Drink_250ml_page-1.jpg", "cooldrinks/Fanta_Orange_Soft_Drink_250ml_page-2.jpg", "cooldrinks/Fanta_Orange_Soft_Drink_250ml_page-3.jpg", "cooldrinks/Fanta_Orange_Soft_Drink_250ml_page-4.jpg", "cooldrinks/Fanta_Orange_Soft_Drink_250ml_page-5.jpg", "cooldrinks/Fanta_Orange_Soft_Drink_250ml_page-6.jpg" ],
     "highlights": [ "Brand: Fanta_Orange_Soft_Drink_250ml_page", "Category: cooldrinks", "Available Images: 6" ],
     "description": "Fanta_Orange_Soft_Drink_250ml_page — Quality product available in cooldrinks category."
@@ -1159,7 +1164,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Frooti_Mango_Drink_10_rupees_page",
     "name": "Frooti_Mango_Drink_10_rupees_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 25, "wholesaleRate": 20, "normalRate": 24,
     "images": [ "cooldrinks/Frooti_Mango_Drink_10_rupees_page-1.jpg", "cooldrinks/Frooti_Mango_Drink_10_rupees_page-2.jpg", "cooldrinks/Frooti_Mango_Drink_10_rupees_page-3.jpg" ],
     "highlights": [ "Brand: Frooti_Mango_Drink_10_rupees_page", "Category: cooldrinks", "Available Images: 3" ],
     "description": "Frooti_Mango_Drink_10_rupees_page — Quality product available in cooldrinks category."
@@ -1170,7 +1175,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Frooti_Mango_Drink_160ml_page",
     "name": "Frooti_Mango_Drink_160ml_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "cooldrinks/Frooti_Mango_Drink_160ml_page-1.jpg", "cooldrinks/Frooti_Mango_Drink_160ml_page-2.jpg", "cooldrinks/Frooti_Mango_Drink_160ml_page-3.jpg" ],
     "highlights": [ "Brand: Frooti_Mango_Drink_160ml_page", "Category: cooldrinks", "Available Images: 3" ],
     "description": "Frooti_Mango_Drink_160ml_page — Quality product available in cooldrinks category."
@@ -1181,7 +1186,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Frooti_Mango_Drink_2_Ltr_page",
     "name": "Frooti_Mango_Drink_2_Ltr_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 95, "wholesaleRate": 78, "normalRate": 90,
     "images": [ "cooldrinks/Frooti_Mango_Drink_2_Ltr_page-1.jpg", "cooldrinks/Frooti_Mango_Drink_2_Ltr_page-2.jpg", "cooldrinks/Frooti_Mango_Drink_2_Ltr_page-3.jpg", "cooldrinks/Frooti_Mango_Drink_2_Ltr_page-4.jpg", "cooldrinks/Frooti_Mango_Drink_2_Ltr_page-5.jpg" ],
     "highlights": [ "Brand: Frooti_Mango_Drink_2_Ltr_page", "Category: cooldrinks", "Available Images: 5" ],
     "description": "Frooti_Mango_Drink_2_Ltr_page — Quality product available in cooldrinks category."
@@ -1192,7 +1197,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Kinley_Strong_Soda_Water_750_ml_page",
     "name": "Kinley_Strong_Soda_Water_750_ml_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 45, "wholesaleRate": 37, "normalRate": 43,
     "images": [ "cooldrinks/Kinley_Strong_Soda_Water_750_ml_page-1.jpg", "cooldrinks/Kinley_Strong_Soda_Water_750_ml_page-2.jpg", "cooldrinks/Kinley_Strong_Soda_Water_750_ml_page-3.jpg", "cooldrinks/Kinley_Strong_Soda_Water_750_ml_page-4.jpg" ],
     "highlights": [ "Brand: Kinley_Strong_Soda_Water_750_ml_page", "Category: cooldrinks", "Available Images: 4" ],
     "description": "Kinley_Strong_Soda_Water_750_ml_page — Quality product available in cooldrinks category."
@@ -1203,7 +1208,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Limca_Lemon_N_Lime_Soft_Drink_1_litre_page",
     "name": "Limca_Lemon_N_Lime_Soft_Drink_1_litre_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 60, "wholesaleRate": 49, "normalRate": 57,
     "images": [ "cooldrinks/Limca_Lemon_N_Lime_Soft_Drink_1_litre_page-1.jpg", "cooldrinks/Limca_Lemon_N_Lime_Soft_Drink_1_litre_page-2.jpg", "cooldrinks/Limca_Lemon_N_Lime_Soft_Drink_1_litre_page-3.jpg", "cooldrinks/Limca_Lemon_N_Lime_Soft_Drink_1_litre_page-4.jpg", "cooldrinks/Limca_Lemon_N_Lime_Soft_Drink_1_litre_page-5.jpg", "cooldrinks/Limca_Lemon_N_Lime_Soft_Drink_1_litre_page-6.jpg" ],
     "highlights": [ "Brand: Limca_Lemon_N_Lime_Soft_Drink_1_litre_page", "Category: cooldrinks", "Available Images: 6" ],
     "description": "Limca_Lemon_N_Lime_Soft_Drink_1_litre_page — Quality product available in cooldrinks category."
@@ -1214,7 +1219,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Limca_Lemon_N_Lime_Soft_Drink_250ml_page",
     "name": "Limca_Lemon_N_Lime_Soft_Drink_250ml_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "cooldrinks/Limca_Lemon_N_Lime_Soft_Drink_250ml_page-1.jpg", "cooldrinks/Limca_Lemon_N_Lime_Soft_Drink_250ml_page-2.jpg", "cooldrinks/Limca_Lemon_N_Lime_Soft_Drink_250ml_page-3.jpg", "cooldrinks/Limca_Lemon_N_Lime_Soft_Drink_250ml_page-4.jpg", "cooldrinks/Limca_Lemon_N_Lime_Soft_Drink_250ml_page-5.jpg", "cooldrinks/Limca_Lemon_N_Lime_Soft_Drink_250ml_page-6.jpg" ],
     "highlights": [ "Brand: Limca_Lemon_N_Lime_Soft_Drink_250ml_page", "Category: cooldrinks", "Available Images: 6" ],
     "description": "Limca_Lemon_N_Lime_Soft_Drink_250ml_page — Quality product available in cooldrinks category."
@@ -1225,7 +1230,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Maaza_Mango_Drink1_75_Itr_page",
     "name": "Maaza_Mango_Drink1_75_Itr_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 25, "wholesaleRate": 20, "normalRate": 24,
     "images": [ "cooldrinks/Maaza_Mango_Drink1_75_Itr_page-1.jpg", "cooldrinks/Maaza_Mango_Drink1_75_Itr_page-2.jpg", "cooldrinks/Maaza_Mango_Drink1_75_Itr_page-3.jpg", "cooldrinks/Maaza_Mango_Drink1_75_Itr_page-4.jpg", "cooldrinks/Maaza_Mango_Drink1_75_Itr_page-5.jpg", "cooldrinks/Maaza_Mango_Drink1_75_Itr_page-6.jpg", "cooldrinks/Maaza_Mango_Drink1_75_Itr_page-7.jpg", "cooldrinks/Maaza_Mango_Drink1_75_Itr_page-8.jpg" ],
     "highlights": [ "Brand: Maaza_Mango_Drink1_75_Itr_page", "Category: cooldrinks", "Available Images: 8" ],
     "description": "Maaza_Mango_Drink1_75_Itr_page — Quality product available in cooldrinks category."
@@ -1236,7 +1241,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Maaza_Mango_Drink_150ml_page",
     "name": "Maaza_Mango_Drink_150ml_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "cooldrinks/Maaza_Mango_Drink_150ml_page-1.jpg", "cooldrinks/Maaza_Mango_Drink_150ml_page-2.jpg", "cooldrinks/Maaza_Mango_Drink_150ml_page-3.jpg", "cooldrinks/Maaza_Mango_Drink_150ml_page-4.jpg", "cooldrinks/Maaza_Mango_Drink_150ml_page-5.jpg", "cooldrinks/Maaza_Mango_Drink_150ml_page-6.jpg", "cooldrinks/Maaza_Mango_Drink_150ml_page-7.jpg", "cooldrinks/Maaza_Mango_Drink_150ml_page-8.jpg" ],
     "highlights": [ "Brand: Maaza_Mango_Drink_150ml_page", "Category: cooldrinks", "Available Images: 8" ],
     "description": "Maaza_Mango_Drink_150ml_page — Quality product available in cooldrinks category."
@@ -1247,7 +1252,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Maaza_Mango_Drink_250ml_page",
     "name": "Maaza_Mango_Drink_250ml_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "cooldrinks/Maaza_Mango_Drink_250ml_page-1.jpg", "cooldrinks/Maaza_Mango_Drink_250ml_page-2.jpg", "cooldrinks/Maaza_Mango_Drink_250ml_page-3.jpg", "cooldrinks/Maaza_Mango_Drink_250ml_page-4.jpg", "cooldrinks/Maaza_Mango_Drink_250ml_page-5.jpg", "cooldrinks/Maaza_Mango_Drink_250ml_page-6.jpg" ],
     "highlights": [ "Brand: Maaza_Mango_Drink_250ml_page", "Category: cooldrinks", "Available Images: 6" ],
     "description": "Maaza_Mango_Drink_250ml_page — Quality product available in cooldrinks category."
@@ -1258,7 +1263,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Maaza_Mango_Drink_600_ml_page",
     "name": "Maaza_Mango_Drink_600_ml_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 40, "wholesaleRate": 33, "normalRate": 38,
     "images": [ "cooldrinks/Maaza_Mango_Drink_600_ml_page-1.jpg", "cooldrinks/Maaza_Mango_Drink_600_ml_page-2.jpg", "cooldrinks/Maaza_Mango_Drink_600_ml_page-3.jpg", "cooldrinks/Maaza_Mango_Drink_600_ml_page-4.jpg", "cooldrinks/Maaza_Mango_Drink_600_ml_page-5.jpg", "cooldrinks/Maaza_Mango_Drink_600_ml_page-6.jpg", "cooldrinks/Maaza_Mango_Drink_600_ml_page-7.jpg", "cooldrinks/Maaza_Mango_Drink_600_ml_page-8.jpg" ],
     "highlights": [ "Brand: Maaza_Mango_Drink_600_ml_page", "Category: cooldrinks", "Available Images: 8" ],
     "description": "Maaza_Mango_Drink_600_ml_page — Quality product available in cooldrinks category."
@@ -1269,7 +1274,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Minute_Maid_Pulpy_Orange_250ml_page",
     "name": "Minute_Maid_Pulpy_Orange_250ml_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "cooldrinks/Minute_Maid_Pulpy_Orange_250ml_page-1.jpg", "cooldrinks/Minute_Maid_Pulpy_Orange_250ml_page-2.jpg", "cooldrinks/Minute_Maid_Pulpy_Orange_250ml_page-3.jpg", "cooldrinks/Minute_Maid_Pulpy_Orange_250ml_page-4.jpg" ],
     "highlights": [ "Brand: Minute_Maid_Pulpy_Orange_250ml_page", "Category: cooldrinks", "Available Images: 4" ],
     "description": "Minute_Maid_Pulpy_Orange_250ml_page — Quality product available in cooldrinks category."
@@ -1280,7 +1285,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Monster_Drink_350ml_page",
     "name": "Monster_Drink_350ml_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 110, "wholesaleRate": 90, "normalRate": 104,
     "images": [ "cooldrinks/Monster_Drink_350ml_page-1.jpg", "cooldrinks/Monster_Drink_350ml_page-2.jpg", "cooldrinks/Monster_Drink_350ml_page-3.jpg", "cooldrinks/Monster_Drink_350ml_page-4.jpg", "cooldrinks/Monster_Drink_350ml_page-5.jpg", "cooldrinks/Monster_Drink_350ml_page-6.jpg", "cooldrinks/Monster_Drink_350ml_page-7.jpg" ],
     "highlights": [ "Brand: Monster_Drink_350ml_page", "Category: cooldrinks", "Available Images: 7" ],
     "description": "Monster_Drink_350ml_page — Quality product available in cooldrinks category."
@@ -1291,7 +1296,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Red_Bull_Drink_250_ml_page",
     "name": "Red_Bull_Drink_250_ml_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 25, "wholesaleRate": 20, "normalRate": 24,
     "images": [ "cooldrinks/Red_Bull_Drink_250_ml_page-1.jpg", "cooldrinks/Red_Bull_Drink_250_ml_page-2.jpg", "cooldrinks/Red_Bull_Drink_250_ml_page-3.jpg", "cooldrinks/Red_Bull_Drink_250_ml_page-4.jpg", "cooldrinks/Red_Bull_Drink_250_ml_page-5.jpg", "cooldrinks/Red_Bull_Drink_250_ml_page-6.jpg", "cooldrinks/Red_Bull_Drink_250_ml_page-7.jpg" ],
     "highlights": [ "Brand: Red_Bull_Drink_250_ml_page", "Category: cooldrinks", "Available Images: 7" ],
     "description": "Red_Bull_Drink_250_ml_page — Quality product available in cooldrinks category."
@@ -1302,7 +1307,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Smoodh",
     "name": "Smoodh Chocolate (150 ml)",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 25, "wholesaleRate": 20, "normalRate": 24,
     "images": [ "cooldrinks/Smoodh Chocolate (150 ml)-1.jpg", "cooldrinks/Smoodh Chocolate (150 ml)-2.jpg", "cooldrinks/Smoodh Chocolate (150 ml)-3.jpg", "cooldrinks/Smoodh Chocolate (150 ml)-4.jpg", "cooldrinks/Smoodh Chocolate (150 ml)-5.jpg", "cooldrinks/Smoodh Chocolate (150 ml)-6.jpg" ],
     "highlights": [ "Brand: Smoodh", "Category: cooldrinks", "Available Images: 6" ],
     "description": "Smoodh Chocolate (150 ml) — Quality product available in cooldrinks category."
@@ -1313,7 +1318,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Smoodh",
     "name": "Smoodh Chocolate Flavoured Milk (80 ml)",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 15, "wholesaleRate": 12, "normalRate": 14,
     "images": [ "cooldrinks/Smoodh Chocolate Flavoured Milk (80 ml)-1.jpg", "cooldrinks/Smoodh Chocolate Flavoured Milk (80 ml)-2.jpg" ],
     "highlights": [ "Brand: Smoodh", "Category: cooldrinks", "Available Images: 2" ],
     "description": "Smoodh Chocolate Flavoured Milk (80 ml) — Quality product available in cooldrinks category."
@@ -1324,7 +1329,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Smoodh",
     "name": "Smoodh Chocolate Hazelnut (150 ml)",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 25, "wholesaleRate": 20, "normalRate": 24,
     "images": [ "cooldrinks/Smoodh Chocolate Hazelnut (150 ml)-1.jpg", "cooldrinks/Smoodh Chocolate Hazelnut (150 ml)-2.jpg", "cooldrinks/Smoodh Chocolate Hazelnut (150 ml)-3.jpg", "cooldrinks/Smoodh Chocolate Hazelnut (150 ml)-4.jpg", "cooldrinks/Smoodh Chocolate Hazelnut (150 ml)-5.jpg", "cooldrinks/Smoodh Chocolate Hazelnut (150 ml)-6.jpg" ],
     "highlights": [ "Brand: Smoodh", "Category: cooldrinks", "Available Images: 6" ],
     "description": "Smoodh Chocolate Hazelnut (150 ml) — Quality product available in cooldrinks category."
@@ -1335,7 +1340,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Smoodh",
     "name": "Smoodh Kesar Badam Flavored Milk (150 ml)",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 25, "wholesaleRate": 20, "normalRate": 24,
     "images": [ "cooldrinks/Smoodh Kesar Badam Flavored Milk (150 ml)-1.jpg", "cooldrinks/Smoodh Kesar Badam Flavored Milk (150 ml)-2.jpg", "cooldrinks/Smoodh Kesar Badam Flavored Milk (150 ml)-3.jpg", "cooldrinks/Smoodh Kesar Badam Flavored Milk (150 ml)-4.jpg" ],
     "highlights": [ "Brand: Smoodh", "Category: cooldrinks", "Available Images: 4" ],
     "description": "Smoodh Kesar Badam Flavored Milk (150 ml) — Quality product available in cooldrinks category."
@@ -1346,7 +1351,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Sprite_Lime_Soft_Drink_1litre_page",
     "name": "Sprite_Lime_Soft_Drink_1litre_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 60, "wholesaleRate": 49, "normalRate": 57,
     "images": [ "cooldrinks/Sprite_Lime_Soft_Drink_1litre_page-1.jpg", "cooldrinks/Sprite_Lime_Soft_Drink_1litre_page-2.jpg", "cooldrinks/Sprite_Lime_Soft_Drink_1litre_page-3.jpg", "cooldrinks/Sprite_Lime_Soft_Drink_1litre_page-4.jpg", "cooldrinks/Sprite_Lime_Soft_Drink_1litre_page-5.jpg" ],
     "highlights": [ "Brand: Sprite_Lime_Soft_Drink_1litre_page", "Category: cooldrinks", "Available Images: 5" ],
     "description": "Sprite_Lime_Soft_Drink_1litre_page — Quality product available in cooldrinks category."
@@ -1357,7 +1362,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Sprite_Lime_Soft_Drink_250ml_page",
     "name": "Sprite_Lime_Soft_Drink_250ml_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "cooldrinks/Sprite_Lime_Soft_Drink_250ml_page-1.jpg", "cooldrinks/Sprite_Lime_Soft_Drink_250ml_page-2.jpg", "cooldrinks/Sprite_Lime_Soft_Drink_250ml_page-3.jpg", "cooldrinks/Sprite_Lime_Soft_Drink_250ml_page-4.jpg" ],
     "highlights": [ "Brand: Sprite_Lime_Soft_Drink_250ml_page", "Category: cooldrinks", "Available Images: 4" ],
     "description": "Sprite_Lime_Soft_Drink_250ml_page — Quality product available in cooldrinks category."
@@ -1368,7 +1373,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Sprite_Lime_Soft_Drink_2_25_litre_page",
     "name": "Sprite_Lime_Soft_Drink_2_25_litre_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 95, "wholesaleRate": 78, "normalRate": 90,
     "images": [ "cooldrinks/Sprite_Lime_Soft_Drink_2_25_litre_page-1.jpg", "cooldrinks/Sprite_Lime_Soft_Drink_2_25_litre_page-2.jpg", "cooldrinks/Sprite_Lime_Soft_Drink_2_25_litre_page-3.jpg", "cooldrinks/Sprite_Lime_Soft_Drink_2_25_litre_page-4.jpg", "cooldrinks/Sprite_Lime_Soft_Drink_2_25_litre_page-5.jpg" ],
     "highlights": [ "Brand: Sprite_Lime_Soft_Drink_2_25_litre_page", "Category: cooldrinks", "Available Images: 5" ],
     "description": "Sprite_Lime_Soft_Drink_2_25_litre_page — Quality product available in cooldrinks category."
@@ -1379,7 +1384,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Sprite_Lime_Soft_Drink_750ml_page",
     "name": "Sprite_Lime_Soft_Drink_750ml_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 45, "wholesaleRate": 37, "normalRate": 43,
     "images": [ "cooldrinks/Sprite_Lime_Soft_Drink_750ml_page-1.jpg", "cooldrinks/Sprite_Lime_Soft_Drink_750ml_page-2.jpg", "cooldrinks/Sprite_Lime_Soft_Drink_750ml_page-3.jpg", "cooldrinks/Sprite_Lime_Soft_Drink_750ml_page-4.jpg", "cooldrinks/Sprite_Lime_Soft_Drink_750ml_page-5.jpg", "cooldrinks/Sprite_Lime_Soft_Drink_750ml_page-6.jpg", "cooldrinks/Sprite_Lime_Soft_Drink_750ml_page-7.jpg" ],
     "highlights": [ "Brand: Sprite_Lime_Soft_Drink_750ml_page", "Category: cooldrinks", "Available Images: 7" ],
     "description": "Sprite_Lime_Soft_Drink_750ml_page — Quality product available in cooldrinks category."
@@ -1390,7 +1395,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Sting_Drink_250_ml_page",
     "name": "Sting_Drink_250_ml_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 25, "wholesaleRate": 20, "normalRate": 24,
     "images": [ "cooldrinks/Sting_Drink_250_ml_page-1.jpg", "cooldrinks/Sting_Drink_250_ml_page-2.jpg", "cooldrinks/Sting_Drink_250_ml_page-3.jpg", "cooldrinks/Sting_Drink_250_ml_page-4.jpg", "cooldrinks/Sting_Drink_250_ml_page-5.jpg" ],
     "highlights": [ "Brand: Sting_Drink_250_ml_page", "Category: cooldrinks", "Available Images: 5" ],
     "description": "Sting_Drink_250_ml_page — Quality product available in cooldrinks category."
@@ -1401,7 +1406,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Thums_Up_Cola_Soft_Drink_1litre_page",
     "name": "Thums_Up_Cola_Soft_Drink_1litre_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 60, "wholesaleRate": 49, "normalRate": 57,
     "images": [ "cooldrinks/Thums_Up_Cola_Soft_Drink_1litre_page-1.jpg", "cooldrinks/Thums_Up_Cola_Soft_Drink_1litre_page-2.jpg", "cooldrinks/Thums_Up_Cola_Soft_Drink_1litre_page-3.jpg", "cooldrinks/Thums_Up_Cola_Soft_Drink_1litre_page-4.jpg", "cooldrinks/Thums_Up_Cola_Soft_Drink_1litre_page-5.jpg" ],
     "highlights": [ "Brand: Thums_Up_Cola_Soft_Drink_1litre_page", "Category: cooldrinks", "Available Images: 5" ],
     "description": "Thums_Up_Cola_Soft_Drink_1litre_page — Quality product available in cooldrinks category."
@@ -1412,7 +1417,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Thums_Up_Cola_Soft_Drink_250ml_page",
     "name": "Thums_Up_Cola_Soft_Drink_250ml_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "cooldrinks/Thums_Up_Cola_Soft_Drink_250ml_page-1.jpg", "cooldrinks/Thums_Up_Cola_Soft_Drink_250ml_page-2.jpg", "cooldrinks/Thums_Up_Cola_Soft_Drink_250ml_page-3.jpg", "cooldrinks/Thums_Up_Cola_Soft_Drink_250ml_page-4.jpg", "cooldrinks/Thums_Up_Cola_Soft_Drink_250ml_page-5.jpg", "cooldrinks/Thums_Up_Cola_Soft_Drink_250ml_page-6.jpg", "cooldrinks/Thums_Up_Cola_Soft_Drink_250ml_page-7.jpg" ],
     "highlights": [ "Brand: Thums_Up_Cola_Soft_Drink_250ml_page", "Category: cooldrinks", "Available Images: 7" ],
     "description": "Thums_Up_Cola_Soft_Drink_250ml_page — Quality product available in cooldrinks category."
@@ -1423,7 +1428,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Thums_Up_Cola_Soft_Drink_2_25litre_page",
     "name": "Thums_Up_Cola_Soft_Drink_2_25litre_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 95, "wholesaleRate": 78, "normalRate": 90,
     "images": [ "cooldrinks/Thums_Up_Cola_Soft_Drink_2_25litre_page-1.jpg", "cooldrinks/Thums_Up_Cola_Soft_Drink_2_25litre_page-2.jpg", "cooldrinks/Thums_Up_Cola_Soft_Drink_2_25litre_page-3.jpg", "cooldrinks/Thums_Up_Cola_Soft_Drink_2_25litre_page-4.jpg", "cooldrinks/Thums_Up_Cola_Soft_Drink_2_25litre_page-5.jpg", "cooldrinks/Thums_Up_Cola_Soft_Drink_2_25litre_page-6.jpg" ],
     "highlights": [ "Brand: Thums_Up_Cola_Soft_Drink_2_25litre_page", "Category: cooldrinks", "Available Images: 6" ],
     "description": "Thums_Up_Cola_Soft_Drink_2_25litre_page — Quality product available in cooldrinks category."
@@ -1434,7 +1439,7 @@ const COOLDRINKS_ITEMS = [
     "category": "cooldrinks",
     "brand": "Thums_Up_Cola_Soft_Drink_750ml_page",
     "name": "Thums_Up_Cola_Soft_Drink_750ml_page",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 45, "wholesaleRate": 37, "normalRate": 43,
     "images": [ "cooldrinks/Thums_Up_Cola_Soft_Drink_750ml_page-1.jpg", "cooldrinks/Thums_Up_Cola_Soft_Drink_750ml_page-2.jpg", "cooldrinks/Thums_Up_Cola_Soft_Drink_750ml_page-3.jpg", "cooldrinks/Thums_Up_Cola_Soft_Drink_750ml_page-4.jpg", "cooldrinks/Thums_Up_Cola_Soft_Drink_750ml_page-5.jpg", "cooldrinks/Thums_Up_Cola_Soft_Drink_750ml_page-6.jpg", "cooldrinks/Thums_Up_Cola_Soft_Drink_750ml_page-7.jpg", "cooldrinks/Thums_Up_Cola_Soft_Drink_750ml_page-8.jpg" ],
     "highlights": [ "Brand: Thums_Up_Cola_Soft_Drink_750ml_page", "Category: cooldrinks", "Available Images: 8" ],
     "description": "Thums_Up_Cola_Soft_Drink_750ml_page — Quality product available in cooldrinks category."
@@ -1451,7 +1456,7 @@ const DETERGENT_ITEMS = [
     "category": "detergent",
     "brand": "Ariel",
     "name": "Ariel Perfect Wash Detergent Powder 10 rupees",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 10, "wholesaleRate": 8, "normalRate": 10,
     "images": [ "detergent/Ariel Perfect Wash Detergent Powder 10 rupees-1.jpg" ],
     "highlights": [ "Brand: Ariel", "Category: detergent", "Available Images: 1" ],
     "description": "Ariel Perfect Wash Detergent Powder 10 rupees — Quality product available in detergent category."
@@ -1462,7 +1467,7 @@ const DETERGENT_ITEMS = [
     "category": "detergent",
     "brand": "Ariel",
     "name": "Ariel Perfect Wash Detergent Powder 1kg",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 140, "wholesaleRate": 115, "normalRate": 133,
     "images": [ "detergent/Ariel Perfect Wash Detergent Powder 1kg-01.jpg", "detergent/Ariel Perfect Wash Detergent Powder 1kg-02.jpg", "detergent/Ariel Perfect Wash Detergent Powder 1kg-03.jpg", "detergent/Ariel Perfect Wash Detergent Powder 1kg-04.jpg", "detergent/Ariel Perfect Wash Detergent Powder 1kg-05.jpg", "detergent/Ariel Perfect Wash Detergent Powder 1kg-06.jpg", "detergent/Ariel Perfect Wash Detergent Powder 1kg-07.jpg", "detergent/Ariel Perfect Wash Detergent Powder 1kg-08.jpg", "detergent/Ariel Perfect Wash Detergent Powder 1kg-09.jpg", "detergent/Ariel Perfect Wash Detergent Powder 1kg-10.jpg", "detergent/Ariel Perfect Wash Detergent Powder 1kg-11.jpg" ],
     "highlights": [ "Brand: Ariel", "Category: detergent", "Available Images: 11" ],
     "description": "Ariel Perfect Wash Detergent Powder 1kg — Quality product available in detergent category."
@@ -1473,7 +1478,7 @@ const DETERGENT_ITEMS = [
     "category": "detergent",
     "brand": "Ariel",
     "name": "Ariel Power Gel Top Load Liquid Detergent 900 g",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 220, "wholesaleRate": 180, "normalRate": 209,
     "images": [ "detergent/Ariel Power Gel Top Load Liquid Detergent 900 g-1.jpg", "detergent/Ariel Power Gel Top Load Liquid Detergent 900 g-2.jpg", "detergent/Ariel Power Gel Top Load Liquid Detergent 900 g-3.jpg", "detergent/Ariel Power Gel Top Load Liquid Detergent 900 g-4.jpg", "detergent/Ariel Power Gel Top Load Liquid Detergent 900 g-5.jpg", "detergent/Ariel Power Gel Top Load Liquid Detergent 900 g-6.jpg", "detergent/Ariel Power Gel Top Load Liquid Detergent 900 g-7.jpg", "detergent/Ariel Power Gel Top Load Liquid Detergent 900 g-8.jpg" ],
     "highlights": [ "Brand: Ariel", "Category: detergent", "Available Images: 8" ],
     "description": "Ariel Power Gel Top Load Liquid Detergent 900 g — Quality product available in detergent category."
@@ -1484,7 +1489,7 @@ const DETERGENT_ITEMS = [
     "category": "detergent",
     "brand": "Closeup",
     "name": "Closeup Everfresh+ Gel Toothpaste (Red Hot) 150 g",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 75, "wholesaleRate": 61, "normalRate": 71,
     "images": [ "detergent/Closeup Everfresh+ Gel Toothpaste (Red Hot) 150 g-1.jpg" ],
     "highlights": [ "Brand: Closeup", "Category: detergent", "Available Images: 1" ],
     "description": "Closeup Everfresh+ Gel Toothpaste (Red Hot) 150 g — Quality product available in detergent category."
@@ -1495,7 +1500,7 @@ const DETERGENT_ITEMS = [
     "category": "detergent",
     "brand": "Comfort",
     "name": "Comfort After Wash Fabric Conditioner (Lily Fresh) 210 ml",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 72, "wholesaleRate": 59, "normalRate": 68,
     "images": [ "detergent/Comfort After Wash Fabric Conditioner (Lily Fresh) 210 ml-1.jpg", "detergent/Comfort After Wash Fabric Conditioner (Lily Fresh) 210 ml-2.jpg", "detergent/Comfort After Wash Fabric Conditioner (Lily Fresh) 210 ml-3.jpg", "detergent/Comfort After Wash Fabric Conditioner (Lily Fresh) 210 ml-4.jpg", "detergent/Comfort After Wash Fabric Conditioner (Lily Fresh) 210 ml-5.jpg", "detergent/Comfort After Wash Fabric Conditioner (Lily Fresh) 210 ml-6.jpg", "detergent/Comfort After Wash Fabric Conditioner (Lily Fresh) 210 ml-7.jpg" ],
     "highlights": [ "Brand: Comfort", "Category: detergent", "Available Images: 7" ],
     "description": "Comfort After Wash Fabric Conditioner (Lily Fresh) 210 ml — Quality product available in detergent category."
@@ -1506,7 +1511,7 @@ const DETERGENT_ITEMS = [
     "category": "detergent",
     "brand": "Comfort",
     "name": "Comfort After Wash Fabric Conditioner - Morning Fresh 210 ml",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 72, "wholesaleRate": 59, "normalRate": 68,
     "images": [ "detergent/Comfort After Wash Fabric Conditioner - Morning Fresh 210 ml-1.jpg", "detergent/Comfort After Wash Fabric Conditioner - Morning Fresh 210 ml-2.jpg", "detergent/Comfort After Wash Fabric Conditioner - Morning Fresh 210 ml-3.jpg", "detergent/Comfort After Wash Fabric Conditioner - Morning Fresh 210 ml-4.jpg", "detergent/Comfort After Wash Fabric Conditioner - Morning Fresh 210 ml-5.jpg", "detergent/Comfort After Wash Fabric Conditioner - Morning Fresh 210 ml-6.jpg", "detergent/Comfort After Wash Fabric Conditioner - Morning Fresh 210 ml-7.jpg", "detergent/Comfort After Wash Fabric Conditioner - Morning Fresh 210 ml-8.jpg" ],
     "highlights": [ "Brand: Comfort", "Category: detergent", "Available Images: 8" ],
     "description": "Comfort After Wash Fabric Conditioner - Morning Fresh 210 ml — Quality product available in detergent category."
@@ -1517,7 +1522,7 @@ const DETERGENT_ITEMS = [
     "category": "detergent",
     "brand": "Comfort",
     "name": "Comfort After Wash Fabric Conditioner - Morning Fresh 430 ml",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 135, "wholesaleRate": 111, "normalRate": 128,
     "images": [ "detergent/Comfort After Wash Fabric Conditioner - Morning Fresh 430 ml-1.jpg", "detergent/Comfort After Wash Fabric Conditioner - Morning Fresh 430 ml-2.jpg", "detergent/Comfort After Wash Fabric Conditioner - Morning Fresh 430 ml-3.jpg", "detergent/Comfort After Wash Fabric Conditioner - Morning Fresh 430 ml-4.jpg", "detergent/Comfort After Wash Fabric Conditioner - Morning Fresh 430 ml-5.jpg", "detergent/Comfort After Wash Fabric Conditioner - Morning Fresh 430 ml-6.jpg", "detergent/Comfort After Wash Fabric Conditioner - Morning Fresh 430 ml-7.jpg", "detergent/Comfort After Wash Fabric Conditioner - Morning Fresh 430 ml-8.jpg" ],
     "highlights": [ "Brand: Comfort", "Category: detergent", "Available Images: 8" ],
     "description": "Comfort After Wash Fabric Conditioner - Morning Fresh 430 ml — Quality product available in detergent category."
@@ -1528,7 +1533,7 @@ const DETERGENT_ITEMS = [
     "category": "detergent",
     "brand": "Godrej",
     "name": "Godrej Fab Top Load Liquid Detergent Refill Pouch 800g",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 180, "wholesaleRate": 148, "normalRate": 171,
     "images": [ "detergent/Godrej Fab Top Load Liquid Detergent Refill Pouch 800g-1.jpg", "detergent/Godrej Fab Top Load Liquid Detergent Refill Pouch 800g-2.jpg", "detergent/Godrej Fab Top Load Liquid Detergent Refill Pouch 800g-3.jpg", "detergent/Godrej Fab Top Load Liquid Detergent Refill Pouch 800g-4.jpg", "detergent/Godrej Fab Top Load Liquid Detergent Refill Pouch 800g-5.jpg", "detergent/Godrej Fab Top Load Liquid Detergent Refill Pouch 800g-6.jpg", "detergent/Godrej Fab Top Load Liquid Detergent Refill Pouch 800g-7.jpg" ],
     "highlights": [ "Brand: Godrej", "Category: detergent", "Available Images: 7" ],
     "description": "Godrej Fab Top Load Liquid Detergent Refill Pouch 800g — Quality product available in detergent category."
@@ -1539,7 +1544,7 @@ const DETERGENT_ITEMS = [
     "category": "detergent",
     "brand": "Rin",
     "name": "Rin Matic Top Load Liquid Detergent 850 g",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 210, "wholesaleRate": 172, "normalRate": 200,
     "images": [ "detergent/Rin Matic Top Load Liquid Detergent 850 g-1.jpg", "detergent/Rin Matic Top Load Liquid Detergent 850 g-2.jpg", "detergent/Rin Matic Top Load Liquid Detergent 850 g-3.jpg", "detergent/Rin Matic Top Load Liquid Detergent 850 g-4.jpg", "detergent/Rin Matic Top Load Liquid Detergent 850 g-5.jpg", "detergent/Rin Matic Top Load Liquid Detergent 850 g-6.jpg", "detergent/Rin Matic Top Load Liquid Detergent 850 g-7.jpg", "detergent/Rin Matic Top Load Liquid Detergent 850 g-8.jpg", "detergent/Rin Matic Top Load Liquid Detergent 850 g-9.jpg" ],
     "highlights": [ "Brand: Rin", "Category: detergent", "Available Images: 9" ],
     "description": "Rin Matic Top Load Liquid Detergent 850 g — Quality product available in detergent category."
@@ -1550,7 +1555,7 @@ const DETERGENT_ITEMS = [
     "category": "detergent",
     "brand": "Surf",
     "name": "Surf Excel Easy Wash Detergent Powder 1kg",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 140, "wholesaleRate": 115, "normalRate": 133,
     "images": [ "detergent/Surf Excel Easy Wash Detergent Powder 1kg-1.jpg", "detergent/Surf Excel Easy Wash Detergent Powder 1kg-2.jpg", "detergent/Surf Excel Easy Wash Detergent Powder 1kg-3.jpg", "detergent/Surf Excel Easy Wash Detergent Powder 1kg-4.jpg", "detergent/Surf Excel Easy Wash Detergent Powder 1kg-5.jpg", "detergent/Surf Excel Easy Wash Detergent Powder 1kg-6.jpg" ],
     "highlights": [ "Brand: Surf", "Category: detergent", "Available Images: 6" ],
     "description": "Surf Excel Easy Wash Detergent Powder 1kg — Quality product available in detergent category."
@@ -1561,7 +1566,7 @@ const DETERGENT_ITEMS = [
     "category": "detergent",
     "brand": "Surf",
     "name": "Surf Excel Quick Wash Detergent Powder  1kg",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 140, "wholesaleRate": 115, "normalRate": 133,
     "images": [ "detergent/Surf Excel Quick Wash Detergent Powder  1kg-1.jpg", "detergent/Surf Excel Quick Wash Detergent Powder  1kg-2.jpg", "detergent/Surf Excel Quick Wash Detergent Powder  1kg-3.jpg", "detergent/Surf Excel Quick Wash Detergent Powder  1kg-4.jpg", "detergent/Surf Excel Quick Wash Detergent Powder  1kg-5.jpg", "detergent/Surf Excel Quick Wash Detergent Powder  1kg-6.jpg" ],
     "highlights": [ "Brand: Surf", "Category: detergent", "Available Images: 6" ],
     "description": "Surf Excel Quick Wash Detergent Powder  1kg — Quality product available in detergent category."
@@ -1572,7 +1577,7 @@ const DETERGENT_ITEMS = [
     "category": "detergent",
     "brand": "Surf",
     "name": "Surf Excel Quick Wash Detergent Powder 10 rupees",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 10, "wholesaleRate": 8, "normalRate": 10,
     "images": [ "detergent/Surf Excel Quick Wash Detergent Powder 10 rupees-1.jpg" ],
     "highlights": [ "Brand: Surf", "Category: detergent", "Available Images: 1" ],
     "description": "Surf Excel Quick Wash Detergent Powder 10 rupees — Quality product available in detergent category."
@@ -1583,7 +1588,7 @@ const DETERGENT_ITEMS = [
     "category": "detergent",
     "brand": "Surf",
     "name": "Surf Excel Quick Wash Detergent Powder 500 g",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 75, "wholesaleRate": 61, "normalRate": 71,
     "images": [ "detergent/Surf Excel Quick Wash Detergent Powder 500 g-1.jpg", "detergent/Surf Excel Quick Wash Detergent Powder 500 g-2.jpg", "detergent/Surf Excel Quick Wash Detergent Powder 500 g-3.jpg", "detergent/Surf Excel Quick Wash Detergent Powder 500 g-4.jpg", "detergent/Surf Excel Quick Wash Detergent Powder 500 g-5.jpg", "detergent/Surf Excel Quick Wash Detergent Powder 500 g-6.jpg", "detergent/Surf Excel Quick Wash Detergent Powder 500 g-7.jpg" ],
     "highlights": [ "Brand: Surf", "Category: detergent", "Available Images: 7" ],
     "description": "Surf Excel Quick Wash Detergent Powder 500 g — Quality product available in detergent category."
@@ -1594,7 +1599,7 @@ const DETERGENT_ITEMS = [
     "category": "detergent",
     "brand": "Surf",
     "name": "Surf Excel Stain Eraser Detergent Bar 145 g",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 45, "wholesaleRate": 37, "normalRate": 43,
     "images": [ "detergent/Surf Excel Stain Eraser Detergent Bar 145 g-1.jpg", "detergent/Surf Excel Stain Eraser Detergent Bar 145 g-2.jpg", "detergent/Surf Excel Stain Eraser Detergent Bar 145 g-3.jpg", "detergent/Surf Excel Stain Eraser Detergent Bar 145 g-4.jpg", "detergent/Surf Excel Stain Eraser Detergent Bar 145 g-5.jpg", "detergent/Surf Excel Stain Eraser Detergent Bar 145 g-6.jpg", "detergent/Surf Excel Stain Eraser Detergent Bar 145 g-7.jpg", "detergent/Surf Excel Stain Eraser Detergent Bar 145 g-8.jpg", "detergent/Surf Excel Stain Eraser Detergent Bar 145 g-9.jpg" ],
     "highlights": [ "Brand: Surf", "Category: detergent", "Available Images: 9" ],
     "description": "Surf Excel Stain Eraser Detergent Bar 145 g — Quality product available in detergent category."
@@ -1605,7 +1610,7 @@ const DETERGENT_ITEMS = [
     "category": "detergent",
     "brand": "Surf",
     "name": "Surf Excel Stain Eraser Detergent Bar 84 g",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 25, "wholesaleRate": 20, "normalRate": 24,
     "images": [ "detergent/Surf Excel Stain Eraser Detergent Bar 84 g-1.jpg", "detergent/Surf Excel Stain Eraser Detergent Bar 84 g-2.jpg", "detergent/Surf Excel Stain Eraser Detergent Bar 84 g-3.jpg", "detergent/Surf Excel Stain Eraser Detergent Bar 84 g-4.jpg", "detergent/Surf Excel Stain Eraser Detergent Bar 84 g-5.jpg", "detergent/Surf Excel Stain Eraser Detergent Bar 84 g-6.jpg", "detergent/Surf Excel Stain Eraser Detergent Bar 84 g-7.jpg" ],
     "highlights": [ "Brand: Surf", "Category: detergent", "Available Images: 7" ],
     "description": "Surf Excel Stain Eraser Detergent Bar 84 g — Quality product available in detergent category."
@@ -1616,7 +1621,7 @@ const DETERGENT_ITEMS = [
     "category": "detergent",
     "brand": "Surf",
     "name": "Surf Excel Top Load Liquid Detergent 1 Itr",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 140, "wholesaleRate": 115, "normalRate": 133,
     "images": [ "detergent/Surf Excel Top Load Liquid Detergent 1 Itr-1.jpg", "detergent/Surf Excel Top Load Liquid Detergent 1 Itr-2.jpg", "detergent/Surf Excel Top Load Liquid Detergent 1 Itr-3.jpg", "detergent/Surf Excel Top Load Liquid Detergent 1 Itr-4.jpg", "detergent/Surf Excel Top Load Liquid Detergent 1 Itr-5.jpg", "detergent/Surf Excel Top Load Liquid Detergent 1 Itr-6.jpg", "detergent/Surf Excel Top Load Liquid Detergent 1 Itr-7.jpg", "detergent/Surf Excel Top Load Liquid Detergent 1 Itr-8.jpg" ],
     "highlights": [ "Brand: Surf", "Category: detergent", "Available Images: 8" ],
     "description": "Surf Excel Top Load Liquid Detergent 1 Itr — Quality product available in detergent category."
@@ -1627,7 +1632,7 @@ const DETERGENT_ITEMS = [
     "category": "detergent",
     "brand": "Surf",
     "name": "Surf Excel Top Load Liquid Detergent 900g",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 220, "wholesaleRate": 180, "normalRate": 209,
     "images": [ "detergent/Surf Excel Top Load Liquid Detergent 900g-1.jpg", "detergent/Surf Excel Top Load Liquid Detergent 900g-2.jpg", "detergent/Surf Excel Top Load Liquid Detergent 900g-3.jpg", "detergent/Surf Excel Top Load Liquid Detergent 900g-4.jpg", "detergent/Surf Excel Top Load Liquid Detergent 900g-5.jpg", "detergent/Surf Excel Top Load Liquid Detergent 900g-6.jpg", "detergent/Surf Excel Top Load Liquid Detergent 900g-7.jpg" ],
     "highlights": [ "Brand: Surf", "Category: detergent", "Available Images: 7" ],
     "description": "Surf Excel Top Load Liquid Detergent 900g — Quality product available in detergent category."
@@ -1638,7 +1643,7 @@ const DETERGENT_ITEMS = [
     "category": "detergent",
     "brand": "tide",
     "name": "tide Deep Clean Jasmine & Rose Fragrance Detergent Powder 480 g",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 70, "wholesaleRate": 57, "normalRate": 66,
     "images": [ "detergent/tide Deep Clean Jasmine & Rose Fragrance Detergent Powder 480 g-1.jpg", "detergent/tide Deep Clean Jasmine & Rose Fragrance Detergent Powder 480 g-2.jpg", "detergent/tide Deep Clean Jasmine & Rose Fragrance Detergent Powder 480 g-3.jpg", "detergent/tide Deep Clean Jasmine & Rose Fragrance Detergent Powder 480 g-4.jpg", "detergent/tide Deep Clean Jasmine & Rose Fragrance Detergent Powder 480 g-5.jpg", "detergent/tide Deep Clean Jasmine & Rose Fragrance Detergent Powder 480 g-6.jpg" ],
     "highlights": [ "Brand: tide", "Category: detergent", "Available Images: 6" ],
     "description": "tide Deep Clean Jasmine & Rose Fragrance Detergent Powder 480 g — Quality product available in detergent category."
@@ -1649,7 +1654,7 @@ const DETERGENT_ITEMS = [
     "category": "detergent",
     "brand": "Tide",
     "name": "Tide Deep Clean Washing Detergent Powder Jasmine & Rose 3kg",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 390, "wholesaleRate": 320, "normalRate": 370,
     "images": [ "detergent/Tide Deep Clean Washing Detergent Powder Jasmine & Rose 3kg-1.jpg", "detergent/Tide Deep Clean Washing Detergent Powder Jasmine & Rose 3kg-2.jpg", "detergent/Tide Deep Clean Washing Detergent Powder Jasmine & Rose 3kg-3.jpg", "detergent/Tide Deep Clean Washing Detergent Powder Jasmine & Rose 3kg-4.jpg", "detergent/Tide Deep Clean Washing Detergent Powder Jasmine & Rose 3kg-5.jpg", "detergent/Tide Deep Clean Washing Detergent Powder Jasmine & Rose 3kg-6.jpg", "detergent/Tide Deep Clean Washing Detergent Powder Jasmine & Rose 3kg-7.jpg" ],
     "highlights": [ "Brand: Tide", "Category: detergent", "Available Images: 7" ],
     "description": "Tide Deep Clean Washing Detergent Powder Jasmine & Rose 3kg — Quality product available in detergent category."
@@ -1660,7 +1665,7 @@ const DETERGENT_ITEMS = [
     "category": "detergent",
     "brand": "Tide",
     "name": "Tide Deep Clean Washing Detergent Powder Jasmine & Rose 970g",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 135, "wholesaleRate": 111, "normalRate": 128,
     "images": [ "detergent/Tide Deep Clean Washing Detergent Powder Jasmine & Rose 970g-1.jpg", "detergent/Tide Deep Clean Washing Detergent Powder Jasmine & Rose 970g-2.jpg", "detergent/Tide Deep Clean Washing Detergent Powder Jasmine & Rose 970g-3.jpg", "detergent/Tide Deep Clean Washing Detergent Powder Jasmine & Rose 970g-4.jpg", "detergent/Tide Deep Clean Washing Detergent Powder Jasmine & Rose 970g-5.jpg", "detergent/Tide Deep Clean Washing Detergent Powder Jasmine & Rose 970g-6.jpg", "detergent/Tide Deep Clean Washing Detergent Powder Jasmine & Rose 970g-7.jpg" ],
     "highlights": [ "Brand: Tide", "Category: detergent", "Available Images: 7" ],
     "description": "Tide Deep Clean Washing Detergent Powder Jasmine & Rose 970g — Quality product available in detergent category."
@@ -1671,7 +1676,7 @@ const DETERGENT_ITEMS = [
     "category": "detergent",
     "brand": "Tide",
     "name": "Tide Matic Liquid Detergent Front Load 850ml",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 210, "wholesaleRate": 172, "normalRate": 200,
     "images": [ "detergent/Tide Matic Liquid Detergent Front Load 850ml-1.jpg", "detergent/Tide Matic Liquid Detergent Front Load 850ml-2.jpg", "detergent/Tide Matic Liquid Detergent Front Load 850ml-3.jpg", "detergent/Tide Matic Liquid Detergent Front Load 850ml-4.jpg", "detergent/Tide Matic Liquid Detergent Front Load 850ml-5.jpg" ],
     "highlights": [ "Brand: Tide", "Category: detergent", "Available Images: 5" ],
     "description": "Tide Matic Liquid Detergent Front Load 850ml — Quality product available in detergent category."
@@ -1682,7 +1687,7 @@ const DETERGENT_ITEMS = [
     "category": "detergent",
     "brand": "Wheel",
     "name": "Wheel Active 2 in 1 Detergent Powder 1 kg",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 100, "wholesaleRate": 82, "normalRate": 95,
     "images": [ "detergent/Wheel Active 2 in 1 Detergent Powder 1 kg-2.jpg", "detergent/Wheel Active 2 in 1 Detergent Powder 1 kg-3.jpg", "detergent/Wheel Active 2 in 1 Detergent Powder 1 kg-4.jpg", "detergent/Wheel Active 2 in 1 Detergent Powder 1 kg-5.jpg", "detergent/Wheel Active 2 in 1 Detergent Powder 1 kg-6.jpg", "detergent/Wheel Active 2 in 1 Detergent Powder 1 kg-7.jpg" ],
     "highlights": [ "Brand: Wheel", "Category: detergent", "Available Images: 6" ],
     "description": "Wheel Active 2 in 1 Detergent Powder 1 kg — Quality product available in detergent category."
@@ -1699,7 +1704,7 @@ const FACECREAM_ITEMS = [
     "category": "facecream",
     "brand": "Glow",
     "name": "Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (15 g)",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 45, "wholesaleRate": 37, "normalRate": 43,
     "images": [ "facecream/Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (15 g)-1.jpg", "facecream/Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (15 g)-2.jpg", "facecream/Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (15 g)-3.jpg", "facecream/Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (15 g)-4.jpg", "facecream/Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (15 g)-5.jpg", "facecream/Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (15 g)-6.jpg" ],
     "highlights": [ "Brand: Glow", "Category: facecream", "Available Images: 6" ],
     "description": "Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (15 g) — Quality product available in facecream category."
@@ -1710,7 +1715,7 @@ const FACECREAM_ITEMS = [
     "category": "facecream",
     "brand": "Glow",
     "name": "Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (9 g)",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 20, "wholesaleRate": 16, "normalRate": 19,
     "images": [ "facecream/Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (9 g)-1.jpg", "facecream/Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (9 g)-2.jpg", "facecream/Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (9 g)-3.jpg", "facecream/Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (9 g)-4.jpg" ],
     "highlights": [ "Brand: Glow", "Category: facecream", "Available Images: 4" ],
     "description": "Glow & Lovely (Fair & Lovely) Advanced Multi Vitamin Face Cream (9 g) — Quality product available in facecream category."
@@ -1721,7 +1726,7 @@ const FACECREAM_ITEMS = [
     "category": "facecream",
     "brand": "Glow",
     "name": "Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 240, "wholesaleRate": 197, "normalRate": 228,
     "images": [ "facecream/Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-01.jpg", "facecream/Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-02.jpg", "facecream/Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-03.jpg", "facecream/Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-04.jpg", "facecream/Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-05.jpg", "facecream/Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-06.jpg", "facecream/Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-07.jpg", "facecream/Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-08.jpg", "facecream/Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-09.jpg", "facecream/Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-10.jpg", "facecream/Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-11.jpg", "facecream/Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g-12.jpg" ],
     "highlights": [ "Brand: Glow", "Category: facecream", "Available Images: 12" ],
     "description": "Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 110g — Quality product available in facecream category."
@@ -1732,7 +1737,7 @@ const FACECREAM_ITEMS = [
     "category": "facecream",
     "brand": "Glow",
     "name": "Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 130, "wholesaleRate": 107, "normalRate": 124,
     "images": [ "facecream/Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g-01.jpg", "facecream/Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g-02.jpg", "facecream/Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g-03.jpg", "facecream/Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g-04.jpg", "facecream/Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g-05.jpg", "facecream/Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g-06.jpg", "facecream/Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g-07.jpg", "facecream/Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g-09.jpg", "facecream/Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g-10.jpg", "facecream/Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g-11.jpg" ],
     "highlights": [ "Brand: Glow", "Category: facecream", "Available Images: 10" ],
     "description": "Glow & Lovely Advanced Multi Vitamin Skin Treatment Cream 50g — Quality product available in facecream category."
@@ -1743,7 +1748,7 @@ const FACECREAM_ITEMS = [
     "category": "facecream",
     "brand": "glow",
     "name": "glow and lovely Renew Bright Multivitamin Serum in Cream (25 g)",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 80, "wholesaleRate": 66, "normalRate": 76,
     "images": [ "facecream/glow and lovely Renew Bright Multivitamin Serum in Cream (25 g)-1.jpg", "facecream/glow and lovely Renew Bright Multivitamin Serum in Cream (25 g)-2.jpg", "facecream/glow and lovely Renew Bright Multivitamin Serum in Cream (25 g)-3.jpg", "facecream/glow and lovely Renew Bright Multivitamin Serum in Cream (25 g)-4.jpg", "facecream/glow and lovely Renew Bright Multivitamin Serum in Cream (25 g)-5.jpg", "facecream/glow and lovely Renew Bright Multivitamin Serum in Cream (25 g)-6.jpg", "facecream/glow and lovely Renew Bright Multivitamin Serum in Cream (25 g)-7.jpg", "facecream/glow and lovely Renew Bright Multivitamin Serum in Cream (25 g)-8.jpg", "facecream/glow and lovely Renew Bright Multivitamin Serum in Cream (25 g)-9.jpg" ],
     "highlights": [ "Brand: glow", "Category: facecream", "Available Images: 9" ],
     "description": "glow and lovely Renew Bright Multivitamin Serum in Cream (25 g) — Quality product available in facecream category."
@@ -1754,7 +1759,7 @@ const FACECREAM_ITEMS = [
     "category": "facecream",
     "brand": "Pond's",
     "name": "Pond's Bright Beauty Light Creme Body Lotion 90ml",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 150, "wholesaleRate": 123, "normalRate": 142,
     "images": [ "facecream/Pond's Bright Beauty Light Creme Body Lotion 90ml-1.jpg", "facecream/Pond's Bright Beauty Light Creme Body Lotion 90ml-2.jpg", "facecream/Pond's Bright Beauty Light Creme Body Lotion 90ml-3.jpg" ],
     "highlights": [ "Brand: Pond's", "Category: facecream", "Available Images: 3" ],
     "description": "Pond's Bright Beauty Light Creme Body Lotion 90ml — Quality product available in facecream category."
@@ -1765,7 +1770,7 @@ const FACECREAM_ITEMS = [
     "category": "facecream",
     "brand": "Pond's",
     "name": "Pond's Bright Beauty Spot-Less Glow Face Wash 50 g",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 130, "wholesaleRate": 107, "normalRate": 124,
     "images": [ "facecream/Pond's Bright Beauty Spot-Less Glow Face Wash 50 g-1.jpg", "facecream/Pond's Bright Beauty Spot-Less Glow Face Wash 50 g-2.jpg", "facecream/Pond's Bright Beauty Spot-Less Glow Face Wash 50 g-3.jpg", "facecream/Pond's Bright Beauty Spot-Less Glow Face Wash 50 g-4.jpg", "facecream/Pond's Bright Beauty Spot-Less Glow Face Wash 50 g-5.jpg", "facecream/Pond's Bright Beauty Spot-Less Glow Face Wash 50 g-6.jpg", "facecream/Pond's Bright Beauty Spot-Less Glow Face Wash 50 g-7.jpg" ],
     "highlights": [ "Brand: Pond's", "Category: facecream", "Available Images: 7" ],
     "description": "Pond's Bright Beauty Spot-Less Glow Face Wash 50 g — Quality product available in facecream category."
@@ -1776,7 +1781,7 @@ const FACECREAM_ITEMS = [
     "category": "facecream",
     "brand": "POND's",
     "name": "POND's Bright Beauty with SPF 15 PA++ (35 g)",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 95, "wholesaleRate": 78, "normalRate": 90,
     "images": [ "facecream/POND's Bright Beauty with SPF 15 PA++ (35 g)-1.jpg", "facecream/POND's Bright Beauty with SPF 15 PA++ (35 g)-2.jpg", "facecream/POND's Bright Beauty with SPF 15 PA++ (35 g)-3.jpg", "facecream/POND's Bright Beauty with SPF 15 PA++ (35 g)-4.jpg", "facecream/POND's Bright Beauty with SPF 15 PA++ (35 g)-5.jpg", "facecream/POND's Bright Beauty with SPF 15 PA++ (35 g)-6.jpg", "facecream/POND's Bright Beauty with SPF 15 PA++ (35 g)-7.jpg", "facecream/POND's Bright Beauty with SPF 15 PA++ (35 g)-8.jpg" ],
     "highlights": [ "Brand: POND's", "Category: facecream", "Available Images: 8" ],
     "description": "POND's Bright Beauty with SPF 15 PA++ (35 g) — Quality product available in facecream category."
@@ -1787,7 +1792,7 @@ const FACECREAM_ITEMS = [
     "category": "facecream",
     "brand": "POND's",
     "name": "POND's Bright Beauty with SPF 15 PA++ (50 g)",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 120, "wholesaleRate": 98, "normalRate": 114,
     "images": [ "facecream/POND's Bright Beauty with SPF 15 PA++ (50 g)-1.jpg", "facecream/POND's Bright Beauty with SPF 15 PA++ (50 g)-2.jpg", "facecream/POND's Bright Beauty with SPF 15 PA++ (50 g)-3.jpg", "facecream/POND's Bright Beauty with SPF 15 PA++ (50 g)-4.jpg", "facecream/POND's Bright Beauty with SPF 15 PA++ (50 g)-5.jpg", "facecream/POND's Bright Beauty with SPF 15 PA++ (50 g)-6.jpg", "facecream/POND's Bright Beauty with SPF 15 PA++ (50 g)-7.jpg", "facecream/POND's Bright Beauty with SPF 15 PA++ (50 g)-8.jpg" ],
     "highlights": [ "Brand: POND's", "Category: facecream", "Available Images: 8" ],
     "description": "POND's Bright Beauty with SPF 15 PA++ (50 g) — Quality product available in facecream category."
@@ -1798,7 +1803,7 @@ const FACECREAM_ITEMS = [
     "category": "facecream",
     "brand": "Pond's",
     "name": "Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 220, "wholesaleRate": 180, "normalRate": 209,
     "images": [ "facecream/Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g-01.jpg", "facecream/Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g-02.jpg", "facecream/Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g-03.jpg", "facecream/Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g-04.jpg", "facecream/Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g-05.jpg", "facecream/Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g-06.jpg", "facecream/Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g-07.jpg", "facecream/Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g-08.jpg", "facecream/Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g-09.jpg", "facecream/Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g-10.jpg" ],
     "highlights": [ "Brand: Pond's", "Category: facecream", "Available Images: 10" ],
     "description": "Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 100 g — Quality product available in facecream category."
@@ -1809,7 +1814,7 @@ const FACECREAM_ITEMS = [
     "category": "facecream",
     "brand": "Pond's",
     "name": "Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 50g",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 120, "wholesaleRate": 98, "normalRate": 114,
     "images": [ "facecream/Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 50g-1.jpg", "facecream/Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 50g-2.jpg", "facecream/Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 50g-3.jpg", "facecream/Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 50g-4.jpg", "facecream/Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 50g-5.jpg", "facecream/Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 50g-6.jpg" ],
     "highlights": [ "Brand: Pond's", "Category: facecream", "Available Images: 6" ],
     "description": "Pond's Pure Detox Anti-Pollution Purity With Activated Charcoal Face Wash 50g — Quality product available in facecream category."
@@ -1820,7 +1825,7 @@ const FACECREAM_ITEMS = [
     "category": "facecream",
     "brand": "Smart",
     "name": "Smart and Handsome Men Bright ChargeFace Cream 60 g",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 160, "wholesaleRate": 131, "normalRate": 152,
     "images": [ "facecream/Smart and Handsome Men Bright ChargeFace Cream 60 g-01.jpg", "facecream/Smart and Handsome Men Bright ChargeFace Cream 60 g-02.jpg", "facecream/Smart and Handsome Men Bright ChargeFace Cream 60 g-03.jpg", "facecream/Smart and Handsome Men Bright ChargeFace Cream 60 g-04.jpg", "facecream/Smart and Handsome Men Bright ChargeFace Cream 60 g-05.jpg", "facecream/Smart and Handsome Men Bright ChargeFace Cream 60 g-06.jpg", "facecream/Smart and Handsome Men Bright ChargeFace Cream 60 g-07.jpg", "facecream/Smart and Handsome Men Bright ChargeFace Cream 60 g-08.jpg", "facecream/Smart and Handsome Men Bright ChargeFace Cream 60 g-09.jpg", "facecream/Smart and Handsome Men Bright ChargeFace Cream 60 g-10.jpg", "facecream/Smart and Handsome Men Bright ChargeFace Cream 60 g-11.jpg" ],
     "highlights": [ "Brand: Smart", "Category: facecream", "Available Images: 11" ],
     "description": "Smart and Handsome Men Bright ChargeFace Cream 60 g — Quality product available in facecream category."
@@ -1831,7 +1836,7 @@ const FACECREAM_ITEMS = [
     "category": "facecream",
     "brand": "White",
     "name": "White Tone Soft & Smooth Skin TreatmentCream 50 g",
-    "stock": 0, "mrp": 0, "wholesaleRate": 0, "normalRate": 0,
+    "stock": 10, "mrp": 120, "wholesaleRate": 98, "normalRate": 114,
     "images": [ "facecream/White Tone Soft & Smooth Skin TreatmentCream 50 g-1.jpg", "facecream/White Tone Soft & Smooth Skin TreatmentCream 50 g-2.jpg", "facecream/White Tone Soft & Smooth Skin TreatmentCream 50 g-3.jpg", "facecream/White Tone Soft & Smooth Skin TreatmentCream 50 g-4.jpg", "facecream/White Tone Soft & Smooth Skin TreatmentCream 50 g-5.jpg" ],
     "highlights": [ "Brand: White", "Category: facecream", "Available Images: 5" ],
     "description": "White Tone Soft & Smooth Skin TreatmentCream 50 g — Quality product available in facecream category."
