@@ -1,440 +1,281 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="te">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>J-Mart | Fresh Needs, Happy Homes</title>
-<style>
-:root{
-  --green:#4A148C;
-  --dark:#311B92;
-  --accent:#FFC107;
-  --coral:#FF5252;
-  --border:#e5e0f0;
-  --text:#1e1b24;
-  --jm-safe:max(env(safe-area-inset-top,0px),42px)
-}
-@media (hover:hover) and (pointer:fine){:root{--jm-safe:env(safe-area-inset-top,0px)}}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#f6f4fb;padding-bottom:136px}
-button,input,select{font:inherit}button{cursor:pointer}
-.jm-cover{position:fixed;top:0;left:0;right:0;height:var(--jm-safe);background:var(--green);z-index:30}
-.jm-band{padding:calc(var(--jm-safe) + 8px) 12px 8px;background:linear-gradient(90deg,var(--green),#6A1B9A,var(--dark));color:#fff;font-size:11px;letter-spacing:2px;text-align:center;font-weight:bold}
-header{position:sticky;top:var(--jm-safe);z-index:20;background:#fff;border-bottom:1px solid var(--border);padding:8px 10px}
-.jm-top{display:flex;gap:8px;align-items:center}
-.search-wrap{flex:1;position:relative}
-.search-wrap input{width:100%;height:42px;padding:0 40px 0 14px;border:1.5px solid var(--green);background:#fff;border-radius:12px;font-size:14px;outline:none}
-.search-icon{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
-.jm-lang{border:0;border-radius:12px;height:42px;padding:0 12px;font-weight:bold;font-size:13px;background:var(--accent);color:#111;white-space:nowrap}
-.jm-ticker{overflow:hidden;background:#1e1035;color:var(--accent);font:bold 12px/28px Arial,sans-serif;white-space:nowrap}
-.jm-ticker-in{display:inline-block;animation:jmMarq 24s linear infinite}
-.jm-ticker-in span{display:inline-block;min-width:100vw;padding-right:60px}
-@keyframes jmMarq{to{transform:translateX(-50%)}}
-
-.jm-first-order-banner{margin:10px;border-radius:14px;padding:14px;background:linear-gradient(120deg,#311B92,#6A1B9A);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(49,27,146,.22)}
-.jm-fo-badge{display:inline-block;background:var(--accent);color:#111;font-size:10px;font-weight:bold;padding:3px 9px;border-radius:999px;margin-bottom:5px}
-.jm-first-order-banner h2{font-size:16px;line-height:1.25}
-.jm-first-order-banner p{font-size:12px;opacity:.92;margin-top:3px}
-.jm-fo-tag{background:var(--coral);color:#fff;font-weight:bold;font-size:14px;line-height:1.15;padding:10px 12px;border-radius:12px;text-align:center;white-space:nowrap}
-
-.amz-cat-strip{display:flex;gap:12px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid #eee;scrollbar-width:none}
-.amz-cat-strip::-webkit-scrollbar,.amz-hscroll::-webkit-scrollbar{display:none}
-.amz-strip-item{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;font-size:11px;font-weight:bold;color:#333;min-width:62px}
-.amz-strip-item .ico{padding:5px;width:46px;height:46px;border-radius:50%;background:#f3e5f5;border:1.5px solid #ce93d8;display:flex;align-items:center;justify-content:center;font-size:20px;overflow:hidden}
-.amz-strip-item .ico img{width:100%;height:100%;object-fit:contain}
-.amz-strip-item.active .ico{background:var(--accent);border-color:#e0a800}
-.jm-banner{position:relative;overflow:hidden;margin:10px;border-radius:14px}
-.jm-btrack{display:flex}
-.jm-slide{min-width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 14px 22px;min-height:130px;color:#fff}
-.jm-slide h2{font-size:18px;line-height:1.25;max-width:60%;text-shadow:0 1px 3px #0005}
-.jm-slide .imgs{display:flex;padding-left:14px}
-.jm-slide .imgs img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:50%;margin-left:-14px;border:2px solid #fff;padding:4px}
-.jm-dots{position:absolute;bottom:6px;left:0;right:0;display:flex;justify-content:center;gap:5px}
-.jm-dots i{width:7px;height:7px;border-radius:4px;background:#fff9;transition:width .3s}
-.jm-dots i.on{background:#fff;width:18px}
-.amz-section{margin:10px;padding:12px 10px;border-radius:14px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.05)}
-.amz-sec-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.amz-sec-header h3{font-size:16px}
-.amz-sec-header span{font-size:12px;font-weight:bold;color:var(--green);cursor:pointer}
-.amz-hscroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.amz-hcard{flex:none;width:130px;background:#fff;border:1px solid #eaeaea;border-radius:10px;padding:8px;display:flex;flex-direction:column;position:relative;cursor:pointer}
-.amz-hcard img{width:100%;height:85px;object-fit:contain;margin-bottom:6px;background:#fff;border-radius:6px}
-.amz-hcard h4{font-size:12px;line-height:1.25;height:2.5em;overflow:hidden;color:#222;margin-bottom:4px}
-.shade-amber{background:linear-gradient(180deg,#fff8e1,#fff);border:1px solid #ffe082}.shade-amber h3{color:#b26a00}
-.shade-mint{background:linear-gradient(180deg,#ede7f6,#fff);border:1px solid #b39ddb}.shade-mint h3{color:var(--green)}
-.shade-blue{background:linear-gradient(180deg,#e3f2fd,#fff);border:1px solid #90caf9}.shade-blue h3{color:#0d47a1}
-.shade-pink{background:linear-gradient(180deg,#ffebee,#fff);border:1px solid #ef9a9a}.shade-pink h3{color:#c62828}
-.shade-purple{background:linear-gradient(180deg,#f3e5f5,#fff);border:1px solid #ce93d8}.shade-purple h3{color:#4a148c}
-.amz-round-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 6px;padding-top:4px}
-.amz-round-tile{display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer}
-.amz-round-circle{width:64px;height:64px;border-radius:50%;background:#f3e5f5;border:1.5px solid #ce93d8;padding:10px;display:flex;align-items:center;justify-content:center;margin-bottom:6px;box-shadow:0 2px 5px rgba(0,0,0,.04);font-size:22px;overflow:hidden}
-.amz-round-circle.beauty-bg{background:#fdf2f6;border-color:#f6dce6}
-.amz-round-circle img{width:100%;height:100%;object-fit:contain}
-.amz-round-tile span{font-size:11px;font-weight:bold;line-height:1.2;color:#222;max-width:76px}
-.products-section{padding:6px 10px 30px;scroll-margin-top:70px}
-.section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 2px}
-.section-heading h2{display:inline;font-size:18px}
-.section-heading span{font-size:12px;color:#777}
-#sortSelect{padding:8px;border:1px solid #ccc;border-radius:10px;background:#fff;font-size:12px}
-.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-@media(min-width:700px){.product-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(min-width:1000px){.product-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
-.product{position:relative;background:#fff;border:1px solid #e7ece9;border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:3px;cursor:pointer}
-.product img{width:100%;height:92px;object-fit:contain;padding:4px;background:#fff;border-radius:6px}
-.product h3{font-size:12px;line-height:1.25;height:2.5em;overflow:hidden}
-.jm-pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px}
-.jm-pr .price{color:var(--green);font-size:14px}
-.jm-pr s{font-size:11px;color:#888}
-.jm-off{position:absolute;top:6px;left:6px;background:var(--coral);color:#fff;font:bold 10px/1 Arial,sans-serif;padding:3px 5px;border-radius:4px;z-index:1}
-.add-button{background:var(--accent);color:#111;border:1px solid #e0a800;border-radius:20px;height:28px;font-weight:bold;font-size:12px;margin-top:auto}
-.jm-cq{display:flex;align-items:center;gap:4px;margin-top:auto}
-.jm-cq button{width:28px;height:28px;border:1px solid #e0a800;border-radius:20px;background:#fff;color:#111;font-size:18px;font-weight:bold;line-height:1}
-.jm-cq span{flex:1;text-align:center;background:var(--accent);color:#111;border-radius:20px;line-height:28px;font-weight:bold;font-size:12px}
-.empty{padding:30px 0;text-align:center;grid-column:1/-1}
-footer{text-align:center;background:var(--dark);color:#fff;padding:24px;line-height:1.8;margin-top:16px}
-
-.jm-float-cart{position:fixed;left:10px;right:10px;bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:54;background:linear-gradient(135deg,#2a0845,var(--green));color:#fff;border:1.5px solid var(--accent);border-radius:14px;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 22px rgba(42,8,69,.32)}
-.jm-float-cart strong{display:block;font-size:13px;color:var(--accent)}
-.jm-float-cart span{font-size:11px;color:#f3e5f5}
-.jm-float-cart button{background:var(--accent);color:#111;border:0;border-radius:10px;padding:7px 12px;font-weight:bold;font-size:12px}
-
-.jm-bn{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;background:#fff;border-top:1px solid #ddd;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -2px 10px rgba(0,0,0,.08)}
-.jm-bn button{flex:1;position:relative;border:0;background:none;padding:7px 2px 6px;font-size:11px;font-weight:bold;color:#555;display:flex;flex-direction:column;align-items:center;gap:3px}
-.jm-bn button.active{color:var(--green)}
-.jm-bn .ic{font-size:20px;line-height:1}
-.cart-bubble{position:absolute;top:2px;left:calc(50% + 5px);background:var(--coral);color:#fff;border-radius:10px;font-size:10px;min-width:16px;height:16px;line-height:16px;text-align:center;padding:0 4px}
-.fk-cat-overlay{position:fixed;inset:0;bottom:58px;background:#fff;z-index:50;display:none;flex-direction:column}
-.fk-cat-overlay.show{display:flex}
-.fk-cat-top{padding:calc(var(--jm-safe) + 10px) 14px 10px;border-bottom:1px solid #e0e0e0;display:flex;justify-content:space-between;align-items:center}
-.fk-cat-top h2{font-size:18px;color:#111}
-.fk-split{display:flex;flex:1;overflow:hidden}
-.fk-left{width:86px;background:#f4f6f8;overflow-y:auto;border-right:1px solid #e0e0e0}
-.fk-left-item{width:100%;border:0;background:transparent;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;color:#444;text-align:center;border-left:4px solid transparent;border-bottom:1px solid #eaeef2}
-.fk-left-item.active{background:#fff;color:var(--green);font-weight:bold;border-left-color:var(--green)}
-.f-ico{width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;overflow:hidden;padding:5px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.f-ico img{width:100%;height:100%;object-fit:contain}
-.fk-right{flex:1;overflow-y:auto;padding:10px;background:#fff}
-.fk-right-title{font-size:15px;font-weight:bold;color:#111;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #eee}
-.fk-right-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.fk-right-grid .product img{height:76px}
-.fk-right-grid .product h3{font-size:11.5px}
-.cart-panel{position:fixed;inset:0;height:100dvh;background:#f1f3f6;z-index:99;display:none;flex-direction:column}
-.cart-panel.open{display:flex}
-.cart-header{background:var(--green);color:#fff;padding:calc(var(--jm-safe) + 12px) 16px 14px;display:flex;align-items:center;gap:12px}
-.cart-header h2{font-size:19px;flex:1}
-.cart-close{border:0;background:transparent;color:#fff;font-size:26px;line-height:1}
-.cart-list{padding:10px;overflow-y:auto;flex:1}
-.cart-row{display:grid;grid-template-columns:68px minmax(0,1fr) 28px;gap:12px;align-items:center;padding:14px;margin-bottom:8px;background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.cart-row img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:6px}
-.cart-product-name{font-size:14px;font-weight:bold;color:#212121}
-.cart-product-price{font-size:14px;color:var(--green);font-weight:bold;margin-top:4px}
-.quantity-controls{display:flex;align-items:center;gap:10px;margin-top:8px}
-.quantity-controls button{width:30px;height:30px;border:1px solid var(--green);border-radius:50%;color:var(--green);background:#fff;font-size:18px;font-weight:bold}
-.quantity-controls span{min-width:18px;text-align:center;font-weight:bold}
-.remove-item{border:0;background:none;color:#888;font-size:19px}
-.cart-footer{padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid #ddd;background:#fff;box-shadow:0 -2px 10px rgba(0,0,0,.06)}
-.cart-summary{font-weight:bold;margin-bottom:10px;color:#212121;font-size:14px}
-.cart-panel .place-order{background:var(--green);font-size:16px;border-radius:6px}
-.empty-cart{text-align:center;padding:60px 10px;color:#666;line-height:1.8;background:#fff;border-radius:8px}
-.fk-acc-overlay{position:fixed;inset:0;bottom:58px;background:#f1f3f6;z-index:52;display:none;overflow-y:auto}
-.fk-acc-overlay.show{display:block}
-.fk-acc-head{background:linear-gradient(135deg,var(--green),var(--dark));color:#fff;padding:calc(var(--jm-safe) + 18px) 16px 20px}
-.fk-acc-head h2{font-size:20px;margin-bottom:4px}
-.fk-acc-head p{font-size:13px;opacity:.9}
-.fk-acc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
-.fk-acc-tile{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:14px;display:flex;align-items:center;gap:10px;font-weight:bold;font-size:14px;color:#212121}
-.fk-acc-card{background:#fff;margin:0 12px 12px;padding:14px;border-radius:8px;border:1px solid #e0e0e0}
-.fk-acc-card h3{font-size:15px;color:var(--green);margin-bottom:8px}
-.place-order{width:100%;padding:14px;border:0;border-radius:10px;background:var(--green);color:#fff;font-weight:bold;font-size:16px}
-.place-order:disabled{opacity:.6}
-.full-checkout-overlay{position:fixed;inset:0;background:#f1f3f6;z-index:200;display:none;overflow-y:auto;padding:16px}
-.full-checkout-overlay.show{display:block}
-.checkout-container{max-width:700px;margin:0 auto;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.1);padding:20px}
-.checkout-header-bar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e0e0e0;padding-bottom:12px;margin-bottom:16px}
-.checkout-header-bar h2{color:var(--dark);font-size:20px}
-.checkout-close-btn{background:none;border:none;font-size:24px;color:#555;font-weight:bold}
-.form-group{margin-bottom:12px}
-.form-group label{display:block;font-size:13px;font-weight:bold;margin-bottom:4px;color:#333}
-.form-group input{width:100%;padding:10px;border:1px solid #ccc;border-radius:4px}
-.checkout-steps{display:flex;gap:8px;margin:0 0 16px}
-.checkout-step{flex:1;padding:8px 4px;text-align:center;border-radius:8px;background:#edf1ef;color:#64736b;font-size:12px;font-weight:bold}
-.checkout-step.active{background:#ede7f6;color:var(--green)}
-#jmSplash{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:radial-gradient(circle at 30% 20%,#7B1FA2,var(--green) 55%,var(--dark));transition:opacity .6s ease}
-#jmSplash.out{opacity:0;pointer-events:none}
-.jm-sp-cart{font-size:64px;animation:jmDrop .8s cubic-bezier(.3,1.5,.5,1) both}
-#jmSplash h1{font-size:54px;margin:6px 0}
-#jmSplash p{font-size:14px;letter-spacing:3px}
-.jm-sp-bar{width:130px;height:4px;border-radius:4px;background:#ffffff40;margin:26px auto 0;overflow:hidden}
-.jm-sp-bar i{display:block;height:100%;width:0;background:var(--accent);animation:jmLoad 1.8s .2s ease forwards}
-@keyframes jmDrop{from{transform:translateY(-60px) scale(.5);opacity:0}to{transform:none;opacity:1}}
-@keyframes jmLoad{to{width:100%}}
-.jm-overlay{position:fixed;inset:0;display:none;overflow-y:auto;background:#f1f3f6}
-.jm-overlay.show{display:block}
-#jmAddrOverlay{z-index:210}#jmOrderOverlay{z-index:160}#jmProdOverlay{z-index:120}
-#jmAuth{z-index:250;background:linear-gradient(165deg,var(--green) 0%,#6A1B9A 52%,#ede7f6 100%)}
-.orders-overlay{position:fixed;inset:0;z-index:150;display:none;overflow-y:auto;padding:16px;background:#f4f8f6}
-.orders-overlay.show{display:block}
-.orders-container{max-width:900px;margin:0 auto;padding:18px;background:#fff;border-radius:16px}
-.orders-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee;padding-bottom:12px;margin-bottom:14px}
-.jm-wrap{max-width:700px;margin:0 auto;padding-bottom:90px}
-.jm-top-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:6px;background:#fff;padding:calc(var(--jm-safe) + 10px) 14px 12px;border-bottom:1px solid #e0e0e0}
-.jm-top-bar h2{flex:1;font-size:17px;color:var(--dark);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.jm-back,.jm-x,.jm-cartb{border:0;background:none;font-size:26px;color:var(--dark);line-height:1;padding:2px 8px 2px 0;position:relative}
-.jm-sec{background:#fff;padding:14px 16px;margin-bottom:8px}
-.jm-sec h3{font-size:14px;color:#555;margin-bottom:10px}
-.jm-body{padding:14px}
-.jm-blue{background:var(--green)!important}
-.jm-row{display:flex;gap:10px;margin-top:6px}
-.jm-row button{flex:1;margin-top:0!important}
-.jm-ghost{background:#fff!important;color:var(--dark)!important;border:1px solid var(--green)!important}
-.jm-acard{display:flex;gap:10px;align-items:flex-start;border:1px solid #d4d4d4;border-radius:8px;padding:12px;margin-bottom:10px;font-size:14px;background:#fff}
-.jm-acard.sel{border-color:var(--green);background:#f3e5f5}
-#jmAddrList{margin-bottom:18px}
-#jmAddrList .place-order{margin-top:10px}
-.jm-gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#fff}
-.jm-gal img{flex:none;width:100%;height:280px;object-fit:contain;scroll-snap-align:center;padding:14px}
-.jm-ptitle{font-size:18px}
-.jm-pprice{font-size:24px;font-weight:bold;color:var(--green);margin-top:6px}
-.jm-chips{display:flex;gap:10px;flex-wrap:wrap}
-.jm-chip{border:1.5px solid #d4ddd8;background:#fff;border-radius:10px;padding:8px 14px;font-weight:bold;font-size:14px}
-.jm-chip small{display:block;font-weight:normal;color:#666}
-.jm-chip.on{border-color:var(--green);background:#ede7f6;color:var(--dark)}
-.jm-desc{font-size:14px;line-height:1.6;color:#444}
-.jm-bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid #e0e0e0;padding:10px 14px}
-.jm-bar-in{max-width:700px;margin:0 auto}
-.jm-qty{display:flex;align-items:center;gap:10px}
-.jm-qty button{width:52px;height:46px;border:1px solid var(--green);border-radius:10px;background:#fff;color:var(--dark);font-size:24px;font-weight:bold}
-.jm-qty span{flex:1;text-align:center;background:var(--green);color:#fff;border-radius:10px;line-height:46px;font-weight:bold}
-.jm-ocard{display:flex;gap:12px;align-items:center;border:1px solid #e0e0e0;border-radius:12px;padding:12px;margin:10px 0;cursor:pointer}
-.jm-thumbs{display:flex}
-.jm-thumbs img{width:48px;height:48px;object-fit:contain;border:1px solid #eee;border-radius:8px;background:#fff;margin-right:-12px}
-.jm-oinfo{flex:1;margin-left:14px}
-.jm-oinfo small{display:block;color:#666}
-.jm-item{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #f0f0f0}
-.jm-item img{width:56px;height:56px;object-fit:contain}
-.jm-item div{flex:1}.jm-item small{display:block;color:#666}
-.jm-line{display:flex;justify-content:space-between;font-size:14px;padding:5px 0}
-.jm-line.t{border-top:1px dashed #ccc;margin-top:6px;padding-top:10px;font-weight:bold}
-.jm-auth-in{max-width:420px;margin:0 auto;padding:calc(var(--jm-safe) + 16px) 18px 30px;position:relative}
-.jm-auth-x{position:absolute;right:14px;top:calc(var(--jm-safe) + 8px);border:0;background:#ffffff33;color:#fff;width:36px;height:36px;border-radius:50%;font-size:22px}
-.jm-auth-hero{text-align:center;color:#fff;padding:10px 0 18px}
-.jm-card{background:#fff;border-radius:22px;padding:20px 18px;box-shadow:0 14px 40px #04483180}
-.jm-card h2{margin-bottom:12px}
-.jm-tabs{display:flex;background:#eef3f0;border-radius:12px;padding:4px;margin-bottom:16px}
-.jm-tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:10px;font-weight:bold;color:#6b7a73}
-.jm-tabs button.on{background:#fff;color:var(--green)}
-.jm-field{position:relative;margin-bottom:12px}
-.jm-field>span.ic{position:absolute;left:13px;top:50%;transform:translateY(-50%)}
-.jm-field input{width:100%;padding:13px 40px;border:1.5px solid #dbe5e0;border-radius:12px;background:#f8fbf9}
-.jm-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none}
-.jm-err{display:none;background:#fdecea;color:#b3261e;font-size:13px;font-weight:bold;padding:10px;border-radius:10px;margin-bottom:12px}
-.jm-err.show{display:block}
-.jm-go{width:100%;border:0;padding:14px;border-radius:12px;background:linear-gradient(90deg,var(--green),#6A1B9A);color:#fff;font-weight:bold;font-size:16px}
-.jm-go:disabled{opacity:.6}
-.jm-link{display:block;width:100%;border:0;background:none;color:var(--green);font-weight:bold;font-size:14px;padding-top:12px}
-.jm-otp{text-align:center;letter-spacing:8px;font-size:20px!important;font-weight:bold}
-.jm-file{position:absolute;width:1px;height:1px;opacity:0}
-.jm-fbtn{display:block;text-align:center;padding:12px;border:2px dashed var(--green);border-radius:8px;color:var(--green);font-weight:bold;cursor:pointer;background:#f9f5ff}
-.jm-fname{font-size:12px;margin-top:6px;color:#555}
-.jm-fprev{display:none;max-width:100%;max-height:180px;margin-top:8px;border-radius:8px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J-Mart — Storefront</title>
+  <style>
+    :root {
+      --blue: #0b5ed7;
+      --blue-soft: #e8f1ff;
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .top-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto 10px;
+    }
+    .brand {
+      font-weight: 800;
+      color: var(--blue);
+      font-size: 1.15rem;
+      white-space: nowrap;
+    }
+    input[type="search"] {
+      flex: 1;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-bottom: 2px;
+    }
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .cat-btn.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    main {
+      max-width: 1100px;
+      margin: 18px auto;
+      padding: 0 16px 40px;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card img {
+      width: 100%;
+      height: 130px;
+      object-fit: contain;
+      background: var(--blue-soft);
+      border-radius: 10px;
+      padding: 6px;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.25;
+    }
+    .path {
+      font-size: 0.74rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+    .price-row {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+    .add-btn {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+  </style>
 </head>
 <body>
-<div class="jm-cover"></div>
-<div class="jm-band">FRESH NEEDS, HAPPY HOMES</div>
-<header>
-  <div class="jm-top">
-    <div class="search-wrap">
-      <input id="searchInput" type="search" placeholder="Search J-Mart.in products..." aria-label="Search products" oninput="renderProducts()">
-      <span class="search-icon">🔎</span>
+  <header>
+    <div class="top-row">
+      <div class="brand">J-Mart</div>
+      <input id="searchInput" type="search" placeholder="Products వెతకండి..." />
     </div>
-    <button id="jmLangBtn" class="jm-lang" type="button" onclick="jmToggleLang()" aria-label="Change language">తెలుగు</button>
-  </div>
-</header>
-<div class="jm-ticker" aria-live="off"><div class="jm-ticker-in" id="jmTicker"></div></div>
+    <div class="cats" id="categoryBar"></div>
+  </header>
 
-<section class="jm-first-order-banner" aria-label="First Order Offer">
-  <div>
-    <span class="jm-fo-badge">FIRST ORDER OFFER</span>
-    <h2>₹1000+ Orders పై ₹199 తగ్గింపు!</h2>
-    <p>మొదటి ఆర్డర్‌పై ₹1000 లేదా అంతకంటే ఎక్కువ మొత్తానికి ₹199 ఆఫ్ వర్తిస్తుంది.</p>
-  </div>
-  <div class="jm-fo-tag">₹199<br>OFF</div>
-</section>
-
-<div class="amz-cat-strip" id="amzTopStrip"></div>
-<section class="jm-banner" id="jmBanner" aria-label="Offers">
-  <div class="jm-btrack" id="jmTrack"></div>
-  <div class="jm-dots" id="jmDots"></div>
-</section>
-<div id="amzShelvesContainer"></div>
-<main class="products-section" id="productsSection">
-  <div class="section-heading">
-    <div><h2 id="sectionTitle">All Products</h2> <span id="itemCount"></span></div>
-    <select id="sortSelect" aria-label="Sort products" onchange="renderProducts()">
-      <option value="popular" data-i18n="s_pop">Sort: Popularity</option>
-      <option value="low" data-i18n="s_low">Price: Low to High</option>
-      <option value="high" data-i18n="s_high">Price: High to Low</option>
-      <option value="az" data-i18n="s_az">Name: A to Z</option>
-    </select>
-  </div>
-  <div class="product-grid" id="productGrid"></div>
-</main>
-<footer>
-  <h2>🛒 J-Mart</h2>
-  <p>Fresh Needs, Happy Homes</p>
-  <p>Quality products for your everyday needs.</p>
-  <p>© <span id="year"></span> J-Mart. All rights reserved.</p>
-</footer>
-
-<div class="jm-float-cart" id="jmFloatCart">
-  <div>
-    <strong id="jmFloatTitle">Cart · 0 Items</strong>
-    <span id="jmFloatSub">₹1000+ పై ₹199 First Order ఆఫర్</span>
-  </div>
-  <button type="button" onclick="jmSwitchTab('cart')">View Cart →</button>
-</div>
-
-<nav class="jm-bn" aria-label="Main navigation">
-  <button type="button" id="navHomeBtn" class="active" onclick="jmSwitchTab('home')"><span class="ic">🏠</span><span data-i18n="home">Home</span></button>
-  <button type="button" id="navCatBtn" onclick="jmSwitchTab('categories')"><span class="ic">⊞</span><span data-i18n="cats">Categories</span></button>
-  <button type="button" id="navOrdBtn" onclick="jmSwitchTab('orders')"><span class="ic">📦</span><span data-i18n="orders">Orders</span></button>
-  <button type="button" id="loginNavBtn" onclick="jmSwitchTab('account')"><span class="ic">👤</span><span id="loginNavText">Account</span></button>
-  <button type="button" id="navCartBtn" onclick="jmSwitchTab('cart')"><span class="ic">🛒</span><b class="cart-bubble" id="cartCount">0</b><span data-i18n="cart">Cart</span></button>
-</nav>
-
-<div class="fk-cat-overlay" id="fkCatOverlay">
-  <div class="fk-cat-top">
-    <h2 id="fkDrawerHeading">Categories</h2>
-    <button class="checkout-close-btn" onclick="jmSwitchTab('home')" aria-label="Close">×</button>
-  </div>
-  <div class="fk-split"><div class="fk-left" id="fkCatLeft"></div><div class="fk-right" id="fkCatRight"></div></div>
-</div>
-
-<div class="fk-acc-overlay" id="fkAccOverlay">
-  <div class="fk-acc-head">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <h2 id="fkAccGreeting">Hey, J-Mart User</h2>
-      <button onclick="jmSwitchTab('home')" style="background:none;border:0;color:#fff;font-size:26px" aria-label="Close">×</button>
+  <main>
+    <div class="meta">
+      <span id="statusText">లోడ్ అవుతోంది...</span>
+      <span id="cartCount">Cart: 0</span>
     </div>
-    <p id="fkAccSub">Manage your orders, saved addresses & account</p>
-  </div>
-  <div class="fk-acc-grid">
-    <button class="fk-acc-tile" onclick="openOrders()"><span>📦</span><span data-i18n="orders">Orders</span></button>
-    <button class="fk-acc-tile" onclick="jmWizard(-1)"><span>📍</span><span>Saved Addresses</span></button>
-    <button class="fk-acc-tile" onclick="jmSwitchTab('cart')"><span>🛒</span><span data-i18n="cart">Cart</span></button>
-    <button class="fk-acc-tile" onclick="jmToggleLang()"><span>🌐</span><span>Language (తె/EN)</span></button>
-  </div>
-  <div class="fk-acc-card">
-    <h3>Account Details</h3>
-    <div id="fkAccDetailsBody" style="font-size:14px;line-height:1.7;color:#444"></div>
-    <button id="fkAccAuthBtn" class="place-order jm-blue" style="margin-top:12px" onclick="jmHandleAccAuth()">Login / Sign Up</button>
-  </div>
-  <div class="fk-acc-card">
-    <h3>Default Delivery Address</h3>
-    <div id="fkAccAddrBody" style="font-size:14px;line-height:1.6;color:#555">No address saved yet.</div>
-  </div>
-</div>
+    <div class="grid" id="productGrid"></div>
+  </main>
 
-<aside class="cart-panel" id="cartPanel" role="dialog" aria-label="Shopping cart" aria-modal="true">
-  <div class="cart-header"><button class="cart-close" onclick="jmSwitchTab('home')" aria-label="Back">←</button><h2>My Cart</h2></div>
-  <div class="cart-list" id="cartItems"></div>
-  <div class="cart-footer">
-    <div class="cart-summary" id="cartTotal"></div>
-    <button class="place-order" onclick="handlePlaceOrderClick()">Place Order</button>
-  </div>
-</aside>
+  <!-- 1. ముందుగా product-1.js లోడ్ అవ్వాలి -->
+  <script src="product-1.js"></script>
 
-<div class="full-checkout-overlay" id="fullCheckoutOverlay">
-  <div class="checkout-container" id="checkoutMainContainer">
-    <div class="checkout-header-bar"><h2>J-Mart Checkout</h2><button class="checkout-close-btn" onclick="closeFullCheckout()" aria-label="Close">×</button></div>
-    <div id="addressSectionView">
-      <div id="jmAddrList"></div>
-      <div style="margin-top:20px;border-top:1px solid #eee;padding-top:15px">
-        <h3 style="margin-bottom:10px;font-size:16px;color:var(--dark)">Order Items List</h3>
-        <div id="checkoutItemsList" style="max-height:200px;overflow-y:auto;margin-bottom:15px;border:1px solid #eee;padding:10px;border-radius:6px"></div>
-      </div>
-    </div>
-    <div id="paymentSectionView" style="margin-top:20px">
-      <h3 style="margin-bottom:15px;color:var(--dark)" data-i18n="payh">Pay with UPI</h3>
-      <div style="border:1px solid #ddd;padding:15px;border-radius:6px;margin-bottom:15px;background:#fafafa">
-        <label><input type="radio" name="payMethod" value="upi" checked> <b data-i18n="upi">UPI / Online Payment (QR Scanner)</b></label>
-      </div>
-      <button class="place-order" onclick="proceedToPaymentOrOrder()"><span data-i18n="proceed">Proceed to Pay (UPI)</span></button>
-      <button class="jm-link" onclick="backToAddress()">← Back to Address</button>
-    </div>
-    <div id="upiScannerSection" data-active="no" style="display:none;text-align:center;margin-top:20px;padding:20px;border:1px solid #ccc;border-radius:8px;background:#fafafa">
-      <h3 style="color:var(--dark);margin-bottom:10px">Scan & Pay via UPI</h3>
-      <p style="font-size:14px;color:#666;margin-bottom:15px">సమయం ముగిసేలోపు చెల్లింపు పూర్తి చేయండి మరియు పేమెంట్ ప్రూఫ్ (స్క్రీన్ షాట్) అప్‌లోడ్ చేయండి:</p>
-      <div id="timerDisplay" style="font-size:20px;font-weight:bold;color:#e53935;margin-bottom:15px">05:00</div>
-      <div style="margin-bottom:15px"><img id="upiQrImg" src="" alt="UPI QR Code" style="width:200px;height:200px;border:1px solid #ddd;padding:5px;background:#fff"></div>
-      <p style="font-size:13px;margin-bottom:6px">UPI ID: <b id="upiIdText"></b></p>
-      <p style="font-size:13px;margin-bottom:15px">Amount: <b id="upiAmtText"></b></p>
-      <div style="margin-bottom:15px;text-align:left;background:#fff;padding:12px;border:1px solid #ddd;border-radius:6px">
-        <label style="font-size:13px;font-weight:bold;display:block;margin-bottom:8px" data-i18n="upl">Upload Payment Proof (Screenshot):</label>
-        <input type="file" id="paymentProofInput" class="jm-file" accept="image/*">
-        <label for="paymentProofInput" class="jm-fbtn" data-i18n="choose">📷 Choose screenshot</label>
-        <div class="jm-fname" id="jmFname"></div>
-        <img id="jmFprev" class="jm-fprev" alt="Screenshot preview">
-      </div>
-      <button id="confirmBtn" class="place-order" style="background:var(--green)" onclick="finalizeVerifiedOrder()"><span data-i18n="confirm">Payment Completed / Confirm Order</span></button>
-    </div>
-    <div id="receiptSection" style="display:none;margin-top:20px;padding:20px;border:2px dashed var(--green);border-radius:8px;background:#f8fff9">
-      <div style="text-align:center;margin-bottom:15px">
-        <h2 style="color:var(--green)">🎉 Order Successful!</h2>
-        <p style="font-size:13px;color:#555">మీ ఆర్డర్ విజయవంతంగా స్వీకరించబడింది. ధన్యవాదాలు!</p>
-      </div>
-      <div id="receiptDetails" style="font-size:14px;margin-bottom:15px;line-height:1.6"></div>
-      <h4 style="margin-bottom:10px;border-bottom:1px solid #ddd;padding-bottom:5px">Ordered Items & Photos:</h4>
-      <div id="receiptItemsList" style="max-height:250px;overflow-y:auto;margin-bottom:15px"></div>
-      <button class="place-order" onclick="closeFullCheckout()">Continue Shopping</button>
-    </div>
-  </div>
-</div>
+  <script>
+    const PRODUCTS = Array.isArray(window.PRODUCTS_DATA_1) ? window.PRODUCTS_DATA_1 : [];
 
-<div class="orders-overlay" id="ordersOverlay">
-  <section class="orders-container">
-    <div class="orders-top">
-      <div><h2>📦 Your Orders</h2><p id="ordersEmail" style="font-size:13px;color:#778">Sign in to view your orders</p></div>
-      <button class="checkout-close-btn" onclick="closeOrders()" aria-label="Close orders">×</button>
-    </div>
-    <div id="ordersContent"><p>Loading your orders...</p></div>
-  </section>
-</div>
+    const CATEGORIES = [
+      { id: "all", label: "All" },
+      { id: "agarbatti", label: "Agarbatti" },
+      { id: "biscuit", label: "Biscuits" },
+      { id: "chips", label: "Chips" },
+      { id: "cooldrinks", label: "Cooldrinks" },
+      { id: "detergent", label: "Detergent" },
+      { id: "facecream", label: "Face Cream" }
+    ];
 
-<div id="jmSplash"><div><div class="jm-sp-cart">🛒</div><h1>J-Mart</h1><p>FRESH NEEDS, HAPPY HOMES</p><div class="jm-sp-bar"><i></i></div></div></div>
+    let activeCategory = "all";
+    let searchQuery = "";
+    let cartCount = 0;
 
-<div class="jm-overlay" id="jmAddrOverlay"><div class="jm-wrap">
-  <div class="jm-top-bar"><button class="jm-back" onclick="jmBack()" aria-label="Back">←</button><h2 id="jmAddrTitle">Address</h2><button class="jm-x" onclick="jmCloseAddr()" aria-label="Close">×</button></div>
-  <div class="jm-body" id="jmAddrBody"></div>
-</div></div>
+    const categoryBar = document.getElementById("categoryBar");
+    const productGrid = document.getElementById("productGrid");
+    const statusText = document.getElementById("statusText");
+    const cartCountEl = document.getElementById("cartCount");
+    const searchInput = document.getElementById("searchInput");
 
-<div class="jm-overlay" id="jmOrderOverlay"><div class="jm-wrap">
-  <div class="jm-top-bar"><button class="jm-back" onclick="jmCloseOrder()" aria-label="Back">←</button><h2>Order Details</h2></div>
-  <div id="jmOrderBody"></div>
-</div></div>
+    function fallbackSvg(label) {
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160'><rect width='100%' height='100%' fill='#e8f1ff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='#0b5ed7' font-family='sans-serif' font-size='16'>${label}</text></svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
 
-<div class="jm-overlay" id="jmProdOverlay">
-  <div class="jm-wrap">
-    <div class="jm-top-bar">
-      <button class="jm-back" onclick="jmCloseProd()" aria-label="Back">←</button>
-      <h2 id="jmPTop">Product</h2>
-      <button class="jm-cartb" onclick="jmCloseProd();openCart()" aria-label="Cart">🛍️<b class="cart-bubble" id="jmPCount">0</b></button>
-    </div>
-    <div id="jmPGal"></div>
-    <div id="jmPInfo"></div>
-  </div>
-  <div class="jm-bar"><div class="jm-bar-in" id="jmPBar"></div></div>
-</div>
+    function getFirstImage(product) {
+      if (Array.isArray(product.images) && product.images.length > 0) {
+        return encodeURI(product.images[0]);
+      }
+      return "";
+    }
 
-<div class="jm-overlay" id="jmAuth"><div class="jm-auth-in">
-  <button class="jm-auth-x" onclick="jmAuthClose()" aria-label="Close">×</button>
-  <div class="jm-auth-hero"><div style="font-size:48px">🛒</div><h1>J-Mart</h1><p>FRESH NEEDS, HAPPY HOMES</p></div>
-  <div class="jm-card" id="jmAuthCard"></div>
-</div></div>
+    function renderCategories() {
+      categoryBar.innerHTML = CATEGORIES.map((cat) => `
+        <button class="cat-btn ${cat.id === activeCategory ? "active" : ""}" data-cat="${cat.id}">
+          ${cat.label}
+        </button>
+      `).join("");
 
-<script src="product-1.js"></script>
-<script src="product-2.js"></script>
-<script src="server-payment.js"></script>
+      categoryBar.querySelectorAll(".cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderCategories();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = PRODUCTS.filter((p) => {
+        const matchCat = activeCategory === "all" || p.category === activeCategory;
+        const firstImg = (p.images && p.images[0]) || "";
+        const matchSearch =
+          !q ||
+          (p.name && p.name.toLowerCase().includes(q)) ||
+          firstImg.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      const activeLabel = CATEGORIES.find((c) => c.id === activeCategory)?.label || "All";
+      statusText.textContent = `${activeLabel}: ${filtered.length} items`;
+
+      if (!PRODUCTS.length) {
+        productGrid.innerHTML = `<p>product-1.js లోడ్ కాలేదు. ఫైల్ పాత్ సరిచూడండి.</p>`;
+        return;
+      }
+
+      if (!filtered.length) {
+        productGrid.innerHTML = `<p>ఈ కేటగిరీలో ఐటమ్స్ లేవు.</p>`;
+        return;
+      }
+
+      productGrid.innerHTML = filtered.map((p) => {
+        const imgSrc = getFirstImage(p);
+        const rawPath = (p.images && p.images[0]) || "";
+        const price = p.normalRate || p.mrp || 0;
+        return `
+          <article class="card">
+            <span class="badge">${p.category}</span>
+            <img
+              src="${imgSrc}"
+              alt="${p.name}"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='${fallbackSvg(p.category)}';"
+            />
+            <div class="title">${p.name}</div>
+            <div class="path">Path: ${rawPath}</div>
+            <div class="price-row">
+              <span>${price ? `₹${price}` : "MRP: —"}</span>
+              <button class="add-btn" onclick="addToCart()">Add</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function addToCart() {
+      cartCount += 1;
+      cartCountEl.textContent = `Cart: ${cartCount}`;
+    }
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    renderCategories();
+    renderProducts();
+  </script>
 </body>
 </html>
