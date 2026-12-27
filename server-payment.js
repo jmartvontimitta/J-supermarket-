@@ -28,35 +28,13 @@ function getProductGalleryUrls(p) {
   if (p.image) pushUrl(p.image);
   return urls;
 }
-function getProductImgUrl(p) {
-  const g = getProductGalleryUrls(p);
-  return g[0] || "";
-}
+const getProductImgUrl = p => getProductGalleryUrls(p)[0] || "";
 function imgTagHtml(p, cls = "", alt = "") {
-  const g = getProductGalleryUrls(p);
-  const src = g[0] || "";
+  const src = getProductImgUrl(p);
   const safeAlt = safeText(alt || (p && p.name) || "J-Mart Product");
-  const fallbackList = JSON.stringify(g.slice(1)).replace(/"/g, "&quot;");
   if (!src) return `<div class="${cls}" style="display:flex;align-items:center;justify-content:center;font-size:28px;background:#faf7ff">🛒</div>`;
-  return `<img class="${cls}" src="${safeText(src)}" alt="${safeAlt}" loading="lazy" data-fallbacks="${fallbackList}" onerror="jmImgFallback(this)">`;
+  return `<img class="${cls}" src="${safeText(src)}" alt="${safeAlt}" loading="lazy">`;
 }
-window.jmImgFallback = function (imgEl) {
-  try {
-    const list = JSON.parse(imgEl.getAttribute("data-fallbacks") || "[]");
-    if (Array.isArray(list) && list.length > 0) {
-      const next = list.shift();
-      imgEl.setAttribute("data-fallbacks", JSON.stringify(list));
-      imgEl.src = next;
-      return;
-    }
-  } catch (e) {}
-  imgEl.onerror = null;
-  imgEl.style.display = "none";
-  const box = document.createElement("div");
-  box.textContent = "🛒";
-  box.style.cssText = "display:flex;align-items:center;justify-content:center;width:100%;height:76px;font-size:26px;background:#faf7ff;border-radius:6px;";
-  imgEl.parentNode && imgEl.parentNode.insertBefore(box, imgEl.nextSibling);
-};
 
 function normalizeProducts(rawList) {
   const seenIds = new Set();
@@ -93,42 +71,24 @@ window.ALL_PRODUCTS = products;
 const CAT_LABEL = {biscuit:["Biscuits","🍪"],cooldrinks:["Cold Drinks","🥤"],fastfooditems:["Sauces & Fast Food","🍜"],masala:["Masala & Spices","🌶️"],oils:["Oils","🫙"],paste:["Toothpaste","🪥"],shampoo:["Shampoo","🧴"],soap:["Soaps","🧼"],detergent:["Detergent","🧺"],householditems:["Household","🏠"],facecream:["Face Cream","✨"],spray:["Deo & Spray","💨"],powder:["Powders","🥛"],agarbatti:["Agarbatti & Pooja","🪔"]};
 const catKeys = [...new Set(products.map(p => p.category))];
 const catLabel = c => (CAT_LABEL[c.toLowerCase()] || [c])[0];
-const categories = [["All Products","☷"],["Budget Bazaar","💰"]].concat(catKeys.map(c => [c, (CAT_LABEL[c.toLowerCase()] || [c,"🛍️"])[1]]));
-const isBudget = p => p.price > 0 && p.price <= 99;
-const SUB_FILTERS = [{id:"All",label:"All Items",match:()=>true},{id:"BudgetBazaar",label:"Budget Bazaar",match:isBudget}].concat(catKeys.map((c,i) => ({id:"c"+i,label:catLabel(c),match:p=>p.category===c})));
+const categories = [["All Products","☷"]].concat(catKeys.map(c => [c, (CAT_LABEL[c.toLowerCase()] || [c,"🛍️"])[1]]));
+const SUB_FILTERS = [{id:"All",label:"All Items",match:()=>true}].concat(catKeys.map((c,i) => ({id:"c"+i,label:catLabel(c),match:p=>p.category===c})));
 
-let selectedCategory = "All Products", fkSplitCat = "BudgetBazaar", cart = [], savedAddress = null;
+let selectedCategory = "All Products", fkSplitCat = "All", cart = [], savedAddress = null;
 let loggedInUserEmail = localStorage.getItem("jmart_user_email") || null;
 let loggedInUserName = localStorage.getItem("jmart_user_name") || "";
 let checkoutStep = 1, timerInterval = null, submittingOrder = false;
 
-const JM_FREE_AT = 149, JM_FEE = 20;
-const JM_I18N = {
-  en:{ph:"Search J-Mart.in products...",ticker:"🚚 Orders below ₹{free}: delivery charge ₹{fee}  ·  ₹{free} and above: FREE delivery",home:"Home",cats:"Categories",orders:"Orders",account:"Account",cart:"Cart",add:"Add",off:"OFF",itemsw:"items",items:"Items",subtotal:"Subtotal",delivery:"Delivery",free:"FREE",total:"Total",addmore:"Add ₹{n} more for free delivery",s_pop:"Sort: Popularity",s_low:"Price: Low to High",s_high:"Price: High to Low",s_az:"Name: A to Z",upi:"UPI / Online Payment (QR Scanner)",payh:"Pay with UPI",proceed:"Proceed to Pay (UPI)",upl:"Upload Payment Proof (Screenshot):",choose:"📷 Choose screenshot",confirm:"Payment Completed / Confirm Order",b2:"💰 Budget Bazaar — Low Price Store",b4:"Daily essentials, delivered fast"},
-  te:{ph:"వస్తువులు లేదా కేటగిరీలు వెతకండి...",ticker:"🚚 ₹{free} లోపు ఆర్డర్లకు డెలివరీ ఛార్జ్ ₹{fee}  ·  ₹{free} పైన ఉచిత డెలివరీ",home:"హోమ్",cats:"కేటగిరీలు",orders:"ఆర్డర్లు",account:"అకౌంట్",cart:"కార్ట్",add:"యాడ్",off:"తగ్గింపు",itemsw:"వస్తువులు",items:"వస్తువులు",subtotal:"సబ్‌టోటల్",delivery:"డెలివరీ",free:"ఉచితం",total:"మొత్తం",addmore:"ఉచిత డెలివరీకి ఇంకా ₹{n} యాడ్ చేయండి",s_pop:"క్రమం: ప్రజాదరణ",s_low:"ధర: తక్కువ నుండి ఎక్కువ",s_high:"ధర: ఎక్కువ నుండి తక్కువ",s_az:"పేరు: A నుండి Z",upi:"UPI / ఆన్‌లైన్ పేమెంట్ (QR స్కానర్)",payh:"UPI తో చెల్లించండి",proceed:"చెల్లింపుకు కొనసాగండి (UPI)",upl:"పేమెంట్ ప్రూఫ్ (స్క్రీన్‌షాట్) అప్‌లోడ్ చేయండి:",choose:"📷 స్క్రీన్‌షాట్ ఎంచుకోండి",confirm:"పేమెంట్ పూర్తయింది / ఆర్డర్ కన్ఫర్మ్",b2:"💰 Budget Bazaar — తక్కువ ధరల స్టోర్",b4:"రోజువారీ అవసరాలు, వేగంగా మీ ఇంటికి"}
-};
-const JM_CAT_TE = {"All Products":"అన్ని వస్తువులు","Budget Bazaar":"బడ్జెట్ బజార్","Biscuits & Snacks":"బిస్కెట్లు & స్నాక్స్","Rice & Grains":"బియ్యం & ధాన్యాలు","Pickles & Masala":"ఊరగాయలు & మసాలాలు","Noodles":"నూడుల్స్","Sugar & Salt":"చక్కెర & ఉప్పు","Beverages":"పానీయాలు","Tea & Coffee":"టీ & కాఫీ","Household Care":"గృహ సంరక్షణ","Personal Care":"వ్యక్తిగత సంరక్షణ","Fresh Produce":"తాజా కూరగాయలు"};
-let jmLang = localStorage.getItem("jmart_lang") || "en";
-const T = k => ((JM_I18N[jmLang] && JM_I18N[jmLang][k]) || JM_I18N.en[k] || k).replace(/\{fee\}/g, JM_FEE).replace(/\{free\}/g, JM_FREE_AT);
-const CT = n => jmLang === "te" && JM_CAT_TE[n] ? JM_CAT_TE[n] : catLabel(n);
 // నిజమైన MRP ఉంటేనే (ధర కంటే ఎక్కువ) తగ్గింపు చూపిస్తాం
 const jmRealMrp = p => Number(p.mrp) > Number(p.price) && Number(p.price) > 0 ? Number(p.mrp) : 0;
-const jmOffBadge = () => "";
 const jmSub = () => cart.reduce((s,i) => s + i.price * i.quantity, 0);
-const jmFee = sub => sub > 0 && sub < JM_FREE_AT ? JM_FEE : 0;
-const jmPayable = () => { const s = jmSub(); return s + jmFee(s); };
+const jmCount = () => cart.reduce((s,i) => s + i.quantity, 0);
 
-function jmCartLine(count) {
-  const sub = jmSub(), fee = jmFee(sub);
-  let t = `${T("items")}: ${count} · ${T("subtotal")}: ₹${sub} · ${T("delivery")}: ${sub === 0 ? "—" : fee ? "₹" + fee : T("free")} · ${T("total")}: ₹${sub + fee}`;
-  if (fee) t += ` — ${T("addmore").replace("{n}", JM_FREE_AT - sub)}`;
-  return t;
-}
 function updateFloatingCart() {
-  const count = cart.reduce((s,i) => s + i.quantity, 0), sub = jmSub(), fee = jmFee(sub);
+  const count = jmCount();
   if ($("jmFloat")) $("jmFloat").style.display = count ? "block" : "none";
-  if ($("jmFloatTitle")) $("jmFloatTitle").textContent = `Cart · ${count} ${count === 1 ? "Item" : "Items"} · ₹${jmPayable()}`;
-  if ($("jmFloatSub")) $("jmFloatSub").textContent = fee ? T("addmore").replace("{n}", JM_FREE_AT - sub) : sub > 0 ? `${T("delivery")}: ${T("free")}` : "";
+  if ($("jmFloatTitle")) $("jmFloatTitle").textContent = `Cart · ${count} ${count === 1 ? "Item" : "Items"} · ₹${jmSub()}`;
+  if ($("jmFloatSub")) $("jmFloatSub").textContent = "";
 }
 function jmSwitchTab(tab) {
   $("fkCatOverlay").classList.remove("show"); $("fkAccOverlay").classList.remove("show"); $("ordersOverlay").classList.remove("show"); closeCart();
@@ -140,17 +100,17 @@ function jmSwitchTab(tab) {
   else if (tab === "cart") { $("navCartBtn").classList.add("active"); openCart(); }
 }
 function renderTopCategoryStrip() {
-  $("amzTopStrip").innerHTML = categories.map(([name, icon]) => {
+  $("amzTopStrip").innerHTML = categories.map(([name, icon], n) => {
     const sampleProd = products.find(p => p.category === name), sampleUrl = sampleProd ? getProductImgUrl(sampleProd) : "";
-    const icoContent = sampleUrl ? `<img src="${safeText(sampleUrl)}" alt="${safeText(name)}" loading="lazy" onerror="this.style.display='none';this.parentNode.textContent='${icon}'">` : icon;
-    return `<button type="button" class="amz-strip-item ${selectedCategory === name ? "active" : ""}" onclick="selectCategory(categories[${categories.findIndex(c => c[0] === name)}][0])"><div class="ico">${icoContent}</div><span>${safeText(CT(name))}</span></button>`;
+    const icoContent = sampleUrl ? `<img src="${safeText(sampleUrl)}" alt="${safeText(name)}" loading="lazy">` : icon;
+    return `<button type="button" class="amz-strip-item ${selectedCategory === name ? "active" : ""}" onclick="selectCategory(categories[${n}][0])"><div class="ico">${icoContent}</div><span>${safeText(catLabel(name))}</span></button>`;
   }).join("");
 }
-const jmCardQty = name => cart.filter(i => i.name === name || i.name.indexOf(name + " (") === 0).reduce((s,i) => s + i.quantity, 0);
-function jmBtnHtml(idx, customPrice = null) {
-  const q = jmCardQty(products[idx].name), pr = customPrice !== null ? customPrice : products[idx].price;
-  if (!(pr > 0)) return `<button class="add-button" disabled>త్వరలో</button>`;
-  return q > 0 ? `<div class="jm-cq"><button type="button" onclick="event.stopPropagation();jmCardQByIdx(${idx},-1,${pr})">−</button><span>✓ ${q}</span><button type="button" onclick="event.stopPropagation();jmCardQByIdx(${idx},1,${pr})">+</button></div>` : `<button class="add-button" onclick="event.stopPropagation();addToCart(${idx},${pr})">${T("add")}</button>`;
+const jmCardQty = name => cart.filter(i => i.name === name).reduce((s,i) => s + i.quantity, 0);
+function jmBtnHtml(idx) {
+  const q = jmCardQty(products[idx].name);
+  if (!(products[idx].price > 0)) return `<button class="add-button" disabled>త్వరలో</button>`;
+  return q > 0 ? `<div class="jm-cq"><button type="button" onclick="event.stopPropagation();jmCardQByIdx(${idx},-1)">−</button><span>✓ ${q}</span><button type="button" onclick="event.stopPropagation();jmCardQByIdx(${idx},1)">+</button></div>` : `<button class="add-button" onclick="event.stopPropagation();addToCart(${idx})">Add</button>`;
 }
 function jmPriceHtml(p) {
   const mrp = jmRealMrp(p);
@@ -165,9 +125,9 @@ function renderAmazonShelves() {
 function renderFkSplitCategories() {
   const active = SUB_FILTERS.find(s => s.id === fkSplitCat) || SUB_FILTERS[0];
   $("fkDrawerHeading").textContent = active.label;
-  $("fkCatLeft").innerHTML = SUB_FILTERS.map(s => { const m = products.find(s.match), src = m ? getProductImgUrl(m) : ""; return `<button type="button" class="fk-left-item ${fkSplitCat===s.id?"active":""}" onclick="fkSelectSplitCat('${s.id}')"><div class="f-ico">${src?`<img src="${safeText(src)}" alt="${safeText(s.label)}" loading="lazy" onerror="this.style.display='none';this.parentNode.textContent='🛍️'">`:"🛍️"}</div><span>${s.label}</span></button>`; }).join("");
+  $("fkCatLeft").innerHTML = SUB_FILTERS.map(s => { const m = products.find(s.match), src = m ? getProductImgUrl(m) : ""; return `<button type="button" class="fk-left-item ${fkSplitCat===s.id?"active":""}" onclick="fkSelectSplitCat('${s.id}')"><div class="f-ico">${src?`<img src="${safeText(src)}" alt="${safeText(s.label)}" loading="lazy">`:"🛍️"}</div><span>${safeText(s.label)}</span></button>`; }).join("");
   const items = products.filter(active.match);
-  $("fkCatRight").innerHTML = `<div class="fk-right-title">${active.label} (${items.length})</div><div class="fk-right-grid">${items.map(p => { const idx = products.indexOf(p); return `<div class="product" onclick="jmOpenProd(products[${idx}])">${jmOffBadge(p)}${imgTagHtml(p,"",p.name)}<h3>${safeText(p.name)}</h3>${jmPriceHtml(p)}${jmBtnHtml(idx)}</div>`; }).join("")}</div>`;
+  $("fkCatRight").innerHTML = `<div class="fk-right-title">${safeText(active.label)} (${items.length})</div><div class="fk-right-grid">${items.map(p => { const idx = products.indexOf(p); return `<div class="product" onclick="jmOpenProd(products[${idx}])">${imgTagHtml(p,"",p.name)}<h3>${safeText(p.name)}</h3>${jmPriceHtml(p)}${jmBtnHtml(idx)}</div>`; }).join("")}</div>`;
 }
 function fkSelectSplitCat(id) { fkSplitCat = id; renderFkSplitCategories(); }
 function renderFkAccountView() {
@@ -188,36 +148,34 @@ function jmHandleAccAuth() {
   else { jmA = {view:"login",email:"",name:""}; $("jmAuth").classList.add("show"); jmAuthDraw(); }
 }
 function selectCategory(name) { selectedCategory = name; $("searchInput").value = ""; renderTopCategoryStrip(); renderProducts(); $("productsSection").scrollIntoView({behavior:"smooth"}); }
-function jmCardQByIdx(idx, d, customPrice = null) {
-  const name = products[idx].name;
-  if (d > 0) return addToCart(idx, customPrice);
-  let i = cart.findIndex(x => x.name === name);
-  if (i < 0) for (let k = cart.length - 1; k >= 0; k--) if (cart[k].name.indexOf(name + " (") === 0) { i = k; break; }
+function jmCardQByIdx(idx, d) {
+  if (d > 0) return addToCart(idx);
+  const i = cart.findIndex(x => x.name === products[idx].name);
   if (i >= 0) changeQuantity(i, -1);
 }
 function renderProducts() {
   const query = $("searchInput").value.trim().toLowerCase(), sort = $("sortSelect").value;
-  let list = products.filter(p => query ? (p.name||"").toLowerCase().includes(query)||(p.category||"").toLowerCase().includes(query) : selectedCategory==="All Products"?true:selectedCategory==="Budget Bazaar"?isBudget(p):p.category===selectedCategory);
+  let list = products.filter(p => query ? (p.name||"").toLowerCase().includes(query)||(p.category||"").toLowerCase().includes(query) : selectedCategory==="All Products" || p.category===selectedCategory);
   if (sort === "low") list.sort((a,b) => a.price - b.price);
   if (sort === "high") list.sort((a,b) => b.price - a.price);
   if (sort === "az") list.sort((a,b) => (a.name||"").localeCompare(b.name||""));
-  $("sectionTitle").textContent = query ? "🔎 " + $("searchInput").value.trim() : CT(selectedCategory);
-  $("itemCount").textContent = `(${list.length} ${T("itemsw")})`;
+  $("sectionTitle").textContent = query ? "🔎 " + $("searchInput").value.trim() : catLabel(selectedCategory);
+  $("itemCount").textContent = `(${list.length} items)`;
   if (!list.length) { $("productGrid").innerHTML = '<p class="empty">No products found. Try another search.</p>'; return; }
-  $("productGrid").innerHTML = list.map(p => { const i = products.indexOf(p); return `<article class="product" onclick="jmOpenProd(products[${i}])">${jmOffBadge(p)}${imgTagHtml(p,"",p.name)}<h3>${safeText(p.name)}</h3>${jmPriceHtml(p)}${jmBtnHtml(i)}</article>`; }).join("");
+  $("productGrid").innerHTML = list.map(p => { const i = products.indexOf(p); return `<article class="product" onclick="jmOpenProd(products[${i}])">${imgTagHtml(p,"",p.name)}<h3>${safeText(p.name)}</h3>${jmPriceHtml(p)}${jmBtnHtml(i)}</article>`; }).join("");
 }
-function addToCart(index, customPrice = null) {
-  const product = products[index], price = customPrice !== null ? Number(customPrice) : Number(product.price);
+function addToCart(index) {
+  const product = products[index], price = Number(product.price);
   if (!(price > 0)) return;
-  const found = cart.find(item => item.name === product.name && Number(item.price) === price);
+  const found = cart.find(item => item.name === product.name);
   if (found) found.quantity++; else cart.push({...product, price, quantity: 1});
   updateCart();
 }
 function updateCart() {
-  const count = cart.reduce((s,i) => s + i.quantity, 0);
+  const count = jmCount();
   $("cartCount").textContent = count;
   $("cartItems").innerHTML = (loggedInUserEmail ? `<div class="jmx-user"><i>${safeText((loggedInUserName||loggedInUserEmail)[0].toUpperCase())}</i><div><b>${safeText(loggedInUserName||"J-Mart Customer")}</b><small>${safeText(loggedInUserEmail)}</small></div></div>` : "") + (cart.length ? cart.map((item,index) => `<div class="cart-row">${imgTagHtml(item,"",item.name)}<div><div class="cart-product-name">${safeText(item.name)}</div><div class="cart-product-price">₹${item.price} × ${item.quantity} = ₹${item.price*item.quantity}</div><div class="quantity-controls"><button onclick="changeQuantity(${index},-1)">−</button><span>${item.quantity}</span><button onclick="changeQuantity(${index},1)">+</button></div></div><button class="remove-item" onclick="removeItem(${index})" aria-label="Remove">🗑</button></div>`).join("") : '<div class="empty-cart"><div style="font-size:42px">🛒</div><h3>Your J-Mart Cart is empty!</h3><p>Add groceries & daily essentials to get started.</p></div>');
-  $("cartTotal").textContent = jmCartLine(count);
+  $("cartTotal").textContent = `Items: ${count} · Total: ₹${jmSub()}`;
   updateFloatingCart(); renderProducts(); renderAmazonShelves();
   if ($("fkCatOverlay").classList.contains("show")) renderFkSplitCategories();
   persistJmartState();
@@ -227,20 +185,19 @@ function removeItem(index) { cart.splice(index,1); updateCart(); }
 function openCart() { $("cartPanel").classList.add("open"); }
 function closeCart() { $("cartPanel").classList.remove("open"); }
 function persistJmartState() { try { localStorage.setItem(JMART_STATE_KEY, JSON.stringify({email:loggedInUserEmail,name:loggedInUserName,address:savedAddress,cart,step:checkoutStep})); } catch (e) {} }
-// పాత కార్ట్‌లోని సైజ్ పేర్లు, పాత ధరలు ప్రస్తుత ప్రొడక్ట్ లిస్ట్‌తో సరిచేస్తుంది
+// సేవ్ అయిన కార్ట్‌ని ప్రస్తుత ధరలతో సరిచేస్తుంది
 function jmRefreshCart(saved) {
   const out = [];
   saved.forEach(item => {
-    const name = String(item.name || "").replace(/ \((100|200|300) (g|ml)\)$/, "");
-    const p = products.find(x => x.name === name);
+    const p = products.find(x => x.name === item.name);
     if (!p || !(p.price > 0)) return;
-    const found = out.find(x => x.name === name);
+    const found = out.find(x => x.name === p.name);
     if (found) found.quantity += item.quantity; else out.push({...p, quantity: item.quantity});
   });
   return out;
 }
 function restoreJmartState() { try { const s = JSON.parse(localStorage.getItem(JMART_STATE_KEY)||"null"); if (!s) return; if (Array.isArray(s.cart)) cart = jmRefreshCart(s.cart); if (s.address && s.email === loggedInUserEmail) savedAddress = s.address; } catch (e) {} }
-function checkLoginState() { $("loginNavText").textContent = loggedInUserEmail ? (loggedInUserName || loggedInUserEmail.split("@")[0]) : T("account"); }
+function checkLoginState() { $("loginNavText").textContent = loggedInUserEmail ? (loggedInUserName || loggedInUserEmail.split("@")[0]) : "Account"; }
 function handlePlaceOrderClick() { if (!cart.length) return alert("మీ కార్ట్ ఖాళీగా ఉంది."); if (!loggedInUserEmail) { alert("దయచేసి ముందుగా లాగిన్ చేయండి."); jmSwitchTab("account"); jmHandleAccAuth(); return; } closeCart(); openFullCheckout(); }
 
 function openFullCheckout() { $("fullCheckoutOverlay").classList.add("show"); $("upiScannerSection").dataset.active = "no"; renderCheckoutItems(); renderSavedAddress(); goCheckoutStep(1); }
@@ -259,12 +216,11 @@ function goCheckoutStep(step) { checkoutStep = step; updateCheckoutStepUI(); }
 function nextToPayment() { if (!savedAddress) return alert("ముందుగా Delivery Address సేవ్ చేయండి."); goCheckoutStep(2); }
 function backToAddress() { if (timerInterval) clearInterval(timerInterval); $("upiScannerSection").dataset.active = "no"; goCheckoutStep(1); }
 function renderCheckoutItems() {
-  const sub = jmSub(), fee = jmFee(sub), tot = sub + fee;
-  $("checkoutItemsList").innerHTML = cart.map(item => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f0f0f0;font-size:13px"><div><b>${safeText(item.name)}</b> × ${item.quantity}</div><div>₹${item.price*item.quantity}</div></div>`).join("") + `<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px"><span>${T("delivery")}</span><b>${fee?"₹"+fee:T("free")}</b></div><div style="display:flex;justify-content:space-between;padding:6px 0;font-size:14px;border-top:1px solid #ddd"><b>${T("total")}</b><b>₹${tot}</b></div>`;
+  $("checkoutItemsList").innerHTML = cart.map(item => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f0f0f0;font-size:13px"><div><b>${safeText(item.name)}</b> × ${item.quantity}</div><div>₹${item.price*item.quantity}</div></div>`).join("") + `<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:14px;border-top:1px solid #ddd"><b>Total</b><b>₹${jmSub()}</b></div>`;
 }
 function proceedToPaymentOrOrder() {
   if (!savedAddress) { alert("దయచేసి ముందుగా అడ్రస్ సేవ్ చేయండి."); return goCheckoutStep(1); }
-  const total = jmPayable(), upiLink = `upi://pay?pa=${encodeURIComponent(MERCHANT_UPI)}&pn=J-Mart&am=${total}&cu=INR`;
+  const total = jmSub(), upiLink = `upi://pay?pa=${encodeURIComponent(MERCHANT_UPI)}&pn=J-Mart&am=${total}&cu=INR`;
   $("upiQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiLink)}`;
   $("upiIdText").textContent = MERCHANT_UPI; $("upiAmtText").textContent = "₹" + total;
   $("upiScannerSection").dataset.active = "yes"; updateCheckoutStepUI(); startUpiTimer(300);
@@ -284,7 +240,7 @@ function finalizeVerifiedOrder() {
 }
 async function submitOrderToBackend(proofFile, paymentMethod) {
   submittingOrder = true; $("confirmBtn").disabled = true;
-  const total = jmPayable(), formData = new FormData();
+  const total = jmSub(), formData = new FormData();
   formData.append("email", loggedInUserEmail); formData.append("customerName", loggedInUserName);
   formData.append("address", JSON.stringify(savedAddress));
   formData.append("items", JSON.stringify(cart.map(({name,price,quantity}) => ({name,price,quantity}))));
@@ -321,7 +277,7 @@ function renderSavedAddress() {
 function jmPick(i) { const b=jmLoad(); b.sel=i; jmSave(b); savedAddress=b.list[i]; persistJmartState(); renderSavedAddress(); }
 function jmWizard(idx) { const b=jmLoad(); jmEditIdx=idx; jmDraft=idx>=0&&b.list[idx]?Object.assign({},b.list[idx]):{}; $("jmAddrOverlay").classList.add("show"); jmRenderAddr(); }
 function jmCloseAddr() { $("jmAddrOverlay").classList.remove("show"); renderSavedAddress(); renderFkAccountView(); }
-function jmBack() { if (jmStep>1) { jmStep--; jmRenderAddr(); } else jmCloseAddr(); }
+function jmBack() { jmCloseAddr(); }
 function jmRenderAddr() {
   $("jmAddrTitle").textContent = jmEditIdx>=0?"Change Address":"Add New Address";
   const f = jmF("name","Full Name","Enter full name") + jmF("phone","Mobile Number","10-digit mobile number",'maxlength="10" inputmode="numeric"') + jmF("house","Flat, House no., Building","e.g. 1/40") + jmF("street","Area, Street, Village","e.g. Vontimitta bus stand") + jmF("landmark","Landmark (Optional)","e.g. Near Ramalayam") + jmF("city","City / Town","e.g. Kadapa") + jmF("pincode","Pincode","e.g. 516213",'maxlength="6" inputmode="numeric"');
@@ -378,7 +334,7 @@ function jmZoomOpen(i) {
     if(!moved){ const now=Date.now(); if(now-last<300){s=s>1?1:2.5;draw();} last=now; } };
   show(i);
 }
-function jmRenderBar() { if(!(jmP.price>0)){$("jmPBar").innerHTML='<button class="place-order" disabled>ధర త్వరలో</button>';$("jmPCount").textContent=cart.reduce((s,i)=>s+i.quantity,0);return;} const q=jmCartIdx()>=0?cart[jmCartIdx()].quantity:0; $("jmPBar").innerHTML=q?`<div class="jm-qty"><button onclick="jmQ(-1)">−</button><span>✓ Added · ${q}</span><button onclick="jmQ(1)">+</button></div>`:'<button class="place-order" onclick="jmQ(1)">Add to Cart</button>'; $("jmPCount").textContent=cart.reduce((s,i)=>s+i.quantity,0); }
+function jmRenderBar() { if(!(jmP.price>0)){$("jmPBar").innerHTML='<button class="place-order" disabled>ధర త్వరలో</button>';$("jmPCount").textContent=jmCount();return;} const q=jmCartIdx()>=0?cart[jmCartIdx()].quantity:0; $("jmPBar").innerHTML=q?`<div class="jm-qty"><button onclick="jmQ(-1)">−</button><span>✓ Added · ${q}</span><button onclick="jmQ(1)">+</button></div>`:'<button class="place-order" onclick="jmQ(1)">Add to Cart</button>'; $("jmPCount").textContent=jmCount(); }
 function jmQ(d) { const i=jmCartIdx(); if(i<0){if(d>0)cart.push({...jmP,quantity:1});}else{cart[i].quantity+=d;if(cart[i].quantity<=0)cart.splice(i,1);} updateCart(); jmRenderBar(); }
 function jmCloseProd() { const z=$("jmZoom"); if(z&&z.remove)z.remove(); $("jmProdOverlay").classList.remove("show"); }
 
@@ -394,10 +350,10 @@ async function loadMyOrders() {
     if (!res.ok || !data.success) throw new Error(data.message || "Could not load orders");
     jmOrders = data.orders || [];
     if (!jmOrders.length) { $("ordersContent").innerHTML = '<p class="empty-cart">No orders found yet.</p>'; return; }
-    $("ordersContent").innerHTML = jmOrders.map((o,n) => { const items=Array.isArray(o.items)?o.items:[]; return `<div class="jm-ocard" onclick="jmShowOrder(${n})"><div class="jm-oinfo"><b>${safeText(items[0]?.name||"Order")}</b><small>${safeText(o.order_status||"Received")} · ₹${o.total_amount}</small></div><span>›</span></div>`; }).join("");
+    $("ordersContent").innerHTML = jmOrders.map((o,n) => { const items=Array.isArray(o.items)?o.items:[]; return `<div class="jm-ocard" onclick="jmShowOrder(${n})"><div class="jm-oinfo"><b>${safeText(items[0]?.name||"Order")}</b><small>${safeText(o.order_status||"Received")} · ₹${safeText(o.total_amount)}</small></div><span>›</span></div>`; }).join("");
   } catch (e) { $("ordersContent").innerHTML = `<p style="color:#b22">${safeText(e.message)}</p>`; }
 }
-function jmShowOrder(n) { const o=jmOrders[n]; if(!o)return; const items=Array.isArray(o.items)?o.items:[]; $("jmOrderBody").innerHTML=`<div class="jm-sec"><div class="jm-line"><span>Order ID</span><b>#${safeText(o.order_number||o.id)}</b></div><div class="jm-line"><span>Status</span><b>${safeText(o.order_status||"Received")}</b></div></div><div class="jm-sec"><h3>Items</h3>${items.map(i=>`<div class="jm-item"><div><b>${safeText(i.name)}</b><small>Qty ${i.quantity} × ₹${i.price}</small></div><b>₹${i.price*i.quantity}</b></div>`).join("")}</div><div class="jm-sec"><div class="jm-line t"><span>Total</span><span>₹${o.total_amount}</span></div></div>`; $("jmOrderOverlay").classList.add("show"); }
+function jmShowOrder(n) { const o=jmOrders[n]; if(!o)return; const items=Array.isArray(o.items)?o.items:[]; $("jmOrderBody").innerHTML=`<div class="jm-sec"><div class="jm-line"><span>Order ID</span><b>#${safeText(o.order_number||o.id)}</b></div><div class="jm-line"><span>Status</span><b>${safeText(o.order_status||"Received")}</b></div></div><div class="jm-sec"><h3>Items</h3>${items.map(i=>`<div class="jm-item"><div><b>${safeText(i.name)}</b><small>Qty ${safeText(i.quantity)} × ₹${safeText(i.price)}</small></div><b>₹${safeText(i.price*i.quantity)}</b></div>`).join("")}</div><div class="jm-sec"><div class="jm-line t"><span>Total</span><span>₹${safeText(o.total_amount)}</span></div></div>`; $("jmOrderOverlay").classList.add("show"); }
 function jmCloseOrder() { $("jmOrderOverlay").classList.remove("show"); }
 
 let jmA = {view:"login",email:"",name:""};
@@ -423,27 +379,11 @@ function jmLogin() { const email=$("jmEmail").value.trim(),password=$("jmPass").
 function jmSendOtp(signup) { const email=$("jmEmail").value.trim(),name=signup?$("jmName").value.trim():""; if(!email)return jmErr("Enter valid email."); return jmBusy(async()=>{await jmPost("/api/send-otp",signup?{email,name}:{email});jmA.email=email;jmA.name=name;jmAuthGo(signup?"signup2":"forgot2");}); }
 function jmSetPassword() { const otp=$("jmOtp").value.trim(),p1=$("jmPass").value,p2=$("jmPass2").value; if(p1!==p2||p1.length<6)return jmErr("Passwords must match (min 6 chars)."); return jmBusy(async()=>{const d=await jmPost("/api/verify-otp",{email:jmA.email,otp});await jmPost("/api/set-password",{password:p1},d.token);jmFinish(jmA.email,jmA.name||d.name||"",d.token);}); }
 
-let jmBannerTimer = null;
 function jmBuildBanner() {
-  const BN = [{k:"b2",bg:"linear-gradient(120deg,#311B92,#512DA8)"},{k:"b4",bg:"linear-gradient(120deg,#311B92,#7B1FA2)"}];
-  const sampleImgs = products.map(getProductImgUrl).filter(Boolean).slice(0, 12);
-  const track = $("jmTrack"), dots = $("jmDots");
-  track.innerHTML = BN.map((b,sIdx)=>`<div class="jm-slide" style="background:${b.bg}"><h2>${T(b.k)}</h2><div class="imgs">${sampleImgs.slice(sIdx*3,sIdx*3+3).map(u=>`<img src="${safeText(u)}" alt="" loading="lazy" onerror="this.style.display='none'">`).join("")}</div></div>`).join("");
-  dots.innerHTML = BN.map((_,i)=>`<i class="${i===0?"on":""}"></i>`).join("");
-  track.style.transform = "translateX(0)";
-  let idx = 0;
-  if (jmBannerTimer) clearInterval(jmBannerTimer);
-  jmBannerTimer = setInterval(() => { idx=(idx+1)%BN.length; track.style.transition="transform .5s ease"; track.style.transform=`translateX(-${idx*100}%)`; dots.querySelectorAll("i").forEach((d,i)=>d.className=i===idx?"on":""); }, 3500);
+  const imgs = products.map(getProductImgUrl).filter(Boolean).slice(0, 3);
+  $("jmTrack").innerHTML = `<div class="jm-slide" style="background:linear-gradient(120deg,#311B92,#7B1FA2)"><h2>రోజువారీ అవసరాలు, వేగంగా మీ ఇంటికి</h2><div class="imgs">${imgs.map(u=>`<img src="${safeText(u)}" alt="" loading="lazy">`).join("")}</div></div>`;
+  $("jmDots").innerHTML = "";
 }
-function jmApplyLang() {
-  document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=T(e.getAttribute("data-i18n")));
-  $("searchInput").placeholder = T("ph"); $("jmLangBtn").textContent = jmLang==="te"?"English":"తెలుగు";
-  const t = T("ticker"); $("jmTicker").innerHTML = `<span>${t}</span><span>${t}</span>`;
-  jmBuildBanner(); renderTopCategoryStrip(); updateCart(); checkLoginState();
-  if ($("fkCatOverlay").classList.contains("show")) renderFkSplitCategories();
-  if ($("fkAccOverlay").classList.contains("show")) renderFkAccountView();
-}
-function jmToggleLang() { jmLang = jmLang==="te"?"en":"te"; localStorage.setItem("jmart_lang",jmLang); jmApplyLang(); }
 
 const JMX_CSS = `
 .jmx-slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#fff;scrollbar-width:none}
@@ -472,7 +412,9 @@ const JMX_CSS = `
 document.addEventListener("DOMContentLoaded", () => {
   const css = document.createElement("style"); css.textContent = JMX_CSS; document.head.appendChild(css);
   $("year").textContent = new Date().getFullYear();
-  restoreJmartState(); jmApplyLang();
+  // పాత HTML లో భాష బటన్, డెలివరీ టిక్కర్ ఉంటే దాచేస్తుంది
+  ["jmLangBtn","jmTicker"].forEach(id => { if ($(id)) $(id).style.display = "none"; });
+  restoreJmartState(); jmBuildBanner(); renderTopCategoryStrip(); updateCart(); checkLoginState();
   setTimeout(() => { const s=$("jmSplash"); if(s){s.classList.add("out");setTimeout(()=>s.remove(),600);} }, 1800);
   $("paymentProofInput").addEventListener("change", function () {
     const file = this.files[0];
