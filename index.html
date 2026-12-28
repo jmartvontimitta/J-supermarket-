@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>J-Mart | Fresh Needs, Happy Homes</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{--green:#0c831f;--green-dark:#096317;--saffron:#e67e22;--cream:#fff8e7;--tile:#f3f6f6;--border:#e6ebea;--text:#1f2d36;--muted:#6b7a83;--danger:#d93025}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -16,7 +17,8 @@ button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:
 .brand-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--green),#2eb872);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800}
 .brand h1{font-size:22px;color:var(--green-dark);line-height:1}
 .brand p{font-size:11px;color:var(--muted)}
-.pay-top{border:1px solid var(--green);background:#fff;color:var(--green-dark);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;display:flex;gap:6px;align-items:center}
+.top-actions{display:flex;gap:8px;align-items:center}
+.pay-top{border:1px solid var(--green);background:#fff;color:var(--green-dark);border-radius:999px;padding:7px 13px;font-weight:700;font-size:12px;display:flex;gap:5px;align-items:center;white-space:nowrap}
 .pay-top:hover{background:#f0fff3}
 .search{position:relative;margin-bottom:8px}
 .search input{width:100%;padding:13px 44px 13px 18px;border:1px solid var(--border);border-radius:14px;background:#fff;font-size:14px;outline:none;box-shadow:0 1px 4px rgba(0,0,0,.05)}
@@ -52,7 +54,7 @@ button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:
 .p-img{background:#fafbfb;border-radius:10px;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
 .p-img img{width:100%;height:100%;object-fit:contain}
 .p-bottom{display:flex;align-items:center;justify-content:space-between;margin:6px 0 4px;gap:4px}
-.qty-label{font-size:11px;font-weight:700;background:#f1f3f3;border-radius:6px;padding:3px 7px;color:#444}
+.brand-label{font-size:11px;font-weight:700;background:#f1f3f3;border-radius:6px;padding:3px 7px;color:#444;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:65%}
 .buy-btn{border:1px solid var(--green);background:#f7fff8;color:var(--green);font-weight:800;font-size:12px;border-radius:9px;padding:6px 12px}
 .buy-btn:hover{background:var(--green);color:#fff}
 .price-row{display:flex;align-items:baseline;gap:6px;margin-top:2px}
@@ -63,7 +65,6 @@ button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:
 .p-name{font-size:13px;font-weight:600;margin-top:3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:50px}
 .soon{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;z-index:2}
 .sec-seeall{display:flex;align-items:center;gap:10px;background:#f3f6fb;border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin-top:12px;width:100%;font-weight:800;color:#2a3a8c;font-size:14px;justify-content:center}
-.group-title{font-size:22px;font-weight:800;margin-bottom:12px}
 .sentinel{height:60px;display:grid;place-items:center;color:var(--muted);font-size:13px}
 .bottom-nav{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);background:#fff;border:1px solid var(--border);border-radius:999px;display:flex;gap:4px;padding:6px;z-index:55;box-shadow:0 4px 16px rgba(0,0,0,.12)}
 .bn{border:0;background:none;padding:6px 18px;border-radius:999px;font-size:11px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -72,8 +73,25 @@ button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:
 .totop{position:fixed;left:50%;top:160px;transform:translateX(-50%);background:#222;color:#fff;border:0;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;z-index:58;display:none}
 .totop.show{display:block}
 .empty{text-align:center;color:var(--muted);padding:40px 10px}
-.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:#1f2d36;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:120}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:#1f2d36;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:220}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* Sign-In Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:150}
+.modal-backdrop.open{display:flex}
+.auth-card{width:100%;max-width:400px;background:#fff;border-radius:18px;padding:22px;box-shadow:0 12px 36px rgba(0,0,0,.22);position:relative}
+.auth-close{position:absolute;top:14px;right:14px;border:0;background:#f3f6f6;width:32px;height:32px;border-radius:999px;font-size:18px;font-weight:700;color:#444}
+.auth-card h2{font-size:20px;margin-bottom:4px}
+.auth-sub{font-size:13px;color:var(--muted);margin-bottom:16px}
+.auth-field{margin-bottom:12px}
+.auth-field label{display:block;font-size:12px;font-weight:700;margin-bottom:4px;color:#333}
+.auth-field input{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;font-size:14px}
+.auth-submit{width:100%;padding:12px;border:0;border-radius:11px;background:var(--green);color:#fff;font-weight:800;font-size:14px;margin-top:4px}
+.auth-submit:hover{background:var(--green-dark)}
+.auth-or{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--muted);font-size:12px;font-weight:700}
+.auth-or::before,.auth-or::after{content:"";flex:1;height:1px;background:var(--border)}
+.google-box{display:flex;flex-direction:column;align-items:center;gap:8px}
+.google-fallback{width:100%;padding:11px 14px;border:1px solid #dadce0;border-radius:10px;background:#fff;color:#1f2d36;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px}
+.google-fallback:hover{background:#f8f9fa}
 @media(min-width:760px){.p-grid{grid-template-columns:repeat(5,1fr)}.tile-grid{grid-template-columns:repeat(6,1fr)}.cat-tiles{grid-template-columns:repeat(7,1fr)}}
 </style>
 </head>
@@ -81,7 +99,10 @@ button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:
 <div class="topbar"><div class="wrap">
  <div class="brand-row">
   <a href="#" class="brand"><div class="brand-icon">J</div><div><h1>J-Mart</h1><p>Fresh Needs, Happy Homes</p></div></a>
-  <button class="pay-top" id="payTopBtn">💳 Pay Now</button>
+  <div class="top-actions">
+   <button class="pay-top" id="signInTopBtn">👤 <span id="userLabel">Sign In</span></button>
+   <button class="pay-top" id="payTopBtn">💳 Pay Now</button>
+  </div>
  </div>
  <div class="search"><input id="q" type="search" placeholder='Search "biscuit", "soap", "shampoo"...' /><span>🔍</span></div>
  <div class="tabs" id="tabs"></div>
@@ -93,6 +114,34 @@ button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:
  <button class="bn" data-nav="cats"><i>▦</i>Categories</button>
  <button class="bn" data-nav="pay"><i>💳</i>Pay</button>
 </nav>
+
+<!-- Sign In Modal with Google Account Picker -->
+<div class="modal-backdrop" id="authModal" aria-hidden="true">
+ <div class="auth-card" role="dialog" aria-label="Sign In">
+  <button class="auth-close" id="authClose" aria-label="Close">×</button>
+  <h2>Sign In</h2>
+  <p class="auth-sub">J-Mart లో కొనసాగడానికి లాగిన్ అవ్వండి</p>
+  <form id="emailLoginForm">
+   <div class="auth-field">
+    <label for="loginEmail">Email or Mobile</label>
+    <input id="loginEmail" type="text" required placeholder="name@example.com" />
+   </div>
+   <div class="auth-field">
+    <label for="loginPassword">Password</label>
+    <input id="loginPassword" type="password" required placeholder="••••••••" />
+   </div>
+   <button class="auth-submit" type="submit">Sign In</button>
+  </form>
+  <div class="auth-or">OR</div>
+  <div class="google-box">
+   <div id="googleBtnContainer"></div>
+   <button type="button" class="google-fallback" id="googleFallbackBtn">
+    <span>G</span> Continue with Google
+   </button>
+  </div>
+ </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script src="product-1.js"></script>
@@ -101,51 +150,60 @@ button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:
 <script>
 (function(){
 "use strict";
-var PAYMENT_ENDPOINT="/api/payment/create-order";
-var IMAGE_BASE="";
-var BANNER_IMG="Screenshot_27-12-2026_20404_chatgpt.com.jpeg";
-var CAT_LABEL={biscuit:"Bakery & Biscuits",cooldrinks:"Cold Drinks & Juices",fastfooditems:"Sauces & Fast Food",masala:"Masala & Spices",oils:"Oils & Body Care",paste:"Toothpaste & Oral Care",shampoo:"Shampoo & Hair Care",soap:"Soaps & Wash",detergent:"Detergent & Laundry",householditems:"Household Essentials",facecream:"Face Cream & Skin",spray:"Deo & Body Spray",powder:"Powders & Milk Mix",agarbatti:"Agarbatti & Pooja"};
-var GROUPS=[
+var GOOGLE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com";
+var PAYMENT_ENDPOINT = "/api/payment/create-order";
+var IMAGE_BASE = "";
+var BANNER_IMG = "Screenshot_27-12-2026_20404_chatgpt.com.jpeg";
+var CAT_LABEL = {biscuit:"Bakery & Biscuits",cooldrinks:"Cold Drinks & Juices",fastfooditems:"Sauces & Fast Food",masala:"Masala & Spices",oils:"Oils & Body Care",paste:"Toothpaste & Oral Care",shampoo:"Shampoo & Hair Care",soap:"Soaps & Wash",detergent:"Detergent & Laundry",householditems:"Household Essentials",facecream:"Face Cream & Skin",spray:"Deo & Body Spray",powder:"Powders & Milk Mix",agarbatti:"Agarbatti & Pooja"};
+var GROUPS = [
  {title:"Snacks & Drinks",cats:["biscuit","cooldrinks","fastfooditems"]},
  {title:"Grocery & Kitchen",cats:["masala","oils","powder"]},
  {title:"Beauty & Personal Care",cats:["paste","shampoo","soap","facecream","spray"]},
  {title:"Home & Cleaning",cats:["detergent","householditems"]},
  {title:"Pooja Essentials",cats:["agarbatti"]}
 ];
-var BEST=["biscuit","cooldrinks","paste","shampoo","soap","detergent"];
-var TOP_PICK_CATS=["biscuit","cooldrinks","oils","masala","soap","paste"];
+var BEST = ["biscuit","cooldrinks","paste","shampoo","soap","detergent"];
+var TOP_PICK_CATS = ["biscuit","cooldrinks","oils","masala","soap","paste"];
 
-var raw=[].concat(window.PRODUCTS_DATA_1||window.product1||[],window.PRODUCTS_DATA_2||window.product2||[]);
+var raw = [].concat(window.PRODUCTS_DATA_1||window.product1||[],window.PRODUCTS_DATA_2||window.product2||[]);
 function toTitle(s){return String(s).replace(/_page$/i,"").replace(/_/g," ").replace(/\s+/g," ").trim()}
-function qtyFrom(n){var m=n.match(/(\d+(?:\.\d+)?\s?(?:kg|g|gm|ml|ltr|l|pcs?|pack)\b)/i);return m?m[1].replace(/\s+/g," "):""}
-var P=raw.map(function(p,i){
+var P = raw.map(function(p,i){
  var name=toTitle(p.name||"Product"),price=Number(p.normalRate||p.price||0),mrp=Number(p.mrp||0);
- return {id:String(p.id||("p"+i)),name:name,cat:String(p.category||"other").toLowerCase(),brand:p.brand||"",price:price,mrp:mrp>price?mrp:0,img:(p.images&&p.images[0])||p.image||"",qty:qtyFrom(name),off:(mrp>price&&price>0)?Math.round((mrp-price)/mrp*100):0};
+ return {id:String(p.id||("p"+i)),name:name,cat:String(p.category||"other").toLowerCase(),brand:p.brand||"",price:price,mrp:mrp>price?mrp:0,img:(p.images&&p.images[0])||p.image||"",off:(mrp>price&&price>0)?Math.round((mrp-price)/mrp*100):0};
 });
-var byId={};P.forEach(function(p){byId[p.id]=p});
-var cats=[];P.forEach(function(p){if(cats.indexOf(p.cat)<0)cats.push(p.cat)});
+var byId = {}; P.forEach(function(p){byId[p.id]=p});
+var cats = []; P.forEach(function(p){if(cats.indexOf(p.cat)<0)cats.push(p.cat)});
 function label(c){return CAT_LABEL[c]||(c.charAt(0).toUpperCase()+c.slice(1))}
 function inCat(c){return P.filter(function(p){return p.cat===c})}
 function imgSrc(p){return p.img?encodeURI(IMAGE_BASE+p.img):""}
 function inr(n){return "₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2})}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 function imgTag(p){var s=imgSrc(p);return s?'<img loading="lazy" src="'+s+'" alt="'+esc(p.name)+'" onerror="this.outerHTML=\'<span style=&quot;font-size:34px&quot;>🛒</span>\'">':'<span style="font-size:34px">🛒</span>'}
-function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("show")},2000)}
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("show")},2200)}
+
+/* Totals without any delivery charges */
+function calcOrderTotal(items){
+ return (items||[]).reduce(function(sum,item){
+  return sum + (Number(item.price||0) * Number(item.qty||1));
+ },0);
+}
 
 function startPayment(product){
  if(window.JMartPayment&&typeof window.JMartPayment.pay==="function"){
-  window.JMartPayment.pay(product);
+  var totalAmount = calcOrderTotal([product]);
+  window.JMartPayment.pay(Object.assign({},product,{total:totalAmount,deliveryFee:0}));
   return;
  }
  if(!product||product.price<=0){
   toast("ధర త్వరలో అప్‌డేట్ అవుతుంది");
   return;
  }
- toast("Payment init: "+product.name+" ("+inr(product.price)+")");
+ var totalAmount = calcOrderTotal([product]);
+ toast("Payment init: "+product.name+" ("+inr(totalAmount)+")");
  fetch(PAYMENT_ENDPOINT,{
   method:"POST",
   headers:{"Content-Type":"application/json"},
-  body:JSON.stringify({id:product.id,name:product.name,amount:product.price})
+  body:JSON.stringify({id:product.id,name:product.name,amount:totalAmount,deliveryFee:0})
  }).catch(function(){});
 }
 
@@ -153,7 +211,7 @@ function card(p){
  var priceHtml=p.price>0?'<span class="price">'+inr(p.price)+'</span>'+(p.mrp?'<span class="mrp">'+inr(p.mrp)+'</span>':''):'<span class="price none">ధర త్వరలో</span>';
  return '<div class="pcard" data-card="'+p.id+'">'+(p.price>0?'':'<span class="soon">Price soon</span>')+
  '<div class="p-img">'+imgTag(p)+'</div>'+
- '<div class="p-bottom"><span class="qty-label">'+esc(p.qty||p.brand||"1 pc")+'</span><button class="buy-btn" data-pay="'+p.id+'">PAY</button></div>'+
+ '<div class="p-bottom"><span class="brand-label">'+esc(p.brand||label(p.cat))+'</span><button class="buy-btn" data-pay="'+p.id+'">PAY</button></div>'+
  '<div class="price-row">'+priceHtml+'</div>'+(p.off?'<div class="off">'+p.off+'% OFF on MRP</div>':'')+
  '<div class="p-name">'+esc(p.name)+'</div></div>';
 }
@@ -228,6 +286,75 @@ function go(view,cat){
  renderTabs();window.scrollTo({top:0});
 }
 
+/* Google Identity Services account chooser */
+var googleInitialized=false;
+function decodeJwtPayload(token){
+ try{
+  var part=token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");
+  return JSON.parse(atob(part));
+ }catch(err){return null;}
+}
+function handleGoogleCredential(response){
+ var profile=decodeJwtPayload(response.credential);
+ var displayName=(profile&&(profile.name||profile.email))||"Google User";
+ localStorage.setItem("jmart_auth_user",displayName);
+ document.getElementById("userLabel").textContent=displayName.split(" ")[0];
+ closeAuthModal();
+ toast("Signed in as "+displayName);
+}
+function initGoogleSignIn(){
+ if(googleInitialized||!window.google||!window.google.accounts||!window.google.accounts.id)return;
+ if(!GOOGLE_CLIENT_ID||GOOGLE_CLIENT_ID.indexOf("YOUR_GOOGLE_CLIENT_ID")===0)return;
+ window.google.accounts.id.initialize({
+  client_id:GOOGLE_CLIENT_ID,
+  callback:handleGoogleCredential,
+  auto_select:false,
+  cancel_on_tap_outside:true
+ });
+ window.google.accounts.id.renderButton(document.getElementById("googleBtnContainer"),{
+  theme:"outline",
+  size:"large",
+  text:"continue_with",
+  shape:"rectangular",
+  width:356
+ });
+ document.getElementById("googleFallbackBtn").style.display="none";
+ googleInitialized=true;
+}
+
+var authModal=document.getElementById("authModal");
+function openAuthModal(){
+ authModal.classList.add("open");
+ authModal.setAttribute("aria-hidden","false");
+ initGoogleSignIn();
+ if(window.google&&window.google.accounts&&window.google.accounts.id&&googleInitialized){
+  window.google.accounts.id.prompt();
+ }
+}
+function closeAuthModal(){
+ authModal.classList.remove("open");
+ authModal.setAttribute("aria-hidden","true");
+}
+document.getElementById("signInTopBtn").onclick=openAuthModal;
+document.getElementById("authClose").onclick=closeAuthModal;
+authModal.addEventListener("click",function(e){if(e.target===authModal)closeAuthModal();});
+document.getElementById("emailLoginForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var email=document.getElementById("loginEmail").value.trim();
+ localStorage.setItem("jmart_auth_user",email);
+ document.getElementById("userLabel").textContent=email.split("@")[0];
+ closeAuthModal();
+ toast("Signed in as "+email);
+});
+document.getElementById("googleFallbackBtn").onclick=function(){
+ initGoogleSignIn();
+ if(!googleInitialized){
+  toast("Google Client ID సెట్ చేయండి (GOOGLE_CLIENT_ID)");
+  return;
+ }
+ window.google.accounts.id.prompt();
+};
+
 document.addEventListener("click",function(e){
  var t;
  if((t=e.target.closest("[data-pay]"))){startPayment(byId[t.dataset.pay]);return}
@@ -249,6 +376,10 @@ var qt;document.getElementById("q").addEventListener("input",function(e){
  clearTimeout(qt);var v=e.target.value.trim();
  qt=setTimeout(function(){if(!v){go("home");return}state.view="list";state.cat="all";state.query=v;renderList();renderTabs()},200);
 });
+window.addEventListener("load",initGoogleSignIn);
+
+var savedUser=localStorage.getItem("jmart_auth_user");
+if(savedUser)document.getElementById("userLabel").textContent=savedUser.split("@")[0];
 renderTabs();renderHome();
 })();
 </script>
